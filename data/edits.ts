@@ -36,11 +36,9 @@ export const edits: Edit[] = [
     searchTitle: "Baby's first Christmas gifts by budget: under £30, under £50 and from £50",
     instagram: "Baby's First Christmas 🎄\n\n23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £125.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nMost are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
     note: "Most pieces are in Scandiborn's Black Friday sale at the moment. The sale prices could end without notice, so check the price on Scandiborn's page. The Little Dutch Farm Musical TV is out of stock at Scandiborn at the moment, but it says it is expected soon. The Little Dutch Multi-activity Baby Walker, Fairy Garden is out of stock too. If you click through, Scandiborn's page may let you sign up to be told when each one is back.",
-    // DRAFT until Gemma says publish. Sixteen pieces carry sale flags from her price list of
-    // 1 Dec 2026 (see data/products.ts); recheck prices, then set `published` and delete `draft`. Out of stock when sent: the Farm Musical TV and
-    // the Multi-activity Baby Walker, Fairy Garden.
-    draft: true,
-    plannedFor: "Early December",
+    // Sixteen pieces carry sale flags from Gemma's price list of 1 Dec 2026 (see data/products.ts).
+    // Black Friday offers can end without notice: when one does, go back to the full price.
+    published: "2026-12-01",
     section: "gifts",
     season: "Christmas 2026",
     boardImage: "/edits/babys-first-christmas-26-board-1.png",
