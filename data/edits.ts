@@ -31,6 +31,31 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "babys-first-christmas-26",
+    title: "Baby's First Christmas",
+    searchTitle: "Baby's first Christmas gifts by budget: under £30, under £50 and from £50",
+    instagram: "Baby's First Christmas 🎄\n\n23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £125.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nEvery piece and its price is on the site. A couple were out of stock when I checked, so I've said so.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
+    note: "The Little Dutch Farm Musical TV is out of stock at Scandiborn at the moment, but it says it is expected soon. The Little Dutch Multi-activity Baby Walker, Fairy Garden is out of stock too. If you click through, Scandiborn's page may let you sign up to be told when each one is back.",
+    // DRAFT until Gemma says publish. Most prices are Black Friday prices as sent on
+    // 1 Dec 2026; recheck them, add "was" prices as sale flags if wanted, then set
+    // `published` and delete `draft`. Out of stock when sent: the Farm Musical TV and
+    // the Multi-activity Baby Walker, Fairy Garden.
+    draft: true,
+    plannedFor: "Early December",
+    section: "gifts",
+    season: "Christmas 2026",
+    boardImage: "/edits/babys-first-christmas-26-board-1.png",
+    moreBoards: ["/edits/babys-first-christmas-26-board-2.png", "/edits/babys-first-christmas-26-board-3.png"],
+    palette: ["#D0505E", "#F7F1E3", "#5A3A4A", "#E3A83B"],
+    description:
+      "23 gift ideas for a baby's first Christmas from Scandiborn, from \u00a317.56: wooden toys, activity tables, soft play and ride-ons, sorted by budget into under \u00a330, under \u00a350 and from \u00a350. Every piece linked, with what each costs.",
+    looks: [
+      { label: "Under £30", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-bfc-my-first-toy-box", "sb-bfc-building-blocks", "sb-bfc-trixie-lion-stacker", "sb-bfc-sound-puzzle", "sb-bfc-hammer-bench-safari", "sb-bfc-farm-musical-tv", "sb-bfc-crawl-tunnel", "sb-bfc-puppy-pull-along"] },
+      { label: "Under £50", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-bfc-marine-activity-centre", "sb-bfc-shape-sorter-bus", "sb-bfc-lovelight-drake", "sb-bfc-lovelight-billy", "sb-bfc-mushie-shape-sorter", "sb-bfc-climbing-triangle", "sb-bfc-pink-car-wagon", "sb-bfc-diditrike-giraffe"] },
+      { label: "From £50", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-bfc-globber-baby-walker", "sb-bfc-activity-table", "sb-bfc-cloudbox", "sb-bfc-multi-activity-walker", "sb-bfc-ball-pit", "sb-bfc-trike-4-in-1", "sb-bfc-soft-play-set"] },
+    ],
+  },
+  {
     slug: "matching-grinch-pjs-26",
     title: "Matching Christmas PJs",
     // Subtitle from Gemma: "The Grinch Edit · two sets, two different shops". There is no
