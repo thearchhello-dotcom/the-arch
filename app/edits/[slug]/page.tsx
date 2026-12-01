@@ -86,6 +86,10 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
   const edit = getEdit(slug);
   if (!edit) notFound();
 
+  // Two or more boards sit side by side in a row (swipe on a phone) instead of
+  // in one long list beside the text.
+  const manyBoards = (edit.moreBoards?.length ?? 0) > 0;
+
   const url = `${site.domain}/edits/${edit.slug}`;
 
   // "23 September 2026". Shown under the title and used in the Article data,
@@ -201,7 +205,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
       {/* On a wide screen the title and text sit on the left and the board(s) on the
           right, so the top of the page is not half empty. On a phone there is no
           room beside the text, so everything stacks in reading order as before. */}
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-x-12 lg:pr-14 xl:gap-x-20">
+      <div className={manyBoards ? "" : "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-x-12 lg:pr-14 xl:gap-x-20"}>
       <section className="over-pattern px-5 pt-10 pb-8 sm:px-8 sm:pt-16 md:px-14 flex flex-col gap-4 sm:gap-5 max-w-2xl lg:col-start-1 lg:row-start-1">
         {/* A real breadcrumb, matching the BreadcrumbList above: where this
             page sits, and a way back up for anyone who arrived from Pinterest
@@ -284,7 +288,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
       {/* The board. A Canva mood board if one exists; otherwise the edit draws
           itself from its own palette — which is a finished look in its own
           right, not a placeholder waiting to be replaced. */}
-      <section className="px-5 pb-12 sm:px-8 sm:pb-14 md:px-14 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:px-0 lg:pt-16">
+      <section className={manyBoards ? "px-5 pb-12 sm:px-8 sm:pb-14 md:px-14" : "px-5 pb-12 sm:px-8 sm:pb-14 md:px-14 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:px-0 lg:pt-16"}>
         <span className="font-body font-bold text-xs tracking-widest uppercase text-terracotta block mb-4">
           The Board
         </span>
@@ -292,9 +296,9 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
             so without a frame the artwork bleeds into the background and stops
             reading as a thing you could pin. The deeper mount plus a hairline
             and a soft shadow give it an edge to sit against. */}
-        <div className="flex flex-wrap gap-6">
+        <div className={manyBoards ? "flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4" : "flex flex-wrap gap-6"}>
         {[edit.boardImage, ...(edit.moreBoards ?? [])].map((board, bi) => (
-        <div key={board ?? "palette"} className={`w-full max-w-[480px] rounded-[28px] ${popFor(edit.slug)} p-3 sm:p-4 shadow-[0_20px_44px_-26px_rgba(74,55,42,0.5)]`}>
+        <div key={board ?? "palette"} className={`${manyBoards ? "shrink-0 snap-start w-[78%] sm:w-[46%] lg:w-[31%]" : "w-full max-w-[480px]"} rounded-[28px] ${popFor(edit.slug)} p-3 sm:p-4 shadow-[0_20px_44px_-26px_rgba(74,55,42,0.5)]`}>
           {board ? (
             <Image
               src={board}
