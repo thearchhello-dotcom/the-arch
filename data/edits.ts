@@ -42,6 +42,7 @@ export const edits: Edit[] = [
     section: "gifts",
     season: "Christmas 2026",
     boardImage: "/edits/babys-first-christmas-26-board-1.png",
+    cardImage: "/edits/babys-first-christmas-26-card.png",
     moreBoards: ["/edits/babys-first-christmas-26-board-2.png", "/edits/babys-first-christmas-26-board-3.png"],
     palette: ["#D0505E", "#F7F1E3", "#5A3A4A", "#E3A83B"],
     description:
@@ -98,6 +99,7 @@ export const edits: Edit[] = [
     section: "gifts",
     season: "Christmas 2026",
     boardImage: "/edits/christmas-gifts-26-board-1.png",
+    cardImage: "/edits/christmas-gifts-26-card.png",
     moreBoards: [
       "/edits/christmas-gifts-26-board-2.png",
       "/edits/christmas-gifts-26-board-3.png",
