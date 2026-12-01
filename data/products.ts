@@ -441,12 +441,11 @@ export const products: Product[] = [
   { id: "george-grinch-pyjamas-baby", name: "Christmas The Grinch Green Long Sleeve Shirt Pyjamas", category: "Baby", retailer: "George", price: 10.00, type: "top", affiliateUrl: "https://direct.asda.com/george/baby/sleepsuits-pyjamas/christmas-the-grinch-green-long-sleeve-shirt-pyjamas/G002511888,default,pd.html" },
   { id: "matalan-grinch-family-pyjamas", name: "The Grinch Green Matching Family Christmas Pyjamas", category: "Nursery", retailer: "Matalan", price: 22.00, onSale: true, salePrice: 16.50, type: "top", affiliateUrl: "https://www.matalan.co.uk/p/clothing/the-grinch-green-matching-family-christmas-pyjamas/17868187/" },
   // ---- Baby's First Christmas, three boards, all Scandiborn (babys-first-christmas-26) ----
-  // Prices as Gemma sent them on 1 Dec 2026, checked against her screenshots of Scandiborn's own
-  // pages. Fifteen pieces show a struck-through "was" price (Black Friday or Offer): those carry
-  // onSale and salePrice. The Mushie box, Trixie stacker, sound puzzle, Marine Activity Centre,
-  // shape sorter bus, Didicar trike and Farm Musical TV are at one price. Still unknown: the
-  // puppy pull-along says Black Friday but its prices were hidden in the screenshot.
-  // Recheck every price before publishing. Plain shop links: affiliateHref() adds the Awin tracking.
+  // Prices from Gemma's list of 1 Dec 2026, which she checked against Scandiborn's own pages.
+  // Sixteen pieces show a struck-through "was" price (Black Friday or Offer): those carry onSale
+  // and salePrice. The other seven are at one price. The sale prices are Black Friday offers and
+  // could end without notice: recheck every price before publishing, and go back to the full price
+  // for any sale that has ended. Plain shop links: affiliateHref() adds the Awin tracking.
   { id: "sb-bfc-my-first-toy-box", name: "Speedy Monkey My First Toy Box", category: "Baby", retailer: "Scandiborn", price: 34.95, onSale: true, salePrice: 27.96, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/speedy-monkey-my-first-toy-box" },
   { id: "sb-bfc-building-blocks", name: "Little Dutch Wooden Building Blocks, Safari Friends", category: "Baby", retailer: "Scandiborn", price: 24.95, onSale: true, salePrice: 21.21, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-wooden-building-blocks-safari-friends" },
   { id: "sb-bfc-trixie-lion-stacker", name: "Trixie Wooden Stacking Toy, Mr. Lion", category: "Baby", retailer: "Scandiborn", price: 20.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/trixie-wooden-stacking-toy-mr-lion" },
@@ -454,7 +453,7 @@ export const products: Product[] = [
   { id: "sb-bfc-hammer-bench-safari", name: "Little Dutch Wooden Hammer Bench, Safari Friends", category: "Baby", retailer: "Scandiborn", price: 24.95, onSale: true, salePrice: 19.96, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-wooden-hammer-bench-safari-friends" },
   { id: "sb-bfc-farm-musical-tv", name: "Little Dutch Farm Musical TV", category: "Baby", retailer: "Scandiborn", price: 24.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-farm-musical-tv" },
   { id: "sb-bfc-crawl-tunnel", name: "Little Dutch Crawl Tunnel, Forest Friends", category: "Baby", retailer: "Scandiborn", price: 27.95, onSale: true, salePrice: 22.36, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-crawl-tunnel-forest-friends" },
-  { id: "sb-bfc-puppy-pull-along", name: "Speedy Monkey Puppy Pull Along Toy", category: "Baby", retailer: "Scandiborn", price: 17.56, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/speedy-monkey-puppy-pull-along-toy" },
+  { id: "sb-bfc-puppy-pull-along", name: "Speedy Monkey Puppy Pull Along Toy", category: "Baby", retailer: "Scandiborn", price: 21.95, onSale: true, salePrice: 17.56, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/speedy-monkey-puppy-pull-along-toy" },
   { id: "sb-bfc-marine-activity-centre", name: "Bigjigs Toys Marine Activity Centre", category: "Baby", retailer: "Scandiborn", price: 28.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/bigjigs-toys-marine-activity-centre" },
   { id: "sb-bfc-shape-sorter-bus", name: "Bigjigs Toys Shape Sorter Bus", category: "Baby", retailer: "Scandiborn", price: 36.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/bigjigs-toys-shape-sorter-bus-toy" },
   { id: "sb-bfc-lovelight-drake", name: "Cloud B LoveLight, Drake the Dragon", category: "Baby", retailer: "Scandiborn", price: 34.95, onSale: true, salePrice: 31.46, type: "nursery", affiliateUrl: "https://www.scandiborn.co.uk/products/cloud-b-lovelight-drake-the-dragon" },
