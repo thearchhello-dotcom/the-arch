@@ -34,9 +34,9 @@ export const edits: Edit[] = [
     slug: "babys-first-christmas-26",
     title: "Baby's First Christmas",
     searchTitle: "Baby's first Christmas gifts by budget: under £30, under £50 and from £50",
-    instagram: "Baby's First Christmas 🎄\n\n23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £125.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nSeveral are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
-    note: "Several pieces are in Scandiborn's Black Friday sale at the moment, so those prices may change. The Little Dutch Farm Musical TV is out of stock at Scandiborn at the moment, but it says it is expected soon. The Little Dutch Multi-activity Baby Walker, Fairy Garden is out of stock too. If you click through, Scandiborn's page may let you sign up to be told when each one is back.",
-    // DRAFT until Gemma says publish. Nine pieces carry sale flags from her screenshots of
+    instagram: "Baby's First Christmas 🎄\n\n23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £125.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nMost are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
+    note: "Most pieces are in Scandiborn's Black Friday sale at the moment, so those prices may change. The Little Dutch Farm Musical TV is out of stock at Scandiborn at the moment, but it says it is expected soon. The Little Dutch Multi-activity Baby Walker, Fairy Garden is out of stock too. If you click through, Scandiborn's page may let you sign up to be told when each one is back.",
+    // DRAFT until Gemma says publish. Fifteen pieces carry sale flags from her screenshots of
     // 1 Dec 2026 (see data/products.ts); recheck prices, then set `published` and delete `draft`. Out of stock when sent: the Farm Musical TV and
     // the Multi-activity Baby Walker, Fairy Garden.
     draft: true,
