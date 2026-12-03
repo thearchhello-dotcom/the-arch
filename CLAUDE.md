@@ -63,6 +63,16 @@ pages call `getPublishedEdits()` from `lib/cms/edits.ts` rather than importing
   Cumbria", five hashtags at most. It shows in /studio with a copy button.
   A `tiktok` caption (shorter, hook first) and `tiktokHook` (the line for the
   video itself) sit beside it when she wants one.
+- Caption style (from the Little Christmas Wardrobe caption, Dec 2026): the
+  edit's name and one emoji on the first line; one chatty sentence on what is in
+  it, with the count ("22 festive pieces for little ones"), the ranges it covers
+  and a few look words (berry reds, bows, cream knits), never claims about the
+  product; a short paragraph saying plainly when pieces are in a sale (sale price
+  shown beside the original, when it ends) and "prices and stock can change
+  quickly, so check the site before you buy"; then "Styled by me in Cumbria",
+  "Link in bio to shop", and five hashtags at most. The Studio adds the
+  "Ad | contains affiliate links" line itself, so never write it into a caption.
+  Apply the same voice to TikTok captions, shorter and hook first.
 - Boards must be PNG, never WebP: the social image generator cannot read WebP
   and produces a blank image. Convert with sharp (already installed).
 - An edit can carry `pieceNotes`: a few words from Gemma per product, in her
