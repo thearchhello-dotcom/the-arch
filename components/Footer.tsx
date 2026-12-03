@@ -30,6 +30,12 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
   },
 ];
 
+const SOCIAL_LINKS: { key: keyof typeof site.socials; label: string }[] = [
+  { key: "instagram", label: "Instagram" },
+  { key: "tiktok", label: "TikTok" },
+  { key: "pinterest", label: "Pinterest" },
+];
+
 export default function Footer() {
   return (
     <footer className="px-5 pt-12 pb-10 sm:px-8 sm:pt-14 bg-footer border-t border-line md:px-14">
@@ -67,6 +73,29 @@ export default function Footer() {
             </ul>
           </div>
         ))}
+
+        {/* Where to find The Arch elsewhere. External links, so plain anchors that
+            open in a new tab; only the accounts listed in lib/site.ts are shown. */}
+        <div className="flex flex-col gap-3">
+          <h2 className="font-body font-bold text-xs tracking-widest uppercase text-ink-faint">
+            Follow
+          </h2>
+          <ul className="flex flex-col gap-2.5">
+            {SOCIAL_LINKS.filter((l) => site.socials[l.key]).map((l) => (
+              <li key={l.key}>
+                <a
+                  href={site.socials[l.key]}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  className="text-sm font-semibold text-ink hover:text-terracotta transition-colors"
+                >
+                  {l.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="border-t border-line pt-6 flex flex-col gap-2">

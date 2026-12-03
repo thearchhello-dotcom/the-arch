@@ -32,6 +32,8 @@ export const site = {
   socials: {
     instagram: "https://www.instagram.com/thearch.edits/",
     pinterest: "https://www.pinterest.com/thearchedits/",
+    /** Confirmed from Gemma's TikTok profile, @thearch.edits, on 3 Dec 2026. */
+    tiktok: "https://www.tiktok.com/@thearch.edits",
   },
 
   /**
