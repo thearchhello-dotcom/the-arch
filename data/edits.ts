@@ -34,7 +34,7 @@ export const edits: Edit[] = [
     slug: "little-christmas-wardrobe-26",
     title: "The Little Christmas Wardrobe",
     searchTitle: "Mamas & Papas baby Christmas clothes: sleepsuits, outfits and jumpers",
-    instagram: "The Little Christmas Wardrobe 🎄\n\n22 Christmas pieces for babies from Mamas & Papas, on three boards: sleepsuits and first Christmas pieces, outfits for Christmas Day and a rail of jumpers.\n\nThey're all in the Mamas & Papas sale until late on Sunday 6 December, so I've shown the sale price and what it was. Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasoutfit #babychristmas #mamasandpapas #firstchristmas #ukmum",
+    instagram: "The Little Christmas Wardrobe 🎄\n\n22 festive pieces for little ones, from first Christmas sleepsuits to Christmas Day outfits and cosy jumpers. Think berry reds, bows, cream knits and plenty of Santa 🎅\n\nEverything is in the Mamas & Papas sale right now, so I've shown the sale price next to the original. The sale ends this weekend, and prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#christmasoutfit #babysfirstchristmas #christmasbaby #babyclothes #ukmum",
     offer: "Sale prices checked on 3 December. The Mamas & Papas sale ends late on Sunday 6 December, after which these pieces go back to full price.",
     // DRAFT until Gemma says publish. The Mamas & Papas sale ends late on Sunday 6 Dec 2026: from
     // Monday 7 Dec remove the offer line, the sale flags (see data/products.ts) and the sale wording
