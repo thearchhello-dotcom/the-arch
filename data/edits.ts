@@ -31,6 +31,31 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "little-christmas-wardrobe-26",
+    title: "The Little Christmas Wardrobe",
+    searchTitle: "Mamas & Papas baby Christmas clothes: sleepsuits, outfits and jumpers",
+    instagram: "The Little Christmas Wardrobe 🎄\n\n22 festive pieces for little ones, from first Christmas sleepsuits to Christmas Day outfits and cosy jumpers. Think berry reds, bows, cream knits and plenty of Santa 🎅\n\nEverything is in the Mamas & Papas sale right now, so I've shown the sale price next to the original. The sale ends this weekend, and prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#christmasoutfit #babysfirstchristmas #christmasbaby #babyclothes #ukmum",
+    offer: "Sale prices checked on 3 December. The Mamas & Papas sale ends late on Sunday 6 December, after which these pieces go back to full price.",
+    // The Mamas & Papas sale ends late on Sunday 6 Dec 2026. From Monday 7 Dec: delete the offer line,
+    // the sale flags on the mp-lcw- pieces (data/products.ts) and the sale paragraph in the caption,
+    // and switch the pictures to the -full- versions stored in public/edits/.
+    published: "2026-12-03",
+    section: "outfits",
+    season: "Christmas 2026",
+    boardImage: "/edits/little-christmas-wardrobe-26-board-1.png",
+    moreBoards: ["/edits/little-christmas-wardrobe-26-board-2.png", "/edits/little-christmas-wardrobe-26-board-3.png"],
+    cardImage: "/edits/little-christmas-wardrobe-26-card.png",
+    shareImage: "/edits/little-christmas-wardrobe-26-share.png",
+    palette: ["#7A1F35", "#E8B7BD", "#FBF6EA", "#C9A24A"],
+    description:
+      "Baby Christmas clothes from Mamas & Papas, on three boards: sleepsuits and first Christmas pieces, Christmas Day outfits and Christmas jumpers. 22 pieces, every one linked, with what each costs.",
+    looks: [
+      { label: "Christmas Day Outfits", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["mp-lcw-wreath-set", "mp-lcw-red-bow-cardigan-set", "mp-lcw-mr-santa-set", "mp-lcw-cord-bloomer-set", "mp-lcw-green-bow-dress", "mp-lcw-velour-romper", "mp-lcw-berry-dungarees-set", "mp-lcw-red-xmas-top-leggings"] },
+      { label: "Sleepsuits & First Christmas", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["mp-lcw-first-xmas-bodysuit", "mp-lcw-first-xmas-aio", "mp-lcw-first-xmas-bunny-aio", "mp-lcw-berry-bow-aio", "mp-lcw-santa-print-aio", "mp-lcw-printed-zip-sleepsuit", "mp-lcw-red-stripe-pyjamas", "mp-lcw-pom-pom-booties"] },
+      { label: "Christmas Jumpers", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["mp-lcw-santa-jumper", "mp-lcw-bunny-bow-jumper", "mp-lcw-hohoho-jumper", "mp-lcw-candy-cane-sweatshirt", "mp-lcw-santa-van-sweatshirt", "mp-lcw-icon-sweat-set"] },
+    ],
+  },
+  {
     slug: "babys-first-christmas-26",
     title: "Baby's First Christmas: Part Two",
     searchTitle: "Baby's first Christmas gifts by budget: under £30, under £50 and from £50",
