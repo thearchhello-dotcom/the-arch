@@ -35,13 +35,17 @@ export const edits: Edit[] = [
     title: "The Storage Edit",
     searchTitle: "Kids' room storage ideas: baskets, shelves, toy boxes and crates",
     instagram: "The Storage Edit 🧺\n\n29 storage ideas for a little one's room, from £14.95 to £749: statement baskets, soft and woven baskets, shelves and bookcases, and toy boxes and crates. Think stripes, rattan, soft pebbles and plenty of room for the toys.\n\nA few are reduced at the moment, so I've shown the sale price next to the original. Prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#kidsroom #nurseryideas #toystorage #kidsroomdecor #ukmum",
-    // DRAFT until Gemma says publish; the four boards are still to come (until then the page draws
-    // itself from its colours). Prices as sent on 9 Dec 2026; recheck before publishing.
+    // DRAFT until Gemma says publish. Prices as sent on 9 Dec 2026; recheck before publishing.
+    // The Zuri House crochet bag is "from 21.00" on Scandiborn but the board shows 21.00.
     draft: true,
     plannedFor: "December",
     section: "nursery",
     season: "Winter 2026",
-    palette: ["#C99A4B", "#8FA383", "#E8D9BF", "#B7664A"],
+    boardImage: "/edits/storage-edit-26-board-1.png",
+    moreBoards: ["/edits/storage-edit-26-board-2.png", "/edits/storage-edit-26-board-3.png", "/edits/storage-edit-26-board-4.png"],
+    cardImage: "/edits/storage-edit-26-card.png",
+    shareImage: "/edits/storage-edit-26-share.png",
+    palette: ["#1F294D", "#E3A83B", "#E8D9BF", "#B7664A"],
     description:
       "29 storage ideas for a baby's or child's room from Scandiborn: statement baskets, soft and woven baskets, shelves and bookcases, and toy boxes and crates. Every piece linked, with what each costs.",
     looks: [
