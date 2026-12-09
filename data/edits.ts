@@ -31,6 +31,31 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "storage-edit-26",
+    title: "The Storage Edit",
+    searchTitle: "Kids' room storage ideas: baskets, shelves, toy boxes and crates",
+    instagram: "The Storage Edit 🧺\n\n29 storage ideas for a little one's room, from £14.95 to £749: statement baskets, soft and woven baskets, shelves and bookcases, and toy boxes and crates. Think stripes, rattan, soft pebbles and plenty of room for the toys.\n\nA few are reduced at the moment, so I've shown the sale price next to the original. Prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#kidsroom #nurseryideas #toystorage #kidsroomdecor #ukmum",
+    // Prices as Gemma sent them on 9 Dec 2026. Five CuddleCo pieces are reduced (was prices on the
+    // pieces); recheck them. The Zuri House crochet bag and the Little Dutch quilted basket say "from"
+    // on the board but show one price here, which Gemma accepted.
+    published: "2026-12-09",
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/storage-edit-26-board-1.png",
+    moreBoards: ["/edits/storage-edit-26-board-2.png", "/edits/storage-edit-26-board-3.png", "/edits/storage-edit-26-board-4.png"],
+    cardImage: "/edits/storage-edit-26-card.png",
+    shareImage: "/edits/storage-edit-26-share.png",
+    palette: ["#1F294D", "#E3A83B", "#E8D9BF", "#B7664A"],
+    description:
+      "29 storage ideas for a baby's or child's room from Scandiborn: statement baskets, soft and woven baskets, shelves and bookcases, and toy boxes and crates. Every piece linked, with what each costs.",
+    looks: [
+      { label: "Statement baskets", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-storage-nobodinoz-green-blue", "sb-storage-nobodinoz-pink-curry", "sb-storage-nobodinoz-maroon", "sb-storage-nobodinoz-mustard", "sb-storage-bb-lion", "sb-storage-bb-starfish", "sb-storage-bb-toadstool"] },
+      { label: "Soft & woven baskets", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-storage-ld-goose", "sb-storage-ld-quilted-fairy", "sb-storage-avery-quilted", "sb-storage-avery-maize-set", "sb-storage-zuri-crochet-bag", "sb-storage-cc-country-cottage", "sb-storage-cc-dutch-house"] },
+      { label: "Shelves & bookcases", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-storage-oeuf-mini-library", "sb-storage-oliver-wall-shelving", "sb-storage-cc-clara-wall-shelf", "sb-storage-cc-playhouse-bookcase", "sb-storage-cc-bear-book-storage", "sb-storage-cc-bear-shelf", "sb-storage-cc-aria-wave", "sb-storage-cc-aria-3-tier", "sb-storage-cc-aria-5-tier"] },
+      { label: "Toy boxes & crates", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-storage-oliver-storage-box", "sb-storage-ltv-toy-box", "sb-storage-cc-clara-storage-box", "sb-storage-cc-beaumont-box", "sb-storage-liewood-dino", "sb-storage-liewood-peach"] },
+    ],
+  },
+  {
     slug: "little-christmas-wardrobe-26",
     title: "The Little Christmas Wardrobe",
     searchTitle: "Mamas & Papas baby Christmas clothes: sleepsuits, outfits and jumpers",
