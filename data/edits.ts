@@ -618,18 +618,18 @@ export const edits: Edit[] = [
     slug: "little-christmas-presents-26",
     title: "The Little Christmas Present Edit",
     searchTitle: "Christmas gifts under £40 for babies and toddlers",
-    instagram: "The little Christmas present edit 🎄\n\nSix presents for babies and toddlers, every one under £40: a wooden guitar, an activity cube, colourful building blocks, a stripy tent, a music set and a soft toy gift box.\n\nNobody needs all six, so pick one. Four are reduced at the moment, so I've shown the sale price next to the original. Prices start from £26, and prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasgifts #toddlergifts #babygifts #stockingfillers #ukmum",
+    instagram: "The little Christmas present edit 🎄\n\nSeven presents for babies and toddlers, every one under £40: a wooden guitar, an activity cube, colourful building blocks, a cuddle doll, a stripy tent, a music set and a soft toy gift box.\n\nNobody needs all seven, so pick one. Four are reduced at the moment, so I've shown the sale price next to the original. Prices start from £24.95, and prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasgifts #toddlergifts #babygifts #stockingfillers #ukmum",
     pins: [
       {
             "label": "The whole edit",
-            "title": "Christmas gifts under £40 for babies and toddlers: 6 ideas",
-            "description": "Six Christmas presents for babies and toddlers, all under £40: a wooden guitar, activity cube, building blocks, tent, music set and a soft toy gift box. Pick one. From Scandiborn and Mamas & Papas, every piece linked at thearchedits.co.uk",
+            "title": "Christmas gifts under £40 for babies and toddlers: 7 ideas",
+            "description": "Seven Christmas presents for babies and toddlers, all under £40: a wooden guitar, activity cube, building blocks, cuddle doll, tent, music set and a soft toy gift box. Pick one. From Scandiborn and Mamas & Papas, every piece linked at thearchedits.co.uk",
             "tags": "#christmasgifts #toddlergifts #babygifts #stockingfillers #ukmum"
       },
       {
       "label": "Stripy tent",
       "title": "Stripy play tent: a cosy Christmas gift for toddlers, £32.95",
-      "description": "The Kids Concept play tent in stripe light blue, from Scandiborn at £32.95. One of six Christmas gift ideas for babies and toddlers, all under £40. Every piece linked at thearchedits.co.uk",
+      "description": "The Kids Concept play tent in stripe light blue, from Scandiborn at £32.95. One of seven Christmas gift ideas for babies and toddlers, all under £40. Every piece linked at thearchedits.co.uk",
       "tags": "#playtent #toddlergifts #christmasgifts #kidsroom #ukmum"
       }
     ],
@@ -645,17 +645,18 @@ export const edits: Edit[] = [
     boardImage: "/edits/little-christmas-presents-26-board.png",
     palette: ["#F4EFE6", "#E8C4C0", "#B9C7B0", "#B7C9D9"],
     description:
-      "Six Christmas gifts for a baby or toddler, every one under £40: a wooden guitar, building blocks, a tent and more. Pick one, with what each costs.",
+      "Seven Christmas gifts for a baby or toddler, every one under £40: a wooden guitar, building blocks, a cuddle doll, a tent and more. Pick one, with what each costs.",
     looks: [
       {
         label: "Baby & Toddler",
         kind: "shortlist",
         // Hidden on 10 Dec 2026, still in data/products.ts: "sb-noahs-ark" (its Scandiborn link goes to a
-        // 404 and it is gone from their search) and "sb-baby-doll-rosa" (out of stock, "back soon").
-        // Put them back here if they return; the wording that mentioned them was changed to six pieces.
+        // 404 and it is gone from their search) and "sb-baby-doll-rosa" (out of stock, "expected soon"),
+        // replaced here by "sb-cuddle-doll-rosa". The Bigjigs Noah's ark (52.95) is over the edit's 40
+        // pound limit, so it is not used. Put the hidden pieces back here if they return.
         productIds: [
           "sb-little-dutch-guitar", "sb-activity-cube-fairy-garden", "mp-le-toy-van-blocks",
-          "sb-kids-concept-tent", "sb-music-set-green", "mp-babyplay-gift-box",
+          "sb-cuddle-doll-rosa", "sb-kids-concept-tent", "sb-music-set-green", "mp-babyplay-gift-box",
         ],
       },
     ],
