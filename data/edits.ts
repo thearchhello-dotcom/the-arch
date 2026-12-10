@@ -618,7 +618,7 @@ export const edits: Edit[] = [
     slug: "little-christmas-presents-26",
     title: "The Little Christmas Present Edit",
     searchTitle: "Christmas gifts under £40 for babies and toddlers",
-    instagram: "The little Christmas present edit 🎄\n\nEight presents for babies and toddlers, every one under £40: a Noah's ark, a wooden guitar, an activity cube, colourful building blocks, a baby doll in her carrycot, a stripy tent, a music set and a soft toy gift box.\n\nNobody needs all eight, so pick one. Prices start from £30.60, with every piece linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasgifts #toddlergifts #babygifts #stockingfillers #ukmum",
+    instagram: "The little Christmas present edit 🎄\n\nEight presents for babies and toddlers, every one under £40: a Noah's ark, a wooden guitar, an activity cube, colourful building blocks, a baby doll in her carrycot, a stripy tent, a music set and a soft toy gift box.\n\nNobody needs all eight, so pick one. Prices start from £26, with every piece linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasgifts #toddlergifts #babygifts #stockingfillers #ukmum",
     pins: [
       {
             "label": "The whole edit",
@@ -653,7 +653,7 @@ export const edits: Edit[] = [
     season: "Christmas 2026",
     plannedFor: "Early October, alongside The Big Christmas Present Edit",
     published: "2026-09-30",
-    updated: "2026-09-30",
+    updated: "2026-12-10",
     boardImage: "/edits/little-christmas-presents-26-board.png",
     palette: ["#F4EFE6", "#E8C4C0", "#B9C7B0", "#B7C9D9"],
     description:
