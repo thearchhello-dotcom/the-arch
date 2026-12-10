@@ -173,8 +173,27 @@ body::before {
    than cutting off at its edges. */
 .hero-copy {
   background: radial-gradient(ellipse closest-side, var(--color-cream) 62%, transparent 100%);
-  padding: 1.75rem 2.5rem;
-  margin: -1.75rem -2.5rem;
+  /* The sideways reach must never be more than the page's own side padding, or the
+     page becomes wider than the screen and shifts on a phone. The homepage section
+     pads 20px on a phone (px-5), 32px from 640px (sm:px-8) and 56px from 768px
+     (md:px-14), so the reach is 1.25rem, 2rem, then 2.5rem. It was a fixed 2.5rem,
+     which overflowed by 20px on every phone. */
+  padding: 1.75rem 1.25rem;
+  margin: -1.75rem -1.25rem;
+}
+
+@media (min-width: 640px) {
+  .hero-copy {
+    padding: 1.75rem 2rem;
+    margin: -1.75rem -2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-copy {
+    padding: 1.75rem 2.5rem;
+    margin: -1.75rem -2.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
