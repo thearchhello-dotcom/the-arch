@@ -30,8 +30,8 @@ export default function JournalIndexPage() {
           Guides, with every piece priced up.
         </h1>
         <p className="text-lg leading-relaxed text-ink-soft">
-          Gift guides and notes from {site.owner} in Cumbria. Every piece in a guide is linked, and
-          every guide has a filter in the shop, so you can see what is in it in one place.
+          Gift ideas and styling notes from me, here in Cumbria. Everything I pick is linked and
+          priced, and each guide has its own filter in the shop, so you can see it all together.
         </p>
       </section>
 
