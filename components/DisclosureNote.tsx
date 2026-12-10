@@ -12,7 +12,7 @@ export default function DisclosureNote({ className = "", noun = "edit" }: { clas
     <p
       className={`text-sm leading-relaxed text-ink-soft bg-card border border-line rounded-2xl px-5 py-4 ${className}`}
     >
-      <strong className="text-ink font-semibold">A note on links:</strong> some links in this {noun}
+      <strong className="text-ink font-semibold">A note on links:</strong> some links in this {noun}{" "}
       are affiliate links, which means The Arch may earn a small commission if you buy
       through one &mdash; at no extra cost to you. It never affects which pieces are chosen or
       what&apos;s said about them.{" "}
