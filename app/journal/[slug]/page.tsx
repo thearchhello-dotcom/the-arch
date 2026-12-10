@@ -156,6 +156,13 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
               </h2>
             );
           }
+          if (block.type === "h3") {
+            return (
+              <h3 key={i} className="font-display text-xl font-semibold text-ink mt-8 mb-2 max-w-2xl">
+                {block.text}
+              </h3>
+            );
+          }
           if (block.type === "p") {
             return (
               <p key={i} className="leading-loose text-ink-soft mb-4 max-w-2xl">

@@ -231,6 +231,8 @@ export interface Edit {
  *  the same three pieces. */
 export type JournalBlock =
   | { type: "h2"; text: string }
+  /** A smaller heading, for naming one pick inside a section. */
+  | { type: "h3"; text: string }
   | { type: "p"; text: string }
   /** A grid of pieces from data/products.ts, by id. The tiles are the same ones
    *  the shop uses, so prices, sales and tracked links always agree with it. */
