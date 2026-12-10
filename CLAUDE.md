@@ -36,6 +36,20 @@ priced item, a sale) is said out loud rather than smoothed over.
   `npx next start -p <port>`) before pushing. Vercel previews sit behind
   Gemma's login, so they can't be used for checking.
 
+## The Journal (/journal)
+
+Gift guides, and any other kind of post Gemma thinks of. Posts live in
+`data/journal.ts`; a post is a list of blocks (`h2`, `p`, and `products` with
+ids from `data/products.ts`). `kind` is free text ("Gift guide", "Styling
+notes"), so a new sort of post needs no code change. Everything else follows
+by itself: `/journal`, `/journal/<slug>`, the sitemap, a Journal link in the
+menu and footer (only once a post is live), a "From the Journal" filter in the
+shop, and an "In the Journal" line on every piece that appears in a post.
+Gemma sends the idea and the pieces; Claude drafts the text for her to read and
+correct before it goes live. A post needs `description`, `published` and `updated`
+dates set by hand (see Search below), a hand-written `instagram` caption in the
+caption style below, and the affiliate note stays above the first link.
+
 ## Rules
 
 - British English. No emoji in files, commits or page copy. Plain voice.

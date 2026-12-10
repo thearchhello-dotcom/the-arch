@@ -224,3 +224,46 @@ export interface Edit {
    *  appears when there's a note. */
   note?: string;
 }
+
+
+/** One block of a Journal post, in reading order. A post is a list of these, so
+ *  a gift guide, a styling note or anything else Gemma thinks of is built from
+ *  the same three pieces. */
+export type JournalBlock =
+  | { type: "h2"; text: string }
+  | { type: "p"; text: string }
+  /** A grid of pieces from data/products.ts, by id. The tiles are the same ones
+   *  the shop uses, so prices, sales and tracked links always agree with it. */
+  | { type: "products"; ids: string[]; heading?: string; note?: string };
+
+export interface JournalPost {
+  slug: string;
+  title: string;
+
+  /** What sort of post this is, shown above the title: "Gift guide", "Styling
+   *  notes", "Nursery planning". Free text on purpose, so a new kind of post
+   *  needs no change to the site. */
+  kind: string;
+
+  /** Same job as an edit's searchTitle: what the post is for, in the words a
+   *  parent would search. Optional; the title is used when it is missing. */
+  searchTitle?: string;
+  description: string;
+  /** A few sentences in Gemma's voice, shown under the description. */
+  intro?: string;
+  body: JournalBlock[];
+
+  /** ISO dates, set by hand and only when something real changes (see the
+   *  Search notes in CLAUDE.md). */
+  published?: string;
+  updated?: string;
+
+  /** Hidden from the live site while true; visible when running `npm run dev`. */
+  draft?: boolean;
+  plannedFor?: string;
+
+  /** Captions, written by hand like an edit's. Shown in the Studio. */
+  instagram?: string;
+  tiktok?: string;
+  tiktokHook?: string;
+}

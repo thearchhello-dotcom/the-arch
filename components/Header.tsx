@@ -1,9 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { publishedPosts } from "@/data/journal";
 
+// The Journal link appears once there is a live post, so there is never a menu
+// item that leads to an empty page.
 const NAV = [
   { href: "/shop", label: "Shop" },
   { href: "/edits", label: "Edits" },
+  ...(publishedPosts.length ? [{ href: "/journal", label: "Journal" }] : []),
   { href: "/how-we-choose", label: "How it works" },
   { href: "/about", label: "About" },
 ];

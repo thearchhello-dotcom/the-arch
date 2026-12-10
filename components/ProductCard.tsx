@@ -1,11 +1,19 @@
 import { site } from "@/lib/site";
 import { popFor } from "@/lib/pops";
 import { affiliateHref, canShowImage } from "@/lib/affiliate";
+import Link from "next/link";
 import type { Product } from "@/lib/types";
 import GarmentIcon from "./GarmentIcon";
 import AffiliateLink from "./AffiliateLink";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+  seenIn = [],
+}: {
+  product: Product;
+  /** Journal posts this piece appears in, shown as small links under the price. */
+  seenIn?: { slug: string; title: string }[];
+}) {
   // Was two oatmeal tints split by category, which made a shop page of thirty
   // products read as one large beige rectangle. Now a bright per-product
   // colour, and the icon goes ink on all of them — a tinted icon on a tinted
@@ -56,6 +64,19 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </span>
       </div>
+      {seenIn.length > 0 && (
+        <p className="text-xs text-ink-faint leading-snug">
+          In the Journal:{" "}
+          {seenIn.slice(0, 2).map((post, i) => (
+            <span key={post.slug}>
+              {i > 0 && ", "}
+              <Link href={`/journal/${post.slug}`} className="underline underline-offset-4 hover:text-terracotta">
+                {post.title}
+              </Link>
+            </span>
+          ))}
+        </p>
+      )}
       <AffiliateLink href={affiliateHref(product)} retailer={product.retailer} />
     </div>
   );

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { publishedEdits } from "@/data/edits";
+import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
 
 const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] = [
@@ -9,6 +10,7 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
     links: [
       { href: "/shop", label: "Shop" },
       { href: "/edits", label: "All edits" },
+      ...(publishedPosts.length ? [{ href: "/journal", label: "The Journal" }] : []),
       { href: `/edits/${publishedEdits[0]?.slug ?? ""}`, label: "Latest edit" },
     ],
   },

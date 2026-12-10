@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ShopFilters from "@/components/ShopFilters";
 import DisclosureNote from "@/components/DisclosureNote";
 import type { Category } from "@/lib/types";
+import { journalForShop } from "@/data/journal";
 
 export const metadata: Metadata = {
   title: "Shop the catalogue",
@@ -17,11 +18,14 @@ const VALID_CATEGORIES: Category[] = ["Baby", "Girls", "Boys", "Nursery"];
 export default async function ShopPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; journal?: string }>;
 }) {
   const resolvedParams = await searchParams;
   const requested = resolvedParams.category as Category | undefined;
   const initialCategory = requested && VALID_CATEGORIES.includes(requested) ? requested : "All";
+  // /shop?journal=<post slug>, from "See these pieces in the shop" on a post.
+  const journal = journalForShop();
+  const initialJournal = journal.some((j) => j.slug === resolvedParams.journal) ? resolvedParams.journal : undefined;
 
   return (
     <>
@@ -37,7 +41,7 @@ export default async function ShopPage({
         <DisclosureNote className="max-w-2xl" />
       </section>
       <section className="px-5 pb-16 sm:px-8 sm:pb-24 md:px-14">
-        <ShopFilters initialCategory={initialCategory} />
+        <ShopFilters initialCategory={initialCategory} journal={journal} initialJournal={initialJournal} />
         <p className="text-xs text-ink-faint mt-10">
           Pictures show for shops that have approved The Arch on their affiliate programme; every
           other piece shows an icon. Prices are correct at the time of writing and change often.

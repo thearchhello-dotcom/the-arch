@@ -50,10 +50,29 @@ function Chip({
   );
 }
 
-export default function ShopFilters({ initialCategory }: { initialCategory?: Category | "All" }) {
+export type JournalFilter = { slug: string; title: string; kind: string; ids: string[] };
+
+export default function ShopFilters({
+  initialCategory,
+  journal = [],
+  initialJournal,
+}: {
+  initialCategory?: Category | "All";
+  /** Live Journal posts and the pieces in each, for the "From the Journal" filter. */
+  journal?: JournalFilter[];
+  initialJournal?: string;
+}) {
   const [category, setCategory] = useState<Category | "All">(initialCategory ?? "All");
   const [retailer, setRetailer] = useState<Retailer | "All">("All");
   const [kind, setKind] = useState<string>("All");
+  const [post, setPost] = useState<string>(initialJournal ?? "All");
+  // Piece id -> the posts it appears in, for the "seen in" line on each tile.
+  const seenIn = useMemo(() => {
+    const m = new Map<string, { slug: string; title: string }[]>();
+    for (const j of journal) for (const id of j.ids) m.set(id, [...(m.get(id) ?? []), { slug: j.slug, title: j.title }]);
+    return m;
+  }, [journal]);
+  const inPost = useMemo(() => new Set(journal.find((j) => j.slug === post)?.ids ?? []), [journal, post]);
   const [query, setQuery] = useState("");
 
   // /shop?q=pramsuit, from "See all in the shop" on the edits page.
@@ -81,10 +100,11 @@ export default function ShopFilters({ initialCategory }: { initialCategory?: Cat
         if (!((category === "All" || p.category === category) && (retailer === "All" || p.retailer === retailer))) return false;
         const k = KINDS.find((x) => x.label === kind);
         if (k?.types && !(k.types as readonly string[]).includes(p.type)) return false;
+        if (post !== "All" && !inPost.has(p.id)) return false;
         if (parsed.words.length === 0 && parsed.maxPrice === null) return true;
         return pieceMatches(parsed, searchable.get(p.id) ?? [], p.onSale && p.salePrice ? p.salePrice : p.price);
       }),
-    [category, retailer, kind, parsed, searchable]
+    [category, retailer, kind, post, inPost, parsed, searchable]
   );
 
   return (
@@ -114,6 +134,17 @@ export default function ShopFilters({ initialCategory }: { initialCategory?: Cat
             <Chip key={k.label} label={k.label} active={k.label === kind} onClick={() => setKind(k.label)} variant="category" />
           ))}
         </div>
+        {journal.length > 0 && (
+          <div className="flex gap-2.5 flex-wrap items-center" role="group" aria-label="Filter by Journal post">
+            <span className="font-body font-bold text-xs tracking-widest uppercase text-terracotta mr-1">
+              From the Journal
+            </span>
+            <Chip label="All" active={post === "All"} onClick={() => setPost("All")} variant="retailer" />
+            {journal.map((j) => (
+              <Chip key={j.slug} label={j.title} active={post === j.slug} onClick={() => setPost(j.slug)} variant="retailer" />
+            ))}
+          </div>
+        )}
         <div className="flex gap-2.5 flex-wrap">
           {RETAILERS.map((r) => (
             <Chip key={r} label={r} active={r === retailer} onClick={() => setRetailer(r)} variant="retailer" />
@@ -122,7 +153,7 @@ export default function ShopFilters({ initialCategory }: { initialCategory?: Cat
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} seenIn={seenIn.get(product.id)} />
         ))}
       </div>
       {filtered.length === 0 && (

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { publishedEdits } from "@/data/edits";
+import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
 
 /**
@@ -17,7 +18,7 @@ import { site } from "@/lib/site";
  * put forward for ranking.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const dates = publishedEdits
+  const dates = [...publishedEdits, ...publishedPosts]
     .map((e) => e.updated ?? e.published)
     .filter((d): d is string => Boolean(d))
     .sort();
@@ -40,5 +41,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...hubs, ...edits, ...pages];
+  // The Journal list and each post, only once there is a live post, with the
+  // date the post really changed, like an edit.
+  const journal: MetadataRoute.Sitemap = publishedPosts.length
+    ? [
+        {
+          url: `${site.domain}/journal`,
+          ...(publishedPosts[0].updated ?? publishedPosts[0].published
+            ? { lastModified: new Date((publishedPosts[0].updated ?? publishedPosts[0].published) as string) }
+            : {}),
+        },
+        ...publishedPosts.map((post) => {
+          const d = post.updated ?? post.published;
+          return { url: `${site.domain}/journal/${post.slug}`, ...(d ? { lastModified: new Date(d) } : {}) };
+        }),
+      ]
+    : [];
+
+  return [...hubs, ...edits, ...journal, ...pages];
 }
