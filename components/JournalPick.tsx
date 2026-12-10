@@ -3,6 +3,7 @@ import { popFor } from "@/lib/pops";
 import { affiliateHref, canShowImage } from "@/lib/affiliate";
 import type { Product } from "@/lib/types";
 import GarmentIcon from "./GarmentIcon";
+import { Doodle } from "./Doodles";
 
 /**
  * One pick in a Journal post: a white card with the photo on the left (on top
@@ -12,7 +13,7 @@ import GarmentIcon from "./GarmentIcon";
  * Arch and only from the address stored on the piece, exactly as on the shop
  * page. Any piece without one falls back to the garment icon.
  */
-export default function JournalPick({ product }: { product: Product }) {
+export default function JournalPick({ product, index = 0 }: { product: Product; index?: number }) {
   const href = affiliateHref(product);
   const price = product.onSale && product.salePrice ? product.salePrice : product.price;
   const onSale = Boolean(product.onSale && product.salePrice);
@@ -22,8 +23,18 @@ export default function JournalPick({ product }: { product: Product }) {
     ? product.name.slice(product.brand.length).replace(/^[\s:,-]+/, "")
     : product.name;
 
+  // Cards sit a hair off square, alternately, like pictures stuck into a scrapbook,
+  // each with a little pen doodle on a corner.
+  const tilt = index % 2 === 0 ? -0.7 : 0.7;
+  const corner = (["star", "heart", "sparkle", "moon"] as const)[index % 4];
+  const cornerColour = (["gold", "terracotta", "sky", "sage"] as const)[index % 4];
+
   return (
-    <div className="my-6 max-w-2xl rounded-[24px] bg-white border border-line p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center shadow-[0_14px_34px_-26px_rgba(74,55,42,0.45)]">
+    <div
+      className="relative my-7 max-w-2xl rounded-[24px] bg-white border-2 border-dashed border-taupe/45 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center shadow-[0_14px_34px_-26px_rgba(74,55,42,0.45)]"
+      style={{ transform: `rotate(${tilt}deg)` }}
+    >
+      <Doodle kind={corner} colour={cornerColour} size={34} rotate={tilt * 14} filled className="absolute -top-3.5 -right-2" />
       <div
         className={`aspect-square w-full sm:w-[210px] shrink-0 rounded-2xl overflow-hidden flex items-center justify-center ${
           showImage ? "bg-white" : popFor(product.id)
@@ -45,9 +56,7 @@ export default function JournalPick({ product }: { product: Product }) {
       </div>
       <div className="flex flex-col gap-2.5 flex-1 min-w-0">
         {product.brand && (
-          <span className="font-body font-bold text-[11px] tracking-[0.18em] uppercase text-terracotta">
-            {product.brand}
-          </span>
+          <span className="font-hand text-xl leading-none text-terracotta">{product.brand}</span>
         )}
         <h3 className="font-display text-xl font-semibold leading-snug text-ink">{name}</h3>
         <p className="flex items-center gap-2.5 flex-wrap">

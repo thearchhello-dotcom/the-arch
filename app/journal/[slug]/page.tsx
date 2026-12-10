@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import PatternBand from "@/components/PatternBand";
 import Footer from "@/components/Footer";
 import JournalPick from "@/components/JournalPick";
+import { Doodle, DoodleArrow, DoodleDivider, DoodleUnderline } from "@/components/Doodles";
 import PaletteArt from "@/components/PaletteArt";
 import GarmentIcon from "@/components/GarmentIcon";
 import Newsletter from "@/components/Newsletter";
@@ -124,8 +125,11 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
   const at = Math.max(0, publishedPosts.findIndex((p) => p.slug === post.slug));
   const more = others.length <= 3 ? others : [0, 1, 2].map((k) => others[(at + k) % others.length]);
 
+  let headingNo = 0;
+  let pickNo = 0;
+
   return (
-    <div className="relative">
+    <div className="relative overflow-x-clip">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <PatternBand className="h-[280px]" />
@@ -141,7 +145,11 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
       )}
 
       {/* The top of the post: title, byline, then four of the pieces as the picture. */}
-      <section className="over-pattern px-5 pt-10 pb-6 sm:px-8 sm:pt-16 md:px-14 flex flex-col gap-4 sm:gap-5 max-w-3xl">
+      <section className="over-pattern relative px-5 pt-10 pb-6 sm:px-8 sm:pt-16 md:px-14 flex flex-col gap-4 sm:gap-5 max-w-3xl">
+        <div aria-hidden="true" className="absolute right-5 top-8 sm:right-10 sm:top-14 flex items-start gap-1.5">
+          <Doodle kind="sparkle" colour="sky" size={22} rotate={8} />
+          <Doodle kind="star" colour="gold" size={34} rotate={14} filled className="mt-3" />
+        </div>
         <nav aria-label="Breadcrumb" className="font-body font-bold text-xs tracking-widest uppercase text-terracotta">
           <ol className="flex flex-wrap items-center gap-x-2">
             <li>
@@ -161,39 +169,51 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
         {publishedOn && (
           <p className="text-sm text-ink-faint">
             {publishedOn} &middot; Written by {site.owner}
-            {updatedOn && <> &middot; updated {updatedOn}</>}
+            {updatedOn && <> &middot; updated {updatedOn}</>}{" "}
+            <Doodle kind="heart" colour="terracotta" size={15} filled className="inline-block align-[-2px]" />
           </p>
         )}
       </section>
 
       {heroPieces.length > 0 && (
-        <section className="px-5 pb-5 sm:px-8 md:px-14">
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-xl">
-            {heroPieces.map((p) => {
-              const showImage = site.showProductImages && canShowImage(p.retailer) && p.imageUrl;
-              return (
-                <div
-                  key={p.id}
-                  className={`aspect-square rounded-[22px] overflow-hidden flex items-center justify-center ${
-                    showImage ? "bg-white border border-line" : popFor(p.id)
-                  }`}
-                >
-                  {showImage ? (
-                    // The shop's own photograph, from where the shop hosts it (see ProductCard).
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={p.imageUrl}
-                      alt={p.name}
-                      loading="eager"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain"
-                    />
-                  ) : (
-                    <GarmentIcon type={p.type} color="#4A372A" size={56} />
-                  )}
-                </div>
-              );
-            })}
+        <section className="relative px-5 pb-6 sm:px-8 md:px-14">
+          <div className="relative max-w-xl">
+            <Doodle kind="star" colour="gold" size={40} rotate={-10} filled className="absolute -top-5 -left-2 z-10" />
+            <Doodle kind="moon" colour="sky" size={34} rotate={12} className="absolute -top-4 -right-1 z-10" />
+            <Doodle kind="sparkle" colour="berry" size={26} rotate={6} className="absolute -bottom-4 -left-1 z-10" />
+            <div className="grid grid-cols-2 gap-4 sm:gap-5">
+              {heroPieces.map((p, i) => {
+                const showImage = site.showProductImages && canShowImage(p.retailer) && p.imageUrl;
+                const tilts = [-2, 1.6, 1.2, -1.5];
+                return (
+                  <div
+                    key={p.id}
+                    className={`aspect-square rounded-[20px] overflow-hidden flex items-center justify-center border-[5px] border-white shadow-[0_14px_30px_-18px_rgba(74,55,42,0.55)] ${
+                      showImage ? "bg-white" : popFor(p.id)
+                    }`}
+                    style={{ transform: `rotate(${tilts[i % 4]}deg)` }}
+                  >
+                    {showImage ? (
+                      // The shop's own photograph, from where the shop hosts it (see ProductCard).
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={p.imageUrl}
+                        alt={p.name}
+                        loading="eager"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <GarmentIcon type={p.type} color="#4A372A" size={56} />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div aria-hidden="true" className="flex items-center gap-2 mt-4 ml-3">
+            <DoodleArrow colour="terracotta" className="-scale-y-100 rotate-[-8deg]" />
+            <span className="font-hand text-[26px] leading-none text-terracotta">my Christmas picks</span>
           </div>
         </section>
       )}
@@ -214,13 +234,34 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
         <p className="max-w-[640px] text-lg leading-relaxed text-ink-soft">{post.intro ?? post.description}</p>
       </section>
 
-      <article className="px-5 pb-10 sm:px-8 md:px-14">
+      <article className="relative px-5 pb-10 sm:px-8 md:px-14">
+        {/* Scattered doodles in the margin on wide screens only, where there is room beside the text. */}
+        <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[24%] pointer-events-none">
+          <Doodle kind="star" colour="gold" size={58} rotate={12} filled className="absolute top-[4%] right-[34%]" />
+          <Doodle kind="moon" colour="sky" size={50} rotate={-8} className="absolute top-[17%] right-[12%]" />
+          <Doodle kind="heart" colour="terracotta" size={46} rotate={10} filled className="absolute top-[31%] right-[38%]" />
+          <Doodle kind="sparkle" colour="berry" size={44} rotate={4} className="absolute top-[46%] right-[16%]" />
+          <Doodle kind="swirl" colour="sage" size={54} rotate={-12} className="absolute top-[60%] right-[40%]" />
+          <Doodle kind="star" colour="terracotta" size={46} rotate={-14} className="absolute top-[74%] right-[14%]" />
+          <Doodle kind="dots" colour="gold" size={48} className="absolute top-[86%] right-[36%]" />
+        </div>
         {post.body.map((block, i) => {
           if (block.type === "h2") {
+            const kinds = ["star", "moon", "heart", "sparkle"] as const;
+            const cols = ["gold", "sky", "terracotta", "berry"] as const;
+            const underlines = ["gold", "sage", "sky", "terracotta"] as const;
+            const n = headingNo++;
             return (
-              <h2 key={i} className="font-display text-[28px] font-semibold text-ink mt-12 mb-3 max-w-[640px]">
-                {block.text}
-              </h2>
+              <div key={i}>
+                {n > 0 && <DoodleDivider />}
+                <div className={`${n > 0 ? "" : "mt-10"} mb-4 max-w-[640px]`}>
+                  <div className="flex items-center gap-2.5">
+                    <Doodle kind={kinds[n % 4]} colour={cols[n % 4]} size={30} rotate={n % 2 ? 10 : -10} filled={kinds[n % 4] !== "sparkle"} />
+                    <h2 className="font-display text-[28px] font-semibold leading-tight text-ink">{block.text}</h2>
+                  </div>
+                  <DoodleUnderline colour={underlines[n % 4]} width={150} className="mt-1 ml-10" />
+                </div>
+              </div>
             );
           }
           if (block.type === "h3") {
@@ -237,14 +278,23 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
               </p>
             );
           }
+          if (block.type === "note") {
+            return (
+              <p key={i} className="font-hand text-[28px] leading-snug text-terracotta mt-6 mb-4 max-w-[640px] -rotate-1">
+                {block.text}
+              </p>
+            );
+          }
           if (block.type === "callout") {
             return (
               <aside
                 key={i}
-                className="my-10 max-w-2xl rounded-[24px] bg-[#8FA383]/20 border border-[#8FA383]/50 px-6 py-6 sm:px-8"
+                className="relative my-12 max-w-2xl rounded-[26px] bg-[#8FA383]/20 border-2 border-dashed border-[#8FA383] px-6 py-7 sm:px-8 -rotate-[0.6deg]"
               >
+                <Doodle kind="moon" colour="gold" size={40} rotate={14} filled className="absolute -top-5 right-6" />
+                <Doodle kind="star" colour="terracotta" size={30} rotate={-12} filled className="absolute -bottom-4 left-6" />
                 {block.heading && (
-                  <h2 className="font-display text-2xl font-semibold text-ink mb-2">{block.heading}</h2>
+                  <h2 className="font-hand text-[34px] font-semibold leading-none text-ink mb-3">{block.heading}</h2>
                 )}
                 <p className="leading-relaxed text-ink">{block.text}</p>
               </aside>
@@ -265,7 +315,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
                   ))}
                 </div>
               ) : (
-                items.map((product) => <JournalPick key={product.id} product={product} />)
+                items.map((product) => <JournalPick key={product.id} product={product} index={pickNo++} />)
               )}
             </div>
           );
@@ -307,7 +357,8 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
       {alsoLike.length > 0 && (
         <section className="px-5 pb-16 sm:px-8 md:px-14">
           <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-            <h2 className="font-body font-bold text-[11px] tracking-[0.22em] uppercase text-ink-soft">
+            <h2 className="font-hand text-[30px] leading-none text-terracotta flex items-center gap-2">
+              <Doodle kind="star" colour="gold" size={24} rotate={-10} filled />
               You might also like
             </h2>
             <Link

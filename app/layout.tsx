@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fredoka, Karla } from "next/font/google";
+import { Caveat, Fredoka, Karla } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import CookieBanner from "@/components/CookieBanner";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -10,6 +10,16 @@ const fredoka = Fredoka({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-fredoka",
+});
+
+// The handwriting for the little notes in the Journal. Not preloaded: it is only
+// fetched on a page that actually uses it, so it costs the rest of the site nothing.
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-caveat",
+  preload: false,
+  display: "swap",
 });
 
 const karla = Karla({
@@ -99,7 +109,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${fredoka.variable} ${karla.variable}`}>
+    <html lang="en-GB" className={`${fredoka.variable} ${karla.variable} ${caveat.variable}`}>
       <body className="font-body bg-cream">
         {children}
         <CookieBanner />

@@ -50,7 +50,7 @@ export const journalPosts: JournalPost[] = [
       { type: "p", text: "A drawing tablet with a stylus, in a safari-print cover. It's one for car journeys, restaurant waits and the long afternoon after the presents are opened." },
       { type: "products", ids: ["mf-jr-ld-drawing-tablet"] },
       { type: "callout", heading: "Don't miss the last order dates", text: "Mabel & Fox's personalised Christmas orders closed on Monday 30 November. For everything in this post, order by Thursday 17 December for standard shipping, or by 12pm on Tuesday 22 December for priority shipping. Free delivery kicks in over £75." },
-      { type: "p", text: "Happy gifting from The Arch." },
+      { type: "note", text: "Happy gifting from The Arch!" },
     ],
   },
 ];

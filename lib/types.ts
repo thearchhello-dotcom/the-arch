@@ -237,6 +237,8 @@ export type JournalBlock =
   /** A smaller heading, for naming one pick inside a section. */
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
+  /** A short note in handwriting, for an aside or a sign-off. */
+  | { type: "note"; text: string }
   /** A grid of pieces from data/products.ts, by id. The tiles are the same ones
    *  the shop uses, so prices, sales and tracked links always agree with it. */
   | { type: "products"; ids: string[]; heading?: string; note?: string; layout?: "cards" | "grid" }

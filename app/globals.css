@@ -41,6 +41,8 @@
 
   --font-display: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
+  /* Handwriting, for the small notes in the Journal. */
+  --font-hand: var(--font-caveat), "Segoe Print", "Bradley Hand", cursive;
 
   --radius-pill: 999px;
 }
