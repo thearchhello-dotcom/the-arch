@@ -32,8 +32,8 @@ export const journalPosts: JournalPost[] = [
     description: "Keepsake Christmas gifts for little ones – a keepsake box, cosy board books and nursery pieces, all hand-picked by a mum of two.",
     intro: "The best gifts for little ones are the ones that come back out every year: the box that holds their first cards, the book you read every Christmas Eve, the pieces that end up in the memory box. These are the gifts I'd choose myself. Every pick below is from Mabel & Fox, so you can get it all in one order.",
     heroIds: ["mf-jr-rifle-keepsake-box", "mf-jr-bbw-keeping-cosy", "mf-jr-wedge-mat-mr-goose", "mf-jr-ld-drawing-tablet"],
-    draft: true,
-    plannedFor: "10 Dec 2026",
+    published: "2026-12-10",
+    updated: "2026-12-10",
     body: [
       { type: "h2", text: "Keepsakes" },
       { type: "p", text: "A fabric-covered box in Rifle Paper Co.'s Delphine floral print, with embroidered borders and a ribbon tab to close it. At 23.5 x 17.5cm it's the right size for first cards, hospital tags, letters and little books, so it keeps filling up year after year." },
