@@ -34,6 +34,9 @@ export const journalPosts: JournalPost[] = [
     heroIds: ["mf-jr-rifle-keepsake-box", "mf-jr-bbw-keeping-cosy", "mf-jr-wedge-mat-mr-goose", "mf-jr-ld-drawing-tablet"],
     published: "2026-12-10",
     updated: "2026-12-10",
+    instagram: "Gifts they'll want to keep, not just open 🎁\n\nI've put together a little gift guide of keepsakes for the little ones: a fabric keepsake box for first cards and tiny treasures, two Brown Bear Wood books to read every Christmas Eve, a goose print changing mat for the nursery and a green drawing tablet for busy toddlers.\n\nIt's all from Mabel & Fox, so it's one order. For standard delivery order by Thursday 17 Dec, or by 12pm on Tuesday 22 Dec for priority.\n\nEvery piece is linked and priced in the Journal.\n\nStyled by me in Cumbria 🌈\nLink in bio\n\n#christmasgifts #giftguide #babygifts #keepsakes #ukmum",
+    tiktok: "Gifts for little ones that come out every Christmas 🎄\n\nA keepsake box, two Brown Bear Wood books, a goose print changing mat and a drawing tablet, all from Mabel & Fox so it's one order. Order by Thu 17 Dec for standard delivery.\n\nEvery piece linked in the Journal.\n\nStyled by me in Cumbria 🌈 Link in bio\n\n#christmasgifts #giftguide #babygifts #keepsakes #ukmum",
+    tiktokHook: "Gifts they'll keep, not just open",
     body: [
       { type: "h2", text: "Keepsakes" },
       { type: "p", text: "A fabric-covered box in Rifle Paper Co.'s Delphine floral print, with embroidered borders and a ribbon tab to close it. At 23.5 x 17.5cm it's the right size for first cards, hospital tags, letters and little books, so it keeps filling up year after year." },

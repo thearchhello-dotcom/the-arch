@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { edits } from "@/data/edits";
+import { journalPosts } from "@/data/journal";
 import { costOf, getProduct } from "@/data/products";
 import { pinCopy, pinCopyForLook, pinCopyForPiece } from "@/lib/pinCopy";
 import CopyButton from "@/components/CopyButton";
@@ -55,7 +56,17 @@ export default function StudioPage() {
         </p>
       </section>
 
-      <section className="px-5 pb-16 sm:px-8 md:px-14 flex flex-col gap-4 max-w-3xl">
+      <nav className="px-5 pb-6 sm:px-8 md:px-14 flex gap-2.5 max-w-3xl">
+        <a href="#edits" className="font-body font-semibold text-sm px-4 py-2.5 rounded-pill bg-card border border-line text-ink hover:border-terracotta hover:text-terracotta transition-colors">
+          Edits ({edits.length})
+        </a>
+        <a href="#journal" className="font-body font-semibold text-sm px-4 py-2.5 rounded-pill bg-card border border-line text-ink hover:border-terracotta hover:text-terracotta transition-colors">
+          Journal ({journalPosts.length})
+        </a>
+      </nav>
+
+      <section id="edits" className="px-5 pb-10 sm:px-8 md:px-14 flex flex-col gap-4 max-w-3xl scroll-mt-24">
+        <h2 className="font-display text-2xl font-semibold text-ink">Edits</h2>
         {[...edits]
           .sort((a, b) => Number(a.draft ?? false) - Number(b.draft ?? false))
           .map((edit) => {
@@ -312,6 +323,102 @@ export default function StudioPage() {
                   No Canva board yet &mdash; these use the edit&apos;s colours instead. Save your
                   board into <code>public/edits/</code> and set <code>boardImage</code> to use it.
                 </p>
+              )}
+            </div>
+          );
+        })}
+      </section>
+
+      {/* The Journal: gift guides and any other posts. No picture generator
+          for these yet, so each one gets its wording to copy. */}
+      <section id="journal" className="px-5 pb-16 sm:px-8 md:px-14 flex flex-col gap-4 max-w-3xl scroll-mt-24">
+        <h2 className="font-display text-2xl font-semibold text-ink">Journal</h2>
+        {journalPosts.length === 0 && (
+          <p className="text-sm text-ink-faint">No posts yet.</p>
+        )}
+        {journalPosts.map((post) => {
+          const url = `https://thearchedits.co.uk/journal/${post.slug}`;
+          const pinTitle = post.searchTitle ?? post.title;
+          const pinDescription = adPin(post.description);
+          const pinTags = "#giftguide #christmasgifts #babygifts #kidsfashion #ukmum";
+          const pinAll = `${pinTitle}\n\n${pinDescription}\n\n${pinTags}\n\n${url}`;
+          return (
+            <div key={post.slug} className="bg-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3.5">
+              <div className="flex items-baseline justify-between flex-wrap gap-2">
+                <h3 className="font-display text-lg font-semibold text-ink">
+                  {post.title}
+                  {post.draft && (
+                    <span className="ml-2 align-middle text-[10px] font-body font-bold tracking-widest uppercase px-2 py-1 rounded-pill bg-ink text-card">
+                      Draft
+                    </span>
+                  )}
+                </h3>
+                <span className="text-sm text-ink-faint">{post.kind}</span>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                <CopyButton text={url} label="Copy link" />
+                <Link
+                  href={`/journal/${post.slug}`}
+                  className="font-body font-semibold text-sm px-4 py-2.5 rounded-pill text-ink-soft hover:text-terracotta transition-colors"
+                >
+                  View the post &rarr;
+                </Link>
+              </div>
+
+              <details className="border-t border-line pt-3.5">
+                <summary className="cursor-pointer font-body font-semibold text-sm text-ink-soft hover:text-terracotta transition-colors">
+                  Pinterest wording
+                </summary>
+                <div className="flex flex-col gap-3 pt-3.5">
+                  <p className="text-sm font-semibold text-ink leading-snug">{pinTitle}</p>
+                  <p className="text-sm text-ink-soft leading-relaxed">{pinDescription}</p>
+                  <p className="text-sm text-ink-faint">{pinTags}</p>
+                  <p className="text-sm text-ink-soft break-all">
+                    <span className="font-semibold text-ink">Link: </span>
+                    {url}
+                  </p>
+                  <div className="flex flex-wrap gap-2.5">
+                    <CopyButton text={pinTitle} label="Copy title" />
+                    <CopyButton text={pinDescription} label="Copy description" />
+                    <CopyButton text={url} label="Copy link" />
+                    <CopyButton text={pinAll} label="Copy the lot" />
+                  </div>
+                </div>
+              </details>
+
+              {post.instagram && (
+                <details className="border-t border-line pt-3.5">
+                  <summary className="cursor-pointer font-body font-semibold text-sm text-ink-soft hover:text-terracotta transition-colors">
+                    Instagram caption
+                  </summary>
+                  <div className="flex flex-col gap-3 pt-3.5">
+                    <p className="text-sm text-ink-soft leading-relaxed whitespace-pre-line">{adCaption(post.instagram)}</p>
+                    <div>
+                      <CopyButton text={adCaption(post.instagram)} label="Copy caption" />
+                    </div>
+                  </div>
+                </details>
+              )}
+
+              {post.tiktok && (
+                <details className="border-t border-line pt-3.5">
+                  <summary className="cursor-pointer font-body font-semibold text-sm text-ink-soft hover:text-terracotta transition-colors">
+                    TikTok caption
+                  </summary>
+                  <div className="flex flex-col gap-3 pt-3.5">
+                    {post.tiktokHook && (
+                      <p className="text-sm text-ink">
+                        <span className="font-semibold">On the video: </span>
+                        {post.tiktokHook}
+                      </p>
+                    )}
+                    <p className="text-sm text-ink-soft leading-relaxed whitespace-pre-line">{adCaption(post.tiktok)}</p>
+                    <div className="flex flex-wrap gap-2.5">
+                      <CopyButton text={adCaption(post.tiktok)} label="Copy caption" />
+                      {post.tiktokHook && <CopyButton text={post.tiktokHook} label="Copy video text" />}
+                    </div>
+                  </div>
+                </details>
               )}
             </div>
           );
