@@ -182,12 +182,18 @@ body::before {
   }
 }
 
-h1,
-h2,
-h3 {
-  color: var(--color-ink);
-}
+/* In the base layer, not loose in the file: Tailwind's colour classes live in a
+   higher layer, and loose rules beat layered ones. Written loose, "a { color:
+   inherit }" turned the white text on every orange "View at ..." button brown,
+   and the heading rule overrode any heading colour set with a class. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+  }
 
-a {
-  color: inherit;
+  a {
+    color: inherit;
+  }
 }
