@@ -38,6 +38,9 @@ export type Retailer =
 export type ItemType = "top" | "bottom" | "foot" | "head" | "toy" | "gift" | "nursery";
 
 export interface Product {
+  /** The maker or brand when it differs from the shop ("Little Dutch" sold by
+   *  Mabel & Fox). Shown above the name on Journal pick cards. */
+  brand?: string;
   /** A short factual line about the maker's recommended age, shown on the pin picture
    *  for that piece, for example "Recommended age from 10 months". Only what the
    *  maker says, never our own judgement of suitability. */
@@ -236,7 +239,9 @@ export type JournalBlock =
   | { type: "p"; text: string }
   /** A grid of pieces from data/products.ts, by id. The tiles are the same ones
    *  the shop uses, so prices, sales and tracked links always agree with it. */
-  | { type: "products"; ids: string[]; heading?: string; note?: string };
+  | { type: "products"; ids: string[]; heading?: string; note?: string; layout?: "cards" | "grid" }
+  /** A highlighted box for something readers must not miss, like last order dates. */
+  | { type: "callout"; heading?: string; text: string };
 
 export interface JournalPost {
   slug: string;
@@ -253,6 +258,8 @@ export interface JournalPost {
   description: string;
   /** A few sentences in Gemma's voice, shown under the description. */
   intro?: string;
+  /** Up to four pieces whose photos make the 2 x 2 picture at the top of the post. */
+  heroIds?: string[];
   body: JournalBlock[];
 
   /** ISO dates, set by hand and only when something real changes (see the
