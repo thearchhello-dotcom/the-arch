@@ -67,7 +67,12 @@ export default function JournalPick({ product, index = 0 }: { product: Product; 
             {product.priceTo && product.priceTo > price ? ` – £${product.priceTo.toFixed(2)}` : null}
           </span>
           {onSale && (
-            <span className="text-sm text-ink-faint line-through">&pound;{product.price.toFixed(2)}</span>
+            <>
+              <span className="text-sm text-ink-faint line-through">&pound;{product.price.toFixed(2)}</span>
+              <span className="rounded-pill bg-ink px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-cream">
+                Sale
+              </span>
+            </>
           )}
         </p>
         {href ? (

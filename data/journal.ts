@@ -21,6 +21,43 @@ import { getProduct } from "@/data/products";
  * safety, and never a review), no photographs of children.
  */
 export const journalPosts: JournalPost[] = [
+  {
+    slug: "last-minute-stocking-fillers",
+    title: "Last-minute stocking fillers for little ones (all under £15)",
+    kind: "Gift guide",
+    searchTitle: "Last-Minute Stocking Fillers for Babies & Toddlers Under £15",
+    description: "Six small stocking fillers for babies and toddlers, all under £15 and all from Mabel & Fox, with the last order dates for Christmas.",
+    intro: "The big presents are sorted, and then the stockings sneak up on you. These are six little fillers for babies and toddlers, every one under £15 and all from Mabel & Fox, so it's one order and one delivery. Order by the dates below and they should be with you in time for Christmas.",
+    heroIds: ["mf-jr-maileg-mini-bunny", "mf-jr-ld-music-box-deer", "mf-jr-gamcha-beaded-star", "mf-jr-ks-magic-water-book", "mf-jr-meri-gingerbread-stickers", "mf-jr-speedy-monkey-car"],
+    alsoLikeSlugs: ["stocking-fillers-26", "little-christmas-presents-26"],
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    instagram: "Stocking sorted 🎄\n\nThe big presents are done and then the stockings sneak up on you. Six little fillers for babies and toddlers, every one under £15 and all from Mabel & Fox, so it's one order and one delivery.\n\nStandard delivery order by Thursday 17 Dec, priority by 12pm on Tuesday 22 Dec. Every piece is linked and priced in the Journal.\n\nStyled by me in Cumbria 🌈\nLink in bio\n\n#stockingfillers #christmasgifts #babygifts #toddlergifts #ukmum",
+    tiktok: "Six stocking fillers under £15 🎄\n\nBunny, music box, stickers, a pull back car and more, all from Mabel & Fox so it's one order. Order by Thu 17 Dec for standard delivery.\n\nEvery piece linked in the Journal.\n\nStyled by me in Cumbria 🌈 Link in bio\n\n#stockingfillers #christmasgifts #babygifts #toddlergifts #ukmum",
+    tiktokHook: "Six stocking fillers under £15",
+    body: [
+      { type: "h2", text: "For babies" },
+      { type: "p", text: "Three small things that fit in the top of a stocking." },
+      { type: "products", ids: ["mf-jr-maileg-mini-bunny"] },
+      { type: "p", text: "A tiny 13cm bunny, small enough to sit in the top of a stocking." },
+      { type: "products", ids: ["mf-jr-ld-music-box-deer"] },
+      { type: "p", text: "A sleepy little deer that plays a lullaby when you pull the wooden ring." },
+      { type: "products", ids: ["mf-jr-gamcha-beaded-star"] },
+      { type: "p", text: "A handmade star decoration for baby's first Christmas, one to bring out every year. It's in the sale, so the code below won't apply to it." },
+      { type: "h2", text: "For toddlers" },
+      { type: "p", text: "Three for the toddler who is already awake before you are." },
+      { type: "products", ids: ["mf-jr-ks-magic-water-book"] },
+      { type: "p", text: "Colour it in with just water and the pictures appear." },
+      { type: "products", ids: ["mf-jr-meri-gingerbread-stickers"] },
+      { type: "p", text: "Gingerbread stickers in a little slide-open box. In our house, stickers always win. These are in the sale too, so the code won't apply to them either." },
+      { type: "products", ids: ["mf-jr-speedy-monkey-car"] },
+      { type: "p", text: "Pull it back, let go and off it races across the kitchen floor. You get one car, picked at random. Age guidance differs by item, so check each product page before you buy." },
+      { type: "callout", heading: "5% off at Mabel & Fox", text: "Use code THEARCH at checkout for 5% off. It works on orders over £30, one use per customer, and not on sale items. All six picks come to £62.46, and delivery is free over £75." },
+      { type: "callout", heading: "Don't miss the last order dates", text: "Standard delivery: order by Thursday 17 December. Priority delivery: order by 12pm on Tuesday 22 December. Collection from their warehouse: order by 12pm on Wednesday 23 December and collect by 2pm on 24 December. Items sent straight from the brand (\"direct dispatch\") can have earlier dates, so check the product page if you're cutting it fine. Prices and stock were checked on 11 December 2026 and can change, and a few of these are low in stock." },
+      { type: "note", text: "Happy stocking stuffing!" },
+      { type: "note", text: "Gemma x" },
+    ],
+  },
   // DRAFT: Gemma's first post, sent 10 Dec 2026, prices checked by her that day. The last order dates are hers and
   // run out after 22 Dec 2026: update or delete that box then. Recheck prices and stock on the day it is
   // published, set `published` and `updated`, and delete `draft`.

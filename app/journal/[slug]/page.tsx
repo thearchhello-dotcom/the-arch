@@ -103,7 +103,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
   // The four pieces whose photographs make the picture at the top: the ones the post
   // names, or the first four pieces in it.
   const heroPieces = (post.heroIds ?? pieces.map((p) => p.id))
-    .slice(0, 4)
+    .slice(0, 6)
     .map((id) => getProduct(id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
@@ -113,11 +113,16 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     const xmas = e.season.toLowerCase().includes("christmas");
     return e.section === "gifts" && xmas ? 0 : xmas ? 1 : 2;
   };
-  const alsoLike = publishedEdits
-    .map((e, i) => ({ e, i }))
-    .sort((a, b) => rank(a.e) - rank(b.e) || a.i - b.i)
-    .slice(0, 3)
-    .map((x) => x.e);
+  const chosen = (post.alsoLikeSlugs ?? [])
+    .map((slug) => publishedEdits.find((e) => e.slug === slug))
+    .filter((e): e is NonNullable<typeof e> => Boolean(e));
+  const alsoLike = chosen.length > 0
+    ? chosen
+    : publishedEdits
+        .map((e, i) => ({ e, i }))
+        .sort((a, b) => rank(a.e) - rank(b.e) || a.i - b.i)
+        .slice(0, 3)
+        .map((x) => x.e);
 
   // More from the Journal, by position rather than similarity: the next three
   // posts, wrapping round, as on the edit pages, so every post gets links.
@@ -177,21 +182,21 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
 
       {heroPieces.length > 0 && (
         <section className="relative px-5 pb-6 sm:px-8 md:px-14">
-          <div className="relative max-w-xl">
+          <div className={`relative ${heroPieces.length > 4 ? "max-w-2xl" : "max-w-xl"}`}>
             <Doodle kind="star" colour="gold" size={40} rotate={-10} filled className="absolute -top-5 -left-2 z-10" />
             <Doodle kind="moon" colour="sky" size={34} rotate={12} className="absolute -top-4 -right-1 z-10" />
             <Doodle kind="sparkle" colour="berry" size={26} rotate={6} className="absolute -bottom-4 -left-1 z-10" />
-            <div className="grid grid-cols-2 gap-4 sm:gap-5">
+            <div className={`grid grid-cols-2 gap-4 sm:gap-5 ${heroPieces.length > 4 ? "sm:grid-cols-3" : ""}`}>
               {heroPieces.map((p, i) => {
                 const showImage = site.showProductImages && canShowImage(p.retailer) && p.imageUrl;
-                const tilts = [-2, 1.6, 1.2, -1.5];
+                const tilts = [-2, 1.6, 1.2, -1.5, 1.8, -1.2];
                 return (
                   <div
                     key={p.id}
                     className={`aspect-square rounded-[20px] overflow-hidden flex items-center justify-center border-[5px] border-white shadow-[0_14px_30px_-18px_rgba(74,55,42,0.55)] ${
                       showImage ? "bg-white" : popFor(p.id)
                     }`}
-                    style={{ transform: `rotate(${tilts[i % 4]}deg)` }}
+                    style={{ transform: `rotate(${tilts[i % 6]}deg)` }}
                   >
                     {showImage ? (
                       // The shop's own photograph, from where the shop hosts it (see ProductCard).
@@ -213,7 +218,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
           </div>
           <div aria-hidden="true" className="flex items-center gap-2 mt-4 ml-3">
             <DoodleArrow colour="terracotta" className="-scale-y-100 rotate-[-8deg]" />
-            <span className="font-hand text-[26px] leading-none text-terracotta">my Christmas picks</span>
+            <span className="font-hand text-[26px] leading-none text-terracotta">my picks</span>
           </div>
         </section>
       )}

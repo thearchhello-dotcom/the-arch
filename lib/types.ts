@@ -260,8 +260,11 @@ export interface JournalPost {
   description: string;
   /** A few sentences in Gemma's voice, shown under the description. */
   intro?: string;
-  /** Up to four pieces whose photos make the 2 x 2 picture at the top of the post. */
+  /** Up to six pieces whose photos make the picture at the top of the post
+   *  (2 x 2 for four or fewer, 3 x 2 for five or six). */
   heroIds?: string[];
+  /** Edit slugs for "You might also like", in order. When missing, the page picks by rule. */
+  alsoLikeSlugs?: string[];
   body: JournalBlock[];
 
   /** ISO dates, set by hand and only when something real changes (see the
