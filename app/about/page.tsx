@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The Arch is written by Gemma in Cumbria — curated children's outfits from the shops parents already use, styled properly and priced up in full.",
+    "The Arch is written by Gemma in Cumbria — styled outfits, gifts and nursery pieces for babies and children, from the shops parents already use and priced up in full.",
 };
 
 export default function AboutPage() {
@@ -29,14 +29,14 @@ export default function AboutPage() {
           When we began looking for children&apos;s style inspiration, we found plenty of beautiful
           boards and lookbooks &mdash; but most were built around pieces that were hard to actually
           buy: limited runs, long waits, or styles that don&apos;t really suit everyday life. What we couldn&apos;t find was somewhere that did the styling and kept it
-          real &mdash; outfits built mainly from the shops parents already use and trust, put
+          real &mdash; outfits, gifts and nursery pieces built mainly from the shops parents already use and trust, put
           together properly, and ready to shop in one place.
         </p>
         <p className="font-display text-xl font-semibold text-ink">So we built it ourselves.</p>
         <p className="leading-loose text-ink-soft">
-          Every look on The Arch is curated from familiar, everyday retailers &mdash; H&amp;M,
+          Every edit on The Arch is curated from familiar, everyday retailers &mdash; H&amp;M,
           M&amp;S, Next and more &mdash; styled with the same care you&apos;d put into your own
-          wardrobe: proper knitwear, considered colour palettes, pieces that layer and last. No
+          wardrobe: proper knitwear, considered colour palettes, pieces that layer. No
           guesswork, no need to hunt across a dozen sites. Just easy, elevated style for everyday
           life.
         </p>

@@ -64,8 +64,8 @@ export default function HomePage() {
                 stays clear of the word "outfit", because the edits already run
                 wider than that. */}
             <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft text-balance">
-              Complete looks for babies and children, every piece linked and the whole thing
-              priced up.
+              Complete looks, gifts and nursery pieces for babies and children, every piece
+              linked and the whole thing priced up.
             </p>
             <p className="font-hand text-[26px] leading-none text-terracotta -rotate-2 mt-1">
               styled by me, in Cumbria
