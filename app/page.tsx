@@ -9,6 +9,7 @@ import RainbowRule from "@/components/RainbowRule";
 import Marquee from "@/components/Marquee";
 import { publishedEdits } from "@/data/edits";
 import { costOf } from "@/data/products";
+import { Doodle, DoodleUnderline } from "@/components/Doodles";
 
 /** What the site does that the editorial kids'-style sites don't: a real,
  *  complete number. Worked out from the actual data rather than written in. */
@@ -63,13 +64,19 @@ export default function HomePage() {
               Complete looks for babies and children, every piece linked and the whole thing
               priced up.
             </p>
+            <p className="font-hand text-[26px] leading-none text-terracotta -rotate-2 mt-1">
+              styled by me, in Cumbria
+            </p>
           </div>
 
           {featured && (
             <Link
               href={`/edits/${featured.slug}`}
-              className="group block w-full max-w-[300px] sm:max-w-[380px] md:max-w-[440px]"
+              className="group relative block w-full max-w-[300px] sm:max-w-[380px] md:max-w-[440px]"
             >
+              <Doodle kind="star" colour="gold" size={40} rotate={-14} filled className="absolute -top-5 -left-3 z-10" />
+              <Doodle kind="sparkle" colour="berry" size={30} rotate={8} className="absolute top-1/3 -right-3 z-10" />
+              <Doodle kind="heart" colour="terracotta" size={30} rotate={10} filled className="absolute -bottom-4 -left-2 z-10" />
               <div className="overflow-hidden rounded-[4px] shadow-[0_30px_70px_-34px_rgba(74,55,42,0.6)] transition-transform duration-300 group-hover:-translate-y-1.5">
                 {(featured.cardImage ?? featured.boardImage) ? (
                   <Image
@@ -128,6 +135,7 @@ export default function HomePage() {
             <br />
             Priced like a receipt.
           </p>
+          <DoodleUnderline colour="terracotta" width={190} className="-mt-3" />
           <RainbowRule />
           <p className="max-w-lg leading-relaxed text-ink/80">
             {/* Deliberately not "outfit". The edits already run wider than
@@ -147,8 +155,9 @@ export default function HomePage() {
         <section className="px-5 py-16 sm:px-8 sm:py-20 md:px-14 md:py-24 flex flex-col gap-9">
           <div className="relative flex items-baseline justify-between gap-4 border-b border-line pb-4">
             <RainbowRule className="absolute left-0 -bottom-[2px]" />
-            <h2 className="font-body font-bold text-[11px] tracking-[0.22em] uppercase text-ink-soft">
+            <h2 className="font-body font-bold text-[11px] tracking-[0.22em] uppercase text-ink-soft flex items-center gap-2">
               More edits
+              <Doodle kind="star" colour="gold" size={18} rotate={12} filled />
             </h2>
             <Link
               href="/edits"
@@ -202,8 +211,9 @@ export default function HomePage() {
       <section className="px-5 pb-16 sm:px-8 sm:pb-20 md:px-14 flex flex-col gap-7">
         <div className="relative border-b border-line pb-4">
           <RainbowRule className="absolute left-0 -bottom-[2px]" />
-          <h2 className="font-body font-bold text-[11px] tracking-[0.22em] uppercase text-ink-soft">
+          <h2 className="font-body font-bold text-[11px] tracking-[0.22em] uppercase text-ink-soft flex items-center gap-2">
             Shop by category
+            <Doodle kind="sparkle" colour="sage" size={18} rotate={-8} />
           </h2>
         </div>
         <CategoryTiles />
