@@ -9,6 +9,7 @@ import RainbowRule from "@/components/RainbowRule";
 import Marquee from "@/components/Marquee";
 import { publishedEdits } from "@/data/edits";
 import { costOf } from "@/data/products";
+import { site } from "@/lib/site";
 import { Doodle, DoodleUnderline } from "@/components/Doodles";
 
 /** What the site does that the editorial kids'-style sites don't: a real,
@@ -148,6 +149,28 @@ export default function HomePage() {
               ? `Every piece is linked and everything carries its price, so you know what you are spending — from £${fromTotal.toFixed(2)} — before you click, rather than at the checkout.`
               : "Every piece is linked and everything carries its price, so you know what you are spending before you click, rather than at the checkout."}
           </p>
+        </div>
+      </section>
+
+      {/* A hello from Gemma. Only facts already on the About page. */}
+      <section className="px-5 pt-14 sm:px-8 sm:pt-16 md:px-14">
+        <div className="relative mx-auto max-w-2xl bg-card rounded-[28px] px-7 py-9 sm:px-10 sm:py-11 flex flex-col gap-3.5 -rotate-[0.4deg]">
+          <Doodle kind="heart" colour="terracotta" size={30} rotate={12} filled className="absolute -top-3 right-6" />
+          <p className="font-hand text-[34px] leading-none text-terracotta">hello, I&apos;m {site.owner}</p>
+          <p className="leading-loose text-ink-soft">
+            I live in Cumbria with my two boys, and I style every edit myself, from shops
+            most of us already use. Everything is linked and priced up, so you can see what a look
+            comes to before you click.
+          </p>
+          <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
+            <span className="font-hand text-[28px] leading-none text-ink">{site.owner} x</span>
+            <Link
+              href="/about"
+              className="font-body font-bold text-[11px] tracking-[0.18em] uppercase text-ink-soft hover:text-terracotta transition-colors"
+            >
+              More about me
+            </Link>
+          </div>
         </div>
       </section>
 

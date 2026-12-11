@@ -55,6 +55,7 @@ export const journalPosts: JournalPost[] = [
       { type: "callout", heading: "5% off at Mabel & Fox", text: "Use code THEARCH at checkout for 5% off. It works on orders over £30, one use per customer, and not on sale items, so it won't apply to the Mr Goose changing mat while it's reduced." },
       { type: "callout", heading: "Don't miss the last order dates", text: "Mabel & Fox's personalised Christmas orders closed on Monday 30 November. For everything in this post, order by Thursday 17 December for standard shipping, or by 12pm on Tuesday 22 December for priority shipping. Free delivery kicks in over £75. Prices are as of 10 December 2026, when I wrote this guide, and can change." },
       { type: "note", text: "Happy gifting from The Arch!" },
+      { type: "note", text: "Gemma x" },
     ],
   },
 ];
