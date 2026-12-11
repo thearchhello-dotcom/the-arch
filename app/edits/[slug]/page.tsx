@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Doodle, DoodleUnderline } from "@/components/Doodles";
 import { popFor } from "@/lib/pops";
 import { affiliateHref, canShowImage } from "@/lib/affiliate";
 import type { Metadata } from "next";
@@ -224,6 +225,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           </ol>
         </nav>
         <h1 className="font-display text-[30px] sm:text-4xl md:text-[44px] font-semibold text-ink">{edit.title}</h1>
+        <DoodleUnderline colour="gold" width={150} className="-mt-3" />
         {edit.searchTitle && (
           <p className="-mt-2 font-display text-lg sm:text-xl font-semibold text-ink-soft">{edit.searchTitle}</p>
         )}
@@ -346,6 +348,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
             <div className="flex items-baseline justify-between flex-wrap gap-3 mb-5">
               <div className="flex items-baseline gap-3 flex-wrap">
                 <h2 className="font-display text-2xl font-semibold text-ink">{look.label}</h2>
+                <Doodle kind="star" colour="gold" size={20} rotate={10} filled className="self-center" />
                 {look.ages && (
                   <span className="text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-pill bg-card text-ink-soft border border-line">
                     {look.ages}

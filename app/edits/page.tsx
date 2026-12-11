@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Doodle, DoodleUnderline } from "@/components/Doodles";
 import { normalise, parseAgeRange } from "@/lib/editSearch";
 import Header from "@/components/Header";
 import PatternBand from "@/components/PatternBand";
@@ -82,10 +83,12 @@ export default function EditsIndexPage() {
       <section className="over-pattern px-5 pt-12 pb-8 sm:px-8 sm:pt-20 sm:pb-10 md:px-14 flex flex-col gap-5 max-w-2xl">
         <span className="font-body font-bold text-xs tracking-widest uppercase text-terracotta">
           The edits
+          <Doodle kind="star" colour="gold" size={18} rotate={12} filled className="inline-block align-[-3px] ml-2" />
         </span>
         <h1 className="font-display text-[30px] sm:text-4xl md:text-[44px] font-semibold leading-tight text-ink">
           Every look, priced up in full.
         </h1>
+        <DoodleUnderline colour="gold" width={170} className="-mt-3" />
         <p className="text-lg leading-relaxed text-ink-soft">
           Each edit is a finished thing &mdash; not a list of ideas &mdash; built from shops you
           already buy from, with the total at the bottom so there are no surprises. Search for a

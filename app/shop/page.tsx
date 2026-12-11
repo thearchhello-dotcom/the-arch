@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Doodle, DoodleUnderline } from "@/components/Doodles";
 import Header from "@/components/Header";
 import PatternBand from "@/components/PatternBand";
 import Footer from "@/components/Footer";
@@ -33,6 +34,7 @@ export default async function ShopPage({
       <PatternBand className="h-[300px]" />
       <section className="over-pattern px-5 pt-10 pb-2 sm:px-8 sm:pt-14 md:px-14 flex flex-col gap-3">
         <h1 className="font-display text-[30px] sm:text-4xl font-semibold text-ink">Shop the catalogue</h1>
+        <DoodleUnderline colour="terracotta" width={170} className="-mt-1" />
         <p className="text-ink-soft">
           Every piece, from the shops you already trust &mdash; search by name or price, or filter by who it&apos;s for, what it is and where it&apos;s from.
         </p>
