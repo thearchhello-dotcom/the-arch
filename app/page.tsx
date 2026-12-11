@@ -158,9 +158,9 @@ export default function HomePage() {
           <Doodle kind="heart" colour="terracotta" size={30} rotate={12} filled className="absolute -top-3 right-6" />
           <p className="font-hand text-[34px] leading-none text-terracotta">hello, I&apos;m {site.owner}</p>
           <p className="leading-loose text-ink-soft">
-            I live in Cumbria with my two boys, and I style every edit myself, from shops
-            most of us already use. Everything is linked and priced up, so you can see what a look
-            comes to before you click.
+            I live in Cumbria with my two boys, and I put every edit together myself: outfits,
+            gifts, nursery pieces and more, from shops most of us already use. Everything is linked
+            and priced up, so you can see what it all comes to before you click.
           </p>
           <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
             <span className="font-hand text-[28px] leading-none text-ink">{site.owner} x</span>
