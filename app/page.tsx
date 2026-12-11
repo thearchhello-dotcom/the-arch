@@ -49,7 +49,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-5xl flex flex-col items-center gap-7 md:gap-10">
           <div className="hero-copy flex flex-col items-center gap-3 text-center">
             <span className="font-body font-bold text-[11px] sm:text-xs tracking-[0.22em] uppercase text-terracotta">
+              <Doodle kind="star" colour="gold" size={16} rotate={-12} filled className="inline-block align-[-2px] mr-2" />
               Edit no. {editNo}
+              <Doodle kind="star" colour="berry" size={16} rotate={14} filled className="inline-block align-[-2px] ml-2" />
             </span>
             <h1 className="font-display font-semibold text-ink text-balance leading-[0.95] text-[clamp(44px,12vw,104px)] tracking-[-0.02em]">
               {featured ? featured.title : "Every look, ready to shop."}
@@ -158,6 +160,9 @@ export default function HomePage() {
             <h2 className="font-body font-bold text-[11px] tracking-[0.22em] uppercase text-ink-soft flex items-center gap-2">
               More edits
               <Doodle kind="star" colour="gold" size={18} rotate={12} filled />
+              <span className="font-hand text-[22px] normal-case tracking-normal font-normal text-terracotta -rotate-2 ml-1">
+                every one priced up
+              </span>
             </h2>
             <Link
               href="/edits"
@@ -214,6 +219,9 @@ export default function HomePage() {
           <h2 className="font-body font-bold text-[11px] tracking-[0.22em] uppercase text-ink-soft flex items-center gap-2">
             Shop by category
             <Doodle kind="sparkle" colour="sage" size={18} rotate={-8} />
+            <span className="font-hand text-[22px] normal-case tracking-normal font-normal text-terracotta -rotate-2 ml-1">
+              start here
+            </span>
           </h2>
         </div>
         <CategoryTiles />

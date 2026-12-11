@@ -468,7 +468,8 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                     </span>
                   )}
                 </div>
-                <span className="font-display text-3xl font-semibold">
+                <span className="font-display text-3xl font-semibold flex items-center gap-3">
+                  <Doodle kind="star" colour="gold" size={26} rotate={-10} filled />
                   {cost.to !== cost.from
                     ? shortlist
                       ? `£${cost.from.toFixed(2)} – £${cost.to.toFixed(2)}`
@@ -476,6 +477,12 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                     : `£${cost.total.toFixed(2)}`}
                 </span>
               </div>
+            )}
+            {items.length > 0 && (
+              <p className="font-hand text-[24px] leading-none text-terracotta -rotate-1 mt-4 flex items-center gap-2">
+                <Doodle kind="heart" colour="terracotta" size={22} rotate={-8} filled />
+                tap any piece to shop it
+              </p>
             )}
           </section>
         );
