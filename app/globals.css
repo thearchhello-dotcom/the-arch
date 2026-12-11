@@ -20,7 +20,7 @@
   --color-tile2: #e7e1ce;
   --color-footer: #f1e9d8;
 
-  /* The brights, turned down on 11 Dec 2026 at Gemma's request ("the bright colours look tacky").
+  /* The brights, turned down on 11 Dec 2026 at Gemma's request (she chose the "Soft" set over the greyer "Muted" one) ("the bright colours look tacky").
      The old values were sky #62b4e8, sun #ffc233, leaf #4fbe86, coral #ff6a45, berry #9b2a3f,
      holly #2f6b4f. The note below describes the earlier brighter set.
 
@@ -34,14 +34,14 @@
      Contrast against ink (#4a372a) is measured, not guessed: sun 6.96,
      sky 4.92, leaf 4.83 all clear 4.5:1 for body text; coral is 3.95, so it
      carries large bold text only and never a paragraph. */
-  --color-pop-sky: #b3c7cc;
-  --color-pop-sun: #dcb87a;
-  --color-pop-leaf: #a7b79b;
-  --color-pop-coral: #d9967d;
+  --color-pop-sky: #9cc3d5;
+  --color-pop-sun: #ecc775;
+  --color-pop-leaf: #9bb893;
+  --color-pop-coral: #e48f78;
   /* Christmas edits: a deep berry red and a holly green for the frame round the
      board. Only images sit on these, never text. */
-  --color-pop-berry: #7d3b44;
-  --color-pop-holly: #4a6a58;
+  --color-pop-berry: #8a3a46;
+  --color-pop-holly: #3f6b57;
 
   --font-display: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-karla), ui-sans-serif, system-ui, sans-serif;

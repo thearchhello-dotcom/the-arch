@@ -9,7 +9,7 @@
 // The three colours are the logo's, turned up. The muted originals were the
 // reason the site read tasteful rather than fun, which is the note Gemma kept
 // giving and I kept missing.
-const BANDS = ["#d9967d", "#dcb87a", "#a7b79b"]; // coral, sun, leaf (muted, 11 Dec 2026)
+const BANDS = ["#e48f78", "#ecc775", "#9bb893"]; // coral, sun, leaf (muted, 11 Dec 2026)
 
 export default function RainbowRule({ className = "" }: { className?: string }) {
   return (
