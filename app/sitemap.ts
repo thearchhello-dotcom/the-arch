@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .sort();
   const newest = dates.length ? new Date(dates[dates.length - 1]) : undefined;
 
-  const hubs: MetadataRoute.Sitemap = ["", "/edits", "/shop"].map((path) => ({
+  const hubs: MetadataRoute.Sitemap = ["", "/edits", "/shop", "/gifts"].map((path) => ({
     url: `${site.domain}${path}`,
     ...(newest ? { lastModified: newest } : {}),
   }));

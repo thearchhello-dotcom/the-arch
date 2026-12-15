@@ -14,6 +14,10 @@ export const site = {
   /** First name only, on purpose — this is the name shown publicly everywhere
    *  on the site. Your full name stays private: affiliate networks and the
    *  domain registrar hold it in your account, not on the page. */
+  /** The "Gifts" link in the menu is a Christmas thing. Switch it off (false) in the new
+   *  year; the /gifts page itself can stay. Set by hand, never from the date. */
+  showGiftsLink: true,
+
   owner: "Gemma",
   location: "Cumbria, UK",
   email: "thearchhello@gmail.com",
