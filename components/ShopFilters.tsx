@@ -153,7 +153,7 @@ export default function ShopFilters({
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((product) => (
-          <ProductCard key={product.id} product={product} seenIn={seenIn.get(product.id)} />
+          <ProductCard key={product.id} product={product} seenIn={seenIn.get(product.id)} source="shop" />
         ))}
       </div>
       {filtered.length === 0 && (

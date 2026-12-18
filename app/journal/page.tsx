@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Newsletter from "@/components/Newsletter";
 import { postProductIds, publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
+import { JsonLd, collectionPage } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "The Journal",
@@ -19,6 +20,14 @@ const longDate = (iso?: string) =>
 export default function JournalIndexPage() {
   return (
     <>
+      <JsonLd
+        data={collectionPage({
+          path: "/journal",
+          name: "The Journal",
+          description: metadata.description as string,
+          entries: publishedPosts.map((p) => ({ path: `/journal/${p.slug}`, name: p.searchTitle ?? p.title })),
+        })}
+      />
       <Header />
       <PatternBand className="h-[300px]" />
 

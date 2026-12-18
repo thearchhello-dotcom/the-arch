@@ -13,8 +13,17 @@ import { Doodle } from "./Doodles";
  * Arch and only from the address stored on the piece, exactly as on the shop
  * page. Any piece without one falls back to the garment icon.
  */
-export default function JournalPick({ product, index = 0 }: { product: Product; index?: number }) {
-  const href = affiliateHref(product);
+export default function JournalPick({
+  product,
+  index = 0,
+  source,
+}: {
+  product: Product;
+  index?: number;
+  /** Which page this pick is on, for the Awin clickref and the click event. */
+  source?: string;
+}) {
+  const href = affiliateHref(product, source);
   const price = product.onSale && product.salePrice ? product.salePrice : product.price;
   const onSale = Boolean(product.onSale && product.salePrice);
   const showImage = site.showProductImages && canShowImage(product.retailer) && product.imageUrl;
@@ -80,6 +89,9 @@ export default function JournalPick({ product, index = 0 }: { product: Product; 
             href={href}
             target="_blank"
             rel="sponsored nofollow noopener"
+            data-aff-retailer={product.retailer}
+            data-aff-product={product.id}
+            data-aff-source={source}
             className="mt-1 self-start rounded-pill bg-terracotta px-6 py-3 font-display text-sm font-semibold text-card transition-colors hover:bg-ink"
           >
             Shop at {product.retailer} <span aria-hidden="true">&rarr;</span>

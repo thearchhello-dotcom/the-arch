@@ -63,7 +63,7 @@ const PROGRAMMES: Partial<Record<Retailer, { network: "awin"; merchantId: string
  * programme sends readers to the right page and simply earns nothing, rather
  * than producing a broken link that earns nothing AND loses the sale.
  */
-export function affiliateHref(product: Product): string | undefined {
+export function affiliateHref(product: Product, source?: string): string | undefined {
   const plain = product.affiliateUrl;
   if (!plain) return undefined;
 
@@ -87,10 +87,24 @@ export function affiliateHref(product: Product): string | undefined {
       awinaffid: AWIN_PUBLISHER_ID,
       ued: plain,
     });
+    // Awin's clickref comes back in the transaction report, so a sale can be
+    // traced to the page that earned it ("edit-snow-day-26", "shop").
+    const ref = clickRef(source);
+    if (ref) params.set("clickref", ref);
     return `https://www.awin1.com/cread.php?${params.toString()}`;
   }
 
   return plain;
+}
+
+/**
+ * Where a click came from, in a form Awin keeps: lower case letters, numbers
+ * and hyphens, 50 characters at most. "edit-snow-day-26", "journal-…", "shop".
+ */
+export function clickRef(source?: string): string | undefined {
+  if (!source) return undefined;
+  const ref = source.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50);
+  return ref || undefined;
 }
 
 /** Whether a retailer's links are currently tracked, for the disclosure page

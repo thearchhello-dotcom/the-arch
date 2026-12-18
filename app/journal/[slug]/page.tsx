@@ -11,6 +11,7 @@ import PaletteArt from "@/components/PaletteArt";
 import GarmentIcon from "@/components/GarmentIcon";
 import Newsletter from "@/components/Newsletter";
 import ProductCard from "@/components/ProductCard";
+import ShareButtons from "@/components/ShareButtons";
 import { getPost, postProductIds, publishedPosts } from "@/data/journal";
 import { publishedEdits } from "@/data/edits";
 import { getProduct } from "@/data/products";
@@ -178,6 +179,8 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
             <Doodle kind="heart" colour="terracotta" size={15} filled className="inline-block align-[-2px]" />
           </p>
         )}
+        {/* No pin image of its own yet: Pinterest offers the photos on the page instead. */}
+        <ShareButtons url={`${site.domain}/journal/${post.slug}`} title={post.title} id={post.slug} />
       </section>
 
       {heroPieces.length > 0 && (
@@ -316,11 +319,11 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
               {block.layout === "grid" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {items.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard key={product.id} product={product} source={`journal-${post.slug}`} />
                   ))}
                 </div>
               ) : (
-                items.map((product) => <JournalPick key={product.id} product={product} index={pickNo++} />)
+                items.map((product) => <JournalPick key={product.id} product={product} index={pickNo++} source={`journal-${post.slug}`} />)
               )}
             </div>
           );

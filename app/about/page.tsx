@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import RainbowCorner from "@/components/RainbowCorner";
 import Newsletter from "@/components/Newsletter";
 import { site } from "@/lib/site";
+import { aboutPage, JsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutPage({ description: metadata.description as string })} />
       <Header />
       <PatternBand className="h-[340px]" />
 

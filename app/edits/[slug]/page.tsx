@@ -14,6 +14,7 @@ import AffiliateLink from "@/components/AffiliateLink";
 import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import EditNote from "@/components/EditNote";
+import ShareButtons from "@/components/ShareButtons";
 import { getEdit, publishedEdits } from "@/data/edits";
 import { site } from "@/lib/site";
 import { costOf, getProduct, priceOf } from "@/data/products";
@@ -320,6 +321,14 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         </div>
         ))}
         </div>
+        {/* Under the board, because the board is what gets pinned. */}
+        <ShareButtons
+          url={url}
+          title={edit.searchTitle ? `${edit.title}: ${edit.searchTitle}` : edit.title}
+          pinImage={`${url}/pin`}
+          id={edit.slug}
+          className="mt-5"
+        />
       </section>
       </div>
 
@@ -430,7 +439,13 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                       </span>
                     )}
                   </span>
-                  <AffiliateLink href={affiliateHref(item)} retailer={item.retailer} className="mt-1" />
+                  <AffiliateLink
+                    href={affiliateHref(item, `edit-${edit.slug}`)}
+                    retailer={item.retailer}
+                    productId={item.id}
+                    source={`edit-${edit.slug}`}
+                    className="mt-1"
+                  />
                 </div>
               ))}
             </div>

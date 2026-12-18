@@ -7,6 +7,7 @@ import ShopFilters from "@/components/ShopFilters";
 import DisclosureNote from "@/components/DisclosureNote";
 import type { Category } from "@/lib/types";
 import { journalForShop } from "@/data/journal";
+import { JsonLd, collectionPage } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Shop the catalogue",
@@ -30,6 +31,9 @@ export default async function ShopPage({
 
   return (
     <>
+      {/* No item list here: the shop is several hundred pieces, each already
+          listed on the edit it belongs to. */}
+      <JsonLd data={collectionPage({ path: "/shop", name: "Shop the catalogue", description: metadata.description as string })} />
       <Header />
       <PatternBand className="h-[300px]" />
       <section className="over-pattern px-5 pt-10 pb-2 sm:px-8 sm:pt-14 md:px-14 flex flex-col gap-3">

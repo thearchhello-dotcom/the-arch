@@ -44,6 +44,21 @@ export default function GoogleAnalytics() {
           } catch (e) {}
           gtag('js', new Date());
           gtag('config', '${id}');
+          // One "affiliate_click" event per click on a shop button, carrying
+          // the shop, the piece and the page. GA's automatic outbound-click
+          // count only records the address, so this is what shows which
+          // edits and which pieces actually send people to the shops. It
+          // follows the same consent as everything else above.
+          document.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[data-aff-retailer]') : null;
+            if (!a) return;
+            gtag('event', 'affiliate_click', {
+              retailer: a.getAttribute('data-aff-retailer') || '',
+              product_id: a.getAttribute('data-aff-product') || '',
+              source_page: a.getAttribute('data-aff-source') || location.pathname,
+              transport_type: 'beacon'
+            });
+          }, true);
         `}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
