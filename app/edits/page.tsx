@@ -9,6 +9,7 @@ import EditFilters, { type EditSummary } from "@/components/EditFilters";
 import { publishedEdits } from "@/data/edits";
 import { costOf, getProduct } from "@/data/products";
 import type { Edit } from "@/lib/types";
+import { JsonLd, collectionPage } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "The edits",
@@ -77,6 +78,14 @@ export default function EditsIndexPage() {
 
   return (
     <>
+      <JsonLd
+        data={collectionPage({
+          path: "/edits",
+          name: "The edits",
+          description: metadata.description as string,
+          entries: publishedEdits.map((e) => ({ path: `/edits/${e.slug}`, name: e.searchTitle ?? e.title })),
+        })}
+      />
       <Header />
       <PatternBand className="h-[340px]" />
 

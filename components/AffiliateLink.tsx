@@ -18,9 +18,15 @@ export default function AffiliateLink({
   retailer,
   children,
   className = "",
+  productId,
+  source,
 }: {
   href?: string;
   retailer: string;
+  /** For the affiliate_click event in Google Analytics (see GoogleAnalytics.tsx). */
+  productId?: string;
+  /** Which page the click came from, e.g. "edit-snow-day-26". */
+  source?: string;
   children?: ReactNode;
   className?: string;
 }) {
@@ -43,6 +49,9 @@ export default function AffiliateLink({
       href={href}
       target="_blank"
       rel="sponsored nofollow noopener"
+      data-aff-retailer={retailer}
+      data-aff-product={productId}
+      data-aff-source={source}
       className={`block font-display text-sm font-semibold rounded-pill bg-[#e5532d] text-white text-center py-2.5 shadow-sm transition-colors hover:bg-ink ${className}`}
     >
       {label} <span aria-hidden="true">&rarr;</span>

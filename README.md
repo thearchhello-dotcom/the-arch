@@ -1,4 +1,4 @@
-# Theo & Arch
+# The Arch
 
 A Next.js site publishing weekly children's outfit edits, built to be approved by
 affiliate networks and then monetised.

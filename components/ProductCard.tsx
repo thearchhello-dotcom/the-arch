@@ -9,8 +9,11 @@ import AffiliateLink from "./AffiliateLink";
 export default function ProductCard({
   product,
   seenIn = [],
+  source,
 }: {
   product: Product;
+  /** Which page this card is on, for the Awin clickref and the click event. */
+  source?: string;
   /** Journal posts this piece appears in, shown as small links under the price. */
   seenIn?: { slug: string; title: string }[];
 }) {
@@ -77,7 +80,12 @@ export default function ProductCard({
           ))}
         </p>
       )}
-      <AffiliateLink href={affiliateHref(product)} retailer={product.retailer} />
+      <AffiliateLink
+        href={affiliateHref(product, source)}
+        retailer={product.retailer}
+        productId={product.id}
+        source={source}
+      />
     </div>
   );
 }

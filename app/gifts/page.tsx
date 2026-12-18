@@ -11,6 +11,7 @@ import { getEdit } from "@/data/edits";
 import { getPost, postProductIds } from "@/data/journal";
 import { costOf, getProduct, priceOf } from "@/data/products";
 import { popFor } from "@/lib/pops";
+import { JsonLd, collectionPage } from "@/lib/structuredData";
 
 /**
  * /gifts: every Christmas gift guide in one place, for a parent in a hurry.
@@ -97,6 +98,14 @@ export default function GiftsPage() {
 
   return (
     <>
+      <JsonLd
+        data={collectionPage({
+          path: "/gifts",
+          name: "Last-minute Christmas gifts for babies and toddlers",
+          description: DESCRIPTION,
+          entries: cards.map((c) => ({ path: c.href, name: c.title })),
+        })}
+      />
       <Header />
       <PatternBand className="h-[300px]" />
 

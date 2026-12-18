@@ -33,7 +33,11 @@ export const metadata: Metadata = {
   // A relative canonical resolves per route, so every page declares itself the
   // original. Without it, /shop and /shop?category=Baby look like two pages
   // with the same content and Google has to guess which one to rank.
-  alternates: { canonical: "./" },
+  alternates: {
+    canonical: "./",
+    // Lets feed readers and Pinterest find /feed.xml from any page.
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: "The Arch: new edits" }] },
+  },
   title: {
     default: "The Arch — all the little things, under one arch",
     template: "%s — The Arch",

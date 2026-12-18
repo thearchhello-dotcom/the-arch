@@ -36,6 +36,27 @@ priced item, a sale) is said out loud rather than smoothed over.
   `npx next start -p <port>`) before pushing. Vercel previews sit behind
   Gemma's login, so they can't be used for checking.
 
+## Traffic and tracking (added 18 December 2026)
+
+- Every edit and Journal post has share buttons (Pinterest Save, WhatsApp, copy
+  link, the phone's share sheet) in `components/ShareButtons.tsx`. Each press is
+  a GA4 `share` event.
+- Every shop button carries an Awin `clickref` naming the page it was on
+  (`edit-<slug>`, `journal-<slug>`, `shop`), so Awin's reports show which page
+  earned a sale, and fires a GA4 `affiliate_click` event (shop, product id,
+  page). Pass `source` to `affiliateHref`, `ProductCard` and `JournalPick` on
+  any new page that shows products.
+- `/feed.xml` lists every published edit and post with its pin image, for
+  Pinterest auto-publishing. `/llms.txt` is a plain summary for AI assistants.
+  Both build themselves from the data; nothing to update by hand.
+- Hub pages (/edits, /shop, /gifts, /journal, /about) carry structured data
+  from `lib/structuredData.tsx`. A new hub page should do the same.
+- `app/not-found.tsx` is the branded 404.
+- `node scripts/check-products.mjs` (or `... "Mabel & Fox"` for one shop)
+  visits every product link and writes `reports/product-check-<date>.md`
+  listing broken, moved, sold-out and price-changed pieces. It never edits
+  anything: prices are corrected by hand, because the totals must be exact.
+
 ## The Journal (/journal)
 
 Gift guides, and any other kind of post Gemma thinks of. Posts live in
