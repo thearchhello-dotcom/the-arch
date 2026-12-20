@@ -2,10 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
+import { saleIsOpen } from "@/lib/sale";
 
 // The Journal link appears once there is a live post, so there is never a menu
 // item that leads to an empty page.
+// The Sale link shows only while /sale is open, so it never leads to a 404.
 const NAV = [
+  ...(saleIsOpen() ? [{ href: "/sale", label: "Sale" }] : []),
   { href: "/shop", label: "Shop" },
   { href: "/edits", label: "Edits" },
   ...(site.showGiftsLink ? [{ href: "/gifts", label: "Gifts" }] : []),
@@ -61,7 +64,11 @@ export default function Header() {
           className="hidden md:flex items-center gap-9 text-[15px] font-semibold text-ink"
         >
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-terracotta transition-colors">
+            <Link
+              key={item.href}
+              href={item.href}
+              className={item.href === "/sale" ? "text-[#c2401f] hover:text-ink transition-colors" : "hover:text-terracotta transition-colors"}
+            >
               {item.label}
             </Link>
           ))}
@@ -71,6 +78,12 @@ export default function Header() {
         {/* Phones: search sits beside the menu rather than inside it, because
             it is the first thing a parent who has landed from Pinterest wants. */}
         <div className="flex items-center gap-1 md:hidden -mr-1">
+        {/* While the sale is on it sits out here too, not hidden in the menu. */}
+        {saleIsOpen() && (
+          <Link href="/sale" className="mr-1 font-display text-sm font-semibold px-3.5 py-1.5 rounded-pill bg-[#e5532d] text-white">
+            Sale
+          </Link>
+        )}
         <SearchLink />
         <details className="group relative">
           <summary
