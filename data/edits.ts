@@ -98,7 +98,7 @@ export const edits: Edit[] = [
     looks: [
       { label: "Under £30", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-bfc-my-first-toy-box", "sb-bfc-building-blocks", "sb-bfc-trixie-lion-stacker", "sb-bfc-sound-puzzle", "sb-bfc-hammer-bench-safari", "sb-bfc-farm-musical-tv", "sb-bfc-crawl-tunnel", "sb-bfc-puppy-pull-along"] },
       { label: "Under £50", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-bfc-marine-activity-centre", "sb-bfc-shape-sorter-bus", "sb-bfc-lovelight-drake", "sb-bfc-lovelight-billy", "sb-bfc-mushie-shape-sorter", "sb-bfc-climbing-triangle", "sb-bfc-pink-car-wagon", "sb-bfc-diditrike-giraffe"] },
-      { label: "From £50", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-bfc-globber-baby-walker", "sb-bfc-activity-table", "sb-bfc-cloudbox", "sb-bfc-multi-activity-walker", "sb-bfc-ball-pit", "sb-bfc-trike-4-in-1", "sb-bfc-soft-play-set"] },
+      { label: "From £50", kind: "shortlist", perPiece: true, choose: "", hideTotal: true, productIds: ["sb-bfc-globber-baby-walker", "sb-bfc-activity-table", "sb-bfc-cloudbox", "sb-bfc-multi-activity-walker", "sb-cuddleco-ball-pit-tuscany", "sb-bfc-trike-4-in-1", "sb-bfc-soft-play-set"] },
     ],
   },
   {
