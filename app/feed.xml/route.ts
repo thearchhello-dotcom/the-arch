@@ -1,6 +1,9 @@
 import { publishedEdits } from "@/data/edits";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
+import { pinCopy } from "@/lib/pinCopy";
+import { adPin } from "@/lib/disclosure";
+import { editShareTitle, socialUrl } from "@/lib/social";
 
 /**
  * /feed.xml: an RSS feed of every published edit and Journal post, newest first.
@@ -18,16 +21,23 @@ export const dynamic = "force-static";
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-type Item = { title: string; link: string; description: string; date?: string; image?: string; category: string };
+type Item = { title: string; link: string; guid: string; description: string; date?: string; image?: string; category: string };
+
+// Pinterest makes a pin from each item, so each item follows the pin rules:
+// the title has the money straight after the name, the description starts
+// "Ad: " and leads with the total (the same wording the Studio gives for a
+// pin by hand), and the link is tagged so the visit counts as Pinterest.
+// The guid stays the plain address, so readers never see an item twice.
 
 export function GET() {
   const items: Item[] = [
     ...publishedEdits
       .filter((e) => !e.draft)
       .map((e) => ({
-        title: e.searchTitle ? `${e.title}: ${e.searchTitle}` : e.title,
-        link: `${site.domain}/edits/${e.slug}`,
-        description: e.description,
+        title: editShareTitle(e),
+        link: socialUrl(`/edits/${e.slug}`, "pinterest", "feed"),
+        guid: `${site.domain}/edits/${e.slug}`,
+        description: pinCopy(e).description,
         date: e.published,
         image: `${site.domain}/edits/${e.slug}/pin`,
         category: "Edit",
@@ -36,8 +46,9 @@ export function GET() {
       .filter((p) => !p.draft)
       .map((p) => ({
         title: p.title,
-        link: `${site.domain}/journal/${p.slug}`,
-        description: p.description,
+        link: socialUrl(`/journal/${p.slug}`, "pinterest", "feed"),
+        guid: `${site.domain}/journal/${p.slug}`,
+        description: adPin(p.description),
         date: p.published,
         category: p.kind,
       })),
@@ -59,8 +70,8 @@ ${items
   .map(
     (i) => `<item>
 <title>${esc(i.title)}</title>
-<link>${i.link}</link>
-<guid isPermaLink="true">${i.link}</guid>
+<link>${esc(i.link)}</link>
+<guid isPermaLink="true">${i.guid}</guid>
 <description>${esc(i.description)}</description>
 <category>${esc(i.category)}</category>
 <pubDate>${new Date(i.date!).toUTCString()}</pubDate>

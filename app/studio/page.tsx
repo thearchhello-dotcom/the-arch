@@ -10,6 +10,7 @@ import CopyButton from "@/components/CopyButton";
 import { adCaption, adPin } from "@/lib/disclosure";
 import { canShowImage } from "@/lib/affiliate";
 import { site } from "@/lib/site";
+import { socialUrl, type Social } from "@/lib/social";
 
 /**
  * Your own back room. Every edit, with its three ready-made social images one
@@ -31,6 +32,14 @@ const SIZES = [
   { q: "?format=grid&border=terracotta", label: "Instagram 3:4 terracotta", note: "1080 × 1440" },
   { q: "?format=grid&border=mustard", label: "Instagram 3:4 mustard", note: "1080 × 1440" },
   { q: "?format=grid&border=sage", label: "Instagram 3:4 sage", note: "1080 × 1440" },
+];
+
+/** The link for each profile's bio: the /links page, tagged so visits and
+ *  sales show which profile sent them. */
+const BIO_LINKS: { social: Social; label: string }[] = [
+  { social: "instagram", label: "Instagram" },
+  { social: "tiktok", label: "TikTok" },
+  { social: "pinterest", label: "Pinterest" },
 ];
 
 export default function StudioPage() {
@@ -64,6 +73,29 @@ export default function StudioPage() {
           Journal ({journalPosts.length})
         </a>
       </nav>
+
+      <section className="px-5 pb-10 sm:px-8 md:px-14 max-w-3xl">
+        <div className="bg-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3.5">
+          <h2 className="font-display text-2xl font-semibold text-ink">Bio links</h2>
+          <p className="text-sm text-ink-soft leading-relaxed">
+            Paste each one into that profile&apos;s website box. They all open your links page with
+            the newest edits, and each is tagged so you can see which profile sends the clicks and
+            the sales.
+          </p>
+          {BIO_LINKS.map((b) => {
+            const url = socialUrl("/links", b.social, "bio");
+            return (
+              <div key={b.social} className="flex flex-col gap-2 border-l-2 border-line pl-4">
+                <p className="text-xs font-bold tracking-widest uppercase text-terracotta">{b.label}</p>
+                <p className="text-sm text-ink-soft break-all">{url}</p>
+                <div>
+                  <CopyButton text={url} label="Copy link" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <section id="edits" className="px-5 pb-10 sm:px-8 md:px-14 flex flex-col gap-4 max-w-3xl scroll-mt-24">
         <h2 className="font-display text-2xl font-semibold text-ink">Edits</h2>
@@ -225,7 +257,7 @@ export default function StudioPage() {
                   </summary>
                   <div className="flex flex-col gap-5 pt-4">
                     {edit.pins.map((pin) => {
-                      const url = `https://thearchedits.co.uk/edits/${edit.slug}`;
+                      const url = socialUrl(`/edits/${edit.slug}`, "pinterest", "pin");
                       return (
                         <div key={pin.label} className="flex flex-col gap-2.5 border-l-2 border-line pl-4">
                           <p className="text-xs font-bold tracking-widest uppercase text-terracotta">{pin.label}</p>
@@ -338,10 +370,11 @@ export default function StudioPage() {
         )}
         {journalPosts.map((post) => {
           const url = `https://thearchedits.co.uk/journal/${post.slug}`;
+          const pinUrl = socialUrl(`/journal/${post.slug}`, "pinterest", "pin");
           const pinTitle = post.searchTitle ?? post.title;
           const pinDescription = adPin(post.description);
           const pinTags = "#giftguide #christmasgifts #babygifts #kidsfashion #ukmum";
-          const pinAll = `${pinTitle}\n\n${pinDescription}\n\n${pinTags}\n\n${url}`;
+          const pinAll = `${pinTitle}\n\n${pinDescription}\n\n${pinTags}\n\n${pinUrl}`;
           return (
             <div key={post.slug} className="bg-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3.5">
               <div className="flex items-baseline justify-between flex-wrap gap-2">
@@ -375,12 +408,12 @@ export default function StudioPage() {
                   <p className="text-sm text-ink-faint">{pinTags}</p>
                   <p className="text-sm text-ink-soft break-all">
                     <span className="font-semibold text-ink">Link: </span>
-                    {url}
+                    {pinUrl}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <CopyButton text={pinTitle} label="Copy title" />
                     <CopyButton text={pinDescription} label="Copy description" />
-                    <CopyButton text={url} label="Copy link" />
+                    <CopyButton text={pinUrl} label="Copy link" />
                     <CopyButton text={pinAll} label="Copy the lot" />
                   </div>
                 </div>

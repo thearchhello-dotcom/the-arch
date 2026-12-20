@@ -1,8 +1,8 @@
 import type { Edit } from "@/lib/types";
 import { costOf, getProduct } from "@/data/products";
-import { site } from "@/lib/site";
 import { adPin } from "@/lib/disclosure";
 import { codeLineFor, codeLineForPieces } from "@/lib/discounts";
+import { editMoney, socialUrl } from "@/lib/social";
 
 /**
  * Pinterest copy for an edit, worked out from the edit itself.
@@ -51,39 +51,42 @@ function fitTitle(t: string): string {
 }
 
 export function pinCopy(edit: Edit) {
-  const url = `${site.domain}/edits/${edit.slug}`;
+  // Tagged, so a visit from the pin shows as Pinterest in Analytics and Awin.
+  const url = socialUrl(`/edits/${edit.slug}`, "pinterest", "pin");
   const items = edit.looks.flatMap((l) => l.productIds.map(getProduct)).filter(Boolean);
   const shops = [...new Set(items.map((p) => p!.retailer))];
-  const costs = edit.looks.map(costOf).filter((c) => c.from > 0);
+  const costs = edit.looks.filter((l) => !l.hideTotal).map(costOf).filter((c) => c.from > 0);
   const low = costs.length ? Math.min(...costs.map((c) => c.from)) : 0;
-  // "From" if any look is size priced, so the pin never promises a flat figure
-  // the page then qualifies.
-  const sized = costs.some((c) => c.to !== c.from);
-  const money = low > 0 ? `${sized ? "from " : ""}£${low.toFixed(2)}` : "";
+  // The same words as the link previews and the feed: "£38.50 all in" for a
+  // single outfit, "from £12.00" for anything with more than one look.
+  const money = editMoney(edit) ?? "";
 
   const shopList =
     shops.length <= 3
       ? shops.join(", ")
       : `${shops.slice(0, 3).join(", ")} and ${shops.length - 3} more`;
 
-  // Pinterest is a search engine first, so the pin leads with what the edit is
-  // for when there is a search title, and keeps the edit's own name after it.
+  // The money goes straight after the edit's name ("Easter outfit, £38.50 all
+  // in"), so the total is in the first words someone sees; the search title
+  // follows for Pinterest search. Pinterest cuts a title off at 100
+  // characters, so the search title is dropped first, then trimmed at a word.
   const lead = edit.searchTitle ?? `${edit.looks.length} for babies and children`;
-  // Pinterest cuts a title off at 100 characters, and the box will not take a
-  // longer one pasted in. Keep the long form when it fits; otherwise drop the
-  // edit's own name (the board already shows it), and as a last resort trim at
-  // a word.
-  const long = money ? `${lead} — ${edit.title}, ${money}` : `${lead} — ${edit.title}`;
-  const short = money ? `${lead}, ${money}` : lead;
-  const title = fitTitle(long.length <= PIN_TITLE_MAX ? long : short);
+  const named = money ? `${edit.title}, ${money}` : edit.title;
+  const long = `${named}: ${lead}`;
+  const title = fitTitle(long.length <= PIN_TITLE_MAX ? long : named);
 
   const description = withSale(
     [
-      edit.description,
+      // The total first, then what the edit is.
       money &&
         (edit.looks.some((l) => l.kind === "shortlist")
           ? `Prices from £${low.toFixed(2)}, every piece linked.`
-          : `The whole thing, added up — ${money}.`),
+          : money.startsWith("pieces from")
+            ? `${money[0].toUpperCase()}${money.slice(1)}, every one linked.`
+            : money.endsWith("all in")
+            ? `The whole thing, added up: ${money}.`
+            : `${costs.length} looks, ${money}, every piece linked and added up.`),
+      edit.description,
       shops.length && `From ${shopList}.`,
       codeLineForPieces(items),
       "Shop every piece at thearchedits.co.uk",
@@ -122,7 +125,7 @@ export function pinCopy(edit: Edit) {
  * makes it findable for "checkerboard jumper" rather than only for "knitwear".
  */
 export function pinCopyForLook(edit: Edit, look: Edit["looks"][number]) {
-  const url = `${site.domain}/edits/${edit.slug}`;
+  const url = socialUrl(`/edits/${edit.slug}`, "pinterest", "pin");
   const items = look.productIds.map(getProduct).filter(Boolean) as ReturnType<
     typeof getProduct
   >[];
@@ -184,7 +187,7 @@ export function pinCopyForLook(edit: Edit, look: Edit["looks"][number]) {
  * name and price, so no claims.
  */
 export function pinCopyForPiece(edit: Edit, product: NonNullable<ReturnType<typeof getProduct>>) {
-  const url = `${site.domain}/edits/${edit.slug}`;
+  const url = socialUrl(`/edits/${edit.slug}`, "pinterest", "pin");
   const now = product.onSale && product.salePrice ? product.salePrice : product.price;
   const sized = product.priceTo && product.priceTo > now;
   const fmt = (n: number) => `£${Number.isInteger(n) ? n.toFixed(0) : n.toFixed(2)}`;

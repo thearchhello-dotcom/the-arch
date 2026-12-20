@@ -3,6 +3,7 @@ import { Caveat, Fredoka, Karla } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import CookieBanner from "@/components/CookieBanner";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import SocialSource from "@/components/SocialSource";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -123,6 +124,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Vercel dashboard before it records anything. */}
         <Analytics />
         <GoogleAnalytics />
+        {/* Adds the social a visitor came from to Awin's clickref. */}
+        <SocialSource />
         {/* Skimlinks is switched off. Gemma's application was declined on
             18 September 2026, so the script earned nothing while still loading
             a third party's code on every page for every visitor. Their

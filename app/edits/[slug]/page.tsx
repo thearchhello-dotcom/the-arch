@@ -17,6 +17,8 @@ import EditNote from "@/components/EditNote";
 import ShareButtons from "@/components/ShareButtons";
 import { getEdit, publishedEdits } from "@/data/edits";
 import { site } from "@/lib/site";
+import { pinCopy } from "@/lib/pinCopy";
+import { editShareTitle } from "@/lib/social";
 import { costOf, getProduct, priceOf } from "@/data/products";
 
 /** "Baby Girl" becomes "baby-girl": the address of that look on the page. */
@@ -37,22 +39,36 @@ export async function generateMetadata({
   const edit = getEdit(slug);
   if (!edit) return { title: "Edit" };
   // The search title leads in search results, because it is what a parent
-  // actually typed. The edit's own name still leads when the page is shared.
+  // actually typed. When the page is shared, the edit's own name leads with
+  // the total straight after it ("Easter outfit, £38.50 all in").
+  //
+  // Next does not merge openGraph with the site-wide one in layout.tsx, so
+  // everything a link preview and a Pinterest rich pin need is set here:
+  // type, url, site name and dates as well as the title and picture.
+  const shareTitle = editShareTitle(edit);
+  const image = edit.shareImage ?? edit.boardImage ?? "/logo-the-arch-square-dot.png";
   return {
     title: edit.searchTitle ?? edit.title,
     description: edit.description,
     openGraph: {
-      title: edit.searchTitle ? `${edit.title}: ${edit.searchTitle}` : edit.title,
+      type: "article",
+      url: `/edits/${edit.slug}`,
+      siteName: site.name,
+      locale: "en_GB",
+      title: shareTitle,
       description: edit.description,
-      images: edit.shareImage ?? edit.boardImage ? [(edit.shareImage ?? edit.boardImage) as string] : ["/logo-the-arch-square-dot.png"],
+      images: [image],
+      ...(edit.published ? { publishedTime: edit.published } : {}),
+      ...(edit.updated ?? edit.published ? { modifiedTime: (edit.updated ?? edit.published) as string } : {}),
+      authors: [site.owner],
     },
     // Without this, a link shared on X fell back to the site-wide card: the
     // logo and the general tagline instead of this edit's board and name.
     twitter: {
       card: "summary_large_image",
-      title: edit.searchTitle ? `${edit.title}: ${edit.searchTitle}` : edit.title,
+      title: shareTitle,
       description: edit.description,
-      images: edit.shareImage ?? edit.boardImage ? [(edit.shareImage ?? edit.boardImage) as string] : ["/logo-the-arch-square-dot.png"],
+      images: [image],
     },
   };
 }
@@ -324,7 +340,8 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         {/* Under the board, because the board is what gets pinned. */}
         <ShareButtons
           url={url}
-          title={edit.searchTitle ? `${edit.title}: ${edit.searchTitle}` : edit.title}
+          title={editShareTitle(edit)}
+          pinDescription={pinCopy(edit).description}
           pinImage={`${url}/pin`}
           id={edit.slug}
           className="mt-5"

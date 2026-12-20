@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { socialUrl } from "@/lib/socialLinks";
 
 declare global {
   interface Window {
@@ -24,13 +25,18 @@ export default function ShareButtons({
   url,
   title,
   pinImage,
+  pinDescription,
   id,
   className = "",
 }: {
   /** The full address of the page being shared. */
   url: string;
-  /** What the pin and the message say. */
+  /** What the message says, and the pin's title: for an edit, its name with
+   *  the total ("Easter outfit, £38.50 all in"). */
   title: string;
+  /** The pin's description. Must start "Ad: " (lib/pinCopy.ts does this);
+   *  without one, the title is used with "Ad: " in front. */
+  pinDescription?: string;
   /** Full address of the image Pinterest should pin. */
   pinImage?: string;
   /** The edit or post slug, for the share event. */
@@ -48,10 +54,17 @@ export default function ShareButtons({
     window.gtag?.("event", "share", { method, content_type: "page", item_id: id });
   };
 
+  // A pin or a WhatsApp message can earn, so the pin carries the "Ad: " label
+  // like every other pin, and both links are tagged so a visit from them
+  // counts as Pinterest or WhatsApp in Analytics and in Awin's clickref.
   const pinHref =
     "https://www.pinterest.com/pin/create/button/?" +
-    new URLSearchParams({ url, description: title, ...(pinImage ? { media: pinImage } : {}) }).toString();
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
+    new URLSearchParams({
+      url: socialUrl(url, "pinterest", "share"),
+      description: pinDescription ?? `Ad: ${title}`,
+      ...(pinImage ? { media: pinImage } : {}),
+    }).toString();
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${title} ${socialUrl(url, "whatsapp", "share")}`)}`;
 
   async function copy() {
     track("copy_link");

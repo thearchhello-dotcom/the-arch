@@ -30,10 +30,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: post.searchTitle ?? post.title,
     description: post.description,
+    // Set in full: Next does not merge this with the site-wide openGraph, and
+    // Pinterest rich pins need the type, url and site name.
     openGraph: {
+      type: "article",
+      url: `/journal/${post.slug}`,
+      siteName: site.name,
+      locale: "en_GB",
       title: post.title,
       description: post.description,
       images: ["/logo-the-arch-square-dot.png"],
+      ...(post.published ? { publishedTime: post.published } : {}),
+      ...(post.updated ?? post.published ? { modifiedTime: (post.updated ?? post.published) as string } : {}),
+      authors: [site.owner],
     },
     twitter: {
       card: "summary_large_image",
