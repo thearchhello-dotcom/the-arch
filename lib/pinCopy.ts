@@ -79,13 +79,13 @@ export function pinCopy(edit: Edit) {
     [
       // The total first, then what the edit is.
       money &&
-        (edit.looks.some((l) => l.kind === "shortlist")
-          ? `Prices from £${low.toFixed(2)}, every piece linked.`
-          : money.startsWith("pieces from")
-            ? `${money[0].toUpperCase()}${money.slice(1)}, every one linked.`
+        (money.startsWith("pieces from")
+          ? `${money[0].toUpperCase()}${money.slice(1)}, every one linked.`
+          : edit.looks.some((l) => l.kind === "shortlist")
+            ? `Prices from £${low.toFixed(2)}, every piece linked.`
             : money.endsWith("all in")
-            ? `The whole thing, added up: ${money}.`
-            : `${costs.length} looks, ${money}, every piece linked and added up.`),
+              ? `The whole thing, added up: ${money}.`
+              : `${costs.length} looks, ${money}, every piece linked and added up.`),
       edit.description,
       shops.length && `From ${shopList}.`,
       codeLineForPieces(items),
