@@ -33,7 +33,7 @@ export const edits: Edit[] = [
   {
     slug: "dream-nursery",
     title: "The Dream Nursery",
-    searchTitle: "Whole nursery room ideas in the sale, with the exact total for each room",
+    searchTitle: "Whole nursery room ideas in the sale",
     published: "2026-12-21",
     instagram: "Ad | contains affiliate links\n\nWhen I was getting our nursery ready, I could find cots everywhere but never the whole room. So I've put three together, each in one theme, and added them up at today's sale prices.\n\nThe Little Forest: sage, green gingham and oak, £530.88 for the whole room.\nStrawberry Milk: blush gingham and white, £462.41.\nHoney Cottage: oatmeal gingham and honey wood, £542.62.\n\nAlready got the cot? Each room has a second total for just the pretty bits, from £83.41.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#nurseryinspo #nurseryideas #babynursery #ukmum #thearchedits",
     tiktok: "Ad | contains affiliate links\nThree dream nurseries, every piece added up. Sage £530.88, blush £462.41, oatmeal £542.62, all at sale prices.\n\nStyled by me in Cumbria\n\n#nurseryinspo #nurseryideas #babynursery #ukmum",
@@ -67,7 +67,7 @@ export const edits: Edit[] = [
   {
     slug: "top-pick-blue-stripe-pramsuit",
     title: "Top Pick: The Blue Stripe Pramsuit",
-    searchTitle: "Blue stripe borg pramsuit for babies, styled for the pram",
+    searchTitle: "Blue stripe borg pramsuit for babies",
     instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nAll four pieces come to £66.39, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
     tiktok: "Ad | contains affiliate links\nThe one I'd pick for my boys 💙 Blue stripe borg pramsuit, styled for the pram. All four pieces £66.39, two on sale.\n\nStyled by me in Cumbria\n\n#pramsuit #babyoutfit #winterbaby #ukmum",
     tiktokHook: "My top pick this week: four pieces, £66.39",
@@ -92,9 +92,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "storage-edit-26",
+    slug: "storage-edit",
     title: "The Storage Edit",
-    searchTitle: "Kids' room storage ideas: baskets, shelves, toy boxes and crates",
+    searchTitle: "Kids' room storage: baskets and toy boxes",
     instagram: "The Storage Edit 🧺\n\n29 storage ideas for a little one's room, from £14.95 to £749: statement baskets, soft and woven baskets, shelves and bookcases, and toy boxes and crates. Think stripes, rattan, soft pebbles and plenty of room for the toys.\n\nA few are reduced at the moment, so I've shown the sale price next to the original. Prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#kidsroom #nurseryideas #toystorage #kidsroomdecor #ukmum",
     // Prices as Gemma sent them on 9 Dec 2026. Five CuddleCo pieces are reduced (was prices on the
     // pieces); recheck them. The Zuri House crochet bag and the Little Dutch quilted basket say "from"
@@ -117,9 +117,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "little-christmas-wardrobe-26",
+    slug: "little-christmas-wardrobe",
     title: "The Little Christmas Wardrobe",
-    searchTitle: "Mamas & Papas baby Christmas clothes: sleepsuits, outfits and jumpers",
+    searchTitle: "Mamas & Papas baby Christmas clothes",
     instagram: "The Little Christmas Wardrobe 🎄\n\n22 festive pieces for little ones, from first Christmas sleepsuits to Christmas Day outfits and cosy jumpers. Think berry reds, bows, cream knits and plenty of Santa 🎅\n\nEvery piece is linked on the site, and prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#christmasoutfit #babysfirstchristmas #christmasbaby #babyclothes #ukmum",
     // Back to full prices on 2026-12-09: the Mamas & Papas sale ended late on Sunday 6 Dec 2026.
     published: "2026-12-03",
@@ -140,9 +140,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "babys-first-christmas-26",
+    slug: "babys-first-christmas",
     title: "Baby's First Christmas: Part Two",
-    searchTitle: "Baby's first Christmas gifts by budget: under £30, under £50 and from £50",
+    searchTitle: "Baby's first Christmas gifts by budget",
     instagram: "Baby's First Christmas: Part Two 🎄\n\nMore gift ideas, this time sorted by budget: 23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £125.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nMost are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
     note: "Most pieces are in Scandiborn's Black Friday sale at the moment. The sale prices could end without notice, so check the price on Scandiborn's page. The Little Dutch Farm Musical TV is out of stock at Scandiborn at the moment, but it says it is expected soon. The Little Dutch Multi-activity Baby Walker, Fairy Garden is out of stock too. If you click through, Scandiborn's page may let you sign up to be told when each one is back.",
     // Sixteen pieces carry sale flags from Gemma's price list of 1 Dec 2026 (see data/products.ts).
@@ -163,11 +163,11 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "matching-grinch-pjs-26",
+    slug: "matching-grinch-pjs",
     title: "Matching Christmas PJs",
     // Subtitle from Gemma: "The Grinch Edit · two sets, two different shops". There is no
     // subtitle field on an edit yet, so it is not shown anywhere.
-    searchTitle: "Matching Grinch Christmas Pyjamas for Baby & Grown-Ups",
+    searchTitle: "Matching Grinch pyjamas for baby and adults",
     instagram: "Struggling to find matching Christmas PJs in stock for the whole family? 🎄 Same here, so I went to two shops for ours 🙌\n\nThe baby Grinch set is from George (£10, first size up to 3 years) and the grown-ups' unisex Grinch set is from Matalan (£16.50). Not an official matching set, but they go together perfectly for Christmas Eve photos 💚❤️\n\nThe grown-ups' set is on sale at the moment, and I've said so on the site 🏷️\n\nEvery piece is linked on the site 🤍\n\nStyled by me in Cumbria ✨\n\n#christmaspyjamas #matchingpyjamas #familypyjamas #grinch #christmaseve",
     pieceNotes: {
       "george-grinch-pyjamas-baby": "Baby: first size to 2 to 3 years. Check your size on George's page.",
@@ -196,9 +196,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-gifts-26",
+    slug: "christmas-gifts",
     title: "Christmas Gifts",
-    searchTitle: "Christmas gift ideas for kids and toddlers from Mabel & Fox: toys, play and little extras",
+    searchTitle: "Toddler Christmas gifts from Mabel & Fox",
     // Prices and links as Gemma sent them on 20 Nov 2026; she checked the links after publishing.
     instagram: "Christmas Gifts from Mabel & Fox 🎁\n\n31 gift ideas for babies, toddlers and bigger kids, from £3.95, over six boards: pretend play, gifts for babies, music and play, presents for bigger kids, a little sparkle and little extras.\n\nEvery piece and its price is on the site, and the Little Dutch gift box set is in the sale at the moment, so I've said so.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items).\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasgifts #giftsforkids #toddlergifts #christmasgiftideas #ukmum",
     tiktokHook: "31 Christmas gift ideas for kids and toddlers, from £3.95",
@@ -229,9 +229,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-at-ff-26",
+    slug: "christmas-at-ff",
     title: "Christmas at F&F",
-    searchTitle: "F&F baby Christmas clothes: cardigans, pyjamas and festive sets from £6",
+    searchTitle: "F&F baby Christmas clothes",
     instagram: "Christmas at F&F 🎄\n\nTwo boards of Christmas pieces for babies from F&F, from £6: cardigan and bodysuit sets, cord trousers, a fleece jacket and booties on the first, then pudding print pyjamas, a Santa dress, an elf sleepsuit and reindeer dungarees on the second.\n\nEvery piece and its price is on the site. Some sizes were already selling out when I checked, so it's worth looking at your size first.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasoutfit #babychristmas #ffclothing #firstchristmas #ukmum",
     tiktokHook: "Baby Christmas clothes from F&F, from £6",
     tiktok: "Christmas pieces for babies from F&F, from £6: cardigan sets, pudding pyjamas, a Santa dress, an elf sleepsuit and more. Every piece and price on thearchedits.co.uk (link in my Instagram bio).\n\n#christmasoutfit #babychristmas #ffclothing #firstchristmas #ukmum",
@@ -252,9 +252,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-at-hm-26",
+    slug: "christmas-at-hm",
     title: "Christmas at H&M",
-    searchTitle: "H&M Christmas clothes for babies and toddlers: velvet, tartan and knits",
+    searchTitle: "H&M baby and toddler Christmas clothes",
     instagram: "Christmas at H&M 🎄\n\nTwo boards of Christmas outfits for babies and toddlers from H&M, from £6.99: velvet and velour for the party, tartan with tan boots, a tulle dress, a tree jumper with cords, bear pyjamas, snowman knits and a gingham dress with a velvet bow.\n\nEvery piece and its price is on the site, and where something is in the sale I've said so.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasoutfit #babychristmas #toddlerchristmas #hmkids #ukmum",
     tiktokHook: "Christmas outfits for babies and toddlers at H&M, from £6.99",
     tiktok: "Christmas outfits for babies and toddlers from H&M, from £6.99: velvet and velour, tartan, a tree jumper, bear pyjamas and more. Every piece and price on thearchedits.co.uk (link in my Instagram bio).\n\n#christmasoutfit #babychristmas #toddlerchristmas #hmkids #ukmum",
@@ -284,7 +284,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-arch-eve-box-26",
+    slug: "christmas-arch-eve-box",
     title: "The Christmas Arch: Christmas Eve Box",
     searchTitle: "Christmas Eve box ideas for babies and toddlers",
     instagram: "The Christmas Arch: Christmas Eve Box 🎄\n\nEight things for a baby or toddler's Christmas Eve box, from £7.20: a treat plate for Santa and Rudolph, matching-style pyjamas in red stripe or gingham, a Christmas book, a letter to hang on the tree, a Santa cam decoration, a gingerbread puzzle and the box to keep it all in.\n\nBoth pairs of pyjamas are on offer at the moment, and every price is on the page.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmaseve #christmaseveboxideas #christmasevebox #toddlerchristmas #ukmum",
@@ -309,9 +309,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-arch-first-christmas-26",
+    slug: "christmas-arch-first-christmas",
     title: "The Christmas Arch: Baby's First Christmas",
-    searchTitle: "Baby's first Christmas gift ideas, from £9",
+    searchTitle: "Baby's first Christmas gift ideas",
     instagram: "The Christmas Arch: Baby's First Christmas 🎄\n\nNine gift ideas for a baby's first Christmas, from £9: an activity cube, a rocking horse, a ball pit, a pull-along train that can be personalised, the winter edition of Guess How Much I Love You, a newborn gift box, a pull-along puppy, a spiral tower and an activity walker.\n\nI've put each maker's recommended age on the page, so check it before you buy. Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #firstchristmas #ukmum",
     tiktokHook: "Baby's first Christmas gift ideas, from £9",
     tiktok: "Nine gift ideas for a baby's first Christmas, from £9: a rocking horse, a ball pit, an activity walker, a pull-along puppy and more. Prices, and the maker's recommended age where there is one, on every piece at thearchedits.co.uk (link in my Instagram bio).\n\n#babysfirstchristmas #christmasgifts #babygifts #firstchristmas #ukmum",
@@ -348,9 +348,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "tried-and-loved-26",
+    slug: "tried-and-loved",
     title: "Tried & Loved",
-    searchTitle: "Baby essentials we actually used with two children: pushchairs, bedside crib and more",
+    searchTitle: "Baby essentials we used with two children",
     instagram: "Tried & Loved 🤍 What products we actually used with our two boys\n\nPushchairs, a bedside crib, a highchair, a sound machine, a Grobag and a blanket I'll keep forever. I've written a few words on each one on the site, from £14.\n\nIt's what we used in our own home, not advice. For anything to do with sleep, always follow the manufacturer's instructions and the Lullaby Trust's safer sleep guidance.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babyessentials #pushchair #babygear #nursery #ukmum",
     tiktokHook: "What we actually used with our two boys",
     tiktok: "Pushchairs, a bedside crib, a highchair, a Grobag and a blanket I'll keep forever. A few words on each one at thearchedits.co.uk, from £14. It's what we used in our own home, not advice: for sleep products, always follow the manufacturer's instructions and the Lullaby Trust's safer sleep guidance.\n\n#babyessentials #newbornessentials #nursery #mumof2 #ukmum",
@@ -414,9 +414,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-arch-matching-pjs-26",
+    slug: "christmas-arch-matching-pjs",
     title: "The Christmas Arch: Matching PJs at Next",
-    searchTitle: "Matching family Christmas pyjamas from Next, with pet pyjamas",
+    searchTitle: "Next matching family Christmas pyjamas",
     instagram: "Matching family Christmas pyjamas 🎄 The Christmas Arch: Matching PJs at Next\n\nEcru stamps pyjamas for all the family, not forgetting the dog: women's, men's, children's from 9 months to 16 years, a baby sleepsuit and pet pyjamas.\n\nEach piece is from £9 to £28, and the whole family comes to £90 to £99, depending on sizes. Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#matchingpyjamas #familypyjamas #christmaspyjamas #christmaseve #ukmum",
     note: "All five pieces are the same ecru stamps print from Next, so the whole family, and the dog, can match. The children's set and the baby sleepsuit are priced by size, which is why some prices show a range.",
     section: "outfits",
@@ -439,9 +439,9 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "christmas-arch-countdown-26",
+    slug: "christmas-arch-countdown",
     title: "The Christmas Arch: The Countdown",
-    searchTitle: "Advent calendars for babies, toddlers and children from £22",
+    searchTitle: "Advent calendars for babies and children",
     instagram: "The Christmas Arch: The Countdown 🎄\n\nSeven advent calendars for the little ones, from £22 to £62: a green gingham hanging one, a calico one, a gingerbread house, a wooden house with 24 drawers, a velvet tree, a dinosaur one and a Mimi & Lula one with 24 hair accessories behind the doors.\n\nSeveral can be personalised with a name. With the two Mabel & Fox calendars, my code THEARCH takes 5% off orders over £30 (one use per customer, not on sale items or furniture).\n\nEvery piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#adventcalendar #christmascountdown #personalisedgifts #christmasgifts #ukmum",
     offer: "5% off the two Mabel & Fox calendars with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
     note: "The green gingham, dinosaur, tree and wooden house calendars can be personalised with a name. Most come with empty pockets or drawers for you to fill, while the Mimi & Lula one comes with its 24 hair accessories. The green gingham calendar from Mabel & Fox is out of stock at the moment and due back on Friday 23 October.",
@@ -467,9 +467,9 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "christmas-arch-traditions-26",
+    slug: "christmas-arch-traditions",
     title: "The Christmas Arch: Traditions",
-    searchTitle: "Personalised Christmas stockings, sacks and gifts from Mabel & Fox",
+    searchTitle: "Personalised Christmas stockings and sacks",
     instagram: "5% off Mabel & Fox is live 🎄 Use my code THEARCH\n\nI'm sharing this one again because my discount code now works. Use THEARCH at the Mabel & Fox checkout for 5% off orders over £30 (one use per customer, not on sale items or furniture).\n\nThe Christmas Arch: Traditions is all from Mabel & Fox: gingham stockings in four colours, a ruffle basket and a big red bow, all of which can be personalised, plus a Christmas Eve plate, a My First Christmas bauble and Rosa and her festive friends for the tree.\n\nFrom £15, with every piece linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#discountcode #christmaseve #personalisedgifts #christmasdecor #ukmum",
     tiktokHook: "Personalised Christmas stockings, from £27.99",
     tiktok: "Personalised gingham Christmas stockings in green, beige, pink and blue, with a velvet bow and a name stitched on it. £27.99 each. The red sold out, so grab your colour. Link in my Instagram bio.\n\nUse code THEARCH for 5% off Mabel & Fox orders over £30 (one use per customer, not on sale items or furniture).\n\n#personalisedstocking #christmasstocking #christmaseve #christmastraditions #ukmum",
@@ -516,9 +516,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-arch-berry-christmas-26",
+    slug: "christmas-arch-berry-christmas",
     title: "The Christmas Arch: Berry Christmas",
-    searchTitle: "Traditional red Christmas outfits for babies and toddlers",
+    searchTitle: "Red Christmas outfits for babies and toddlers",
     instagram: "Berry Christmas 🎄 The second of my Christmas Arch edits, in deeper berry, plum and bottle green.\n\nFour looks: a jolly cream jumper with red leggings and patent T-bar shoes for a baby girl, a Santa jumper with turquoise cords for a baby boy, a burgundy tulle dress with glitter boots for a girl, and an embroidered Christmas tee with striped trousers and white Converse for a boy.\n\nBaby girl £46, baby boy £40.99, girl from £26.48 and boy from £50.50, with every piece linked and priced up on the site. The glitter boots are in the sale, so that price can change.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasoutfit #babychristmas #kidschristmas #christmasjumper #ukmum",
     note: "The H&M pieces are at their normal prices here: H&M take 15% off for members, which brings the trousers and dress to £7.65 and the tights to £5.95. The tights come as a pack of two. The Next glitter boots are in the sale, so their price can change.",
     section: "outfits",
@@ -539,7 +539,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "christmas-arch-merry-bright-26",
+    slug: "christmas-arch-merry-bright",
     title: "The Christmas Arch: Merry and Bright",
     searchTitle: "Bright Christmas outfits for babies and toddlers",
     instagram: "Merry and bright 🎄 The first of my Christmas Arch edits, in reds, pinks and a bit of green.\n\nFour looks: a pink and red My First Christmas outfit for a baby girl, a red and cream one for a baby boy, a reindeer cardigan with polka dot jeans and pink Gazelles for a girl, and a Santa moped tee with checkerboard trousers and green Gazelles for a boy.\n\nBaby girl from £52, baby boy from £44, girl from £78 and boy from £61.50, with every piece linked and priced up on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasoutfit #babychristmas #kidschristmas #myfirstchristmas #ukmum",
@@ -562,9 +562,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "stocking-fillers-26",
+    slug: "stocking-fillers",
     title: "The Stocking Filler Edit",
-    searchTitle: "Stocking fillers for babies and toddlers under £15",
+    searchTitle: "Baby and toddler stocking fillers under £15",
     instagram: "Stocking fillers for babies and toddlers, all under £15 🎄\n\nSixteen little things for the stocking, in two groups. For babies: a wiggly worm, rattles, a giraffe teether, a penguin handbell that can be personalised, board books and an activity cube. For toddlers: finger paints, a pull back plane, a hammer bench, stacking animals, a mini doll, a Paddington puzzle that can be personalised, a Gruffalo book set and a bath time crab.\n\nBaby pieces from £3.95 and toddler pieces from £4.50, with every piece linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#stockingfillers #babygifts #toddlergifts #christmasgifts #ukmum",
     pins: [
       {
@@ -654,9 +654,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "autumn-winter-little-ones-26",
+    slug: "autumn-winter-little-ones",
     title: "Autumn Edit: Little Ones",
-    searchTitle: "Autumn and winter outfits for babies and toddlers",
+    searchTitle: "Autumn and winter baby and toddler outfits",
     instagram: "Autumn and winter outfits for little ones 🍂\n\nFour cosy looks for babies and toddlers, with stripes, hearts and teddy fleece running all the way through. Baby girl £85.25, baby boy £57.75, toddler girl £74.99 and toddler boy £66.75, with every piece linked and priced up on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#autumnoutfits #babyoutfits #toddleroutfits #winteroutfits #ukmum",
     section: "outfits",
     season: "Autumn 2026",
@@ -676,9 +676,9 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "little-christmas-presents-26",
+    slug: "little-christmas-presents",
     title: "The Little Christmas Present Edit",
-    searchTitle: "Christmas gifts under £40 for babies and toddlers",
+    searchTitle: "Baby and toddler Christmas gifts under £40",
     instagram: "The little Christmas present edit 🎄\n\nSeven presents for babies and toddlers, every one under £40: a wooden guitar, an activity cube, colourful building blocks, a cuddle doll, a stripy tent, a music set and a soft toy gift box.\n\nNobody needs all seven, so pick one. Four are reduced at the moment, so I've shown the sale price next to the original. Prices start from £24.95, and prices and stock can change quickly, so check the site before you buy.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasgifts #toddlergifts #babygifts #stockingfillers #ukmum",
     pins: [
       {
@@ -723,7 +723,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "big-christmas-presents-26",
+    slug: "big-christmas-presents",
     title: "The Big Christmas Present Edit",
     searchTitle: "Big Christmas presents for babies and toddlers",
     instagram: "The big present edit 🎄\n\nEight ideas for the one big present, all under £150: a wooden dolls' house, a play kitchen, a checked rocking horse, a pink trike, a workbench, an activity centre, a balance bike and a Toniebox.\n\nNobody needs all eight, so pick one. Prices start from £63.99, with every piece linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#christmasgifts #toddlergifts #babygifts #christmaspresents #ukmum",
@@ -785,7 +785,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "halloween-costumes-26",
+    slug: "halloween-costumes",
     title: "The Spooky Edit",
     searchTitle: "Halloween costumes for babies and kids",
     section: "outfits",
@@ -826,7 +826,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "the-nursery-edit-26",
+    slug: "the-nursery-edit",
     title: "The Nursery Edit",
     section: "nursery",
     season: "Autumn 2026",
@@ -850,7 +850,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "after-dark-26",
+    slug: "after-dark",
     title: "After Dark",
     searchTitle: "Bonfire night outfits for babies and kids",
     section: "outfits",
@@ -874,7 +874,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "the-knitwear-edit-26",
+    slug: "the-knitwear-edit",
     title: "Knit Picks",
     searchTitle: "Autumn knitwear outfits for babies and kids",
     season: "Autumn 2026",
@@ -896,7 +896,7 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "autumn-edit-26",
+    slug: "autumn-edit",
     title: "The Autumn Edit '26",
     season: "Autumn 2026",
     plannedFor: "Empty — needs real pieces before it can be built",
@@ -923,7 +923,7 @@ export const edits: Edit[] = [
   // ---------------------------------------------------------------------------
 
   {
-    slug: "halloween-at-next-26",
+    slug: "halloween-at-next",
     title: "Halloween at Next",
     searchTitle: "Halloween clothes from Next for babies and kids",
     season: "Autumn 2026",
@@ -944,7 +944,7 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "little-pumpkins-26",
+    slug: "little-pumpkins",
     title: "The Little Pumpkin",
     searchTitle: "Pumpkin print clothes for babies and kids",
     season: "Autumn 2026",
@@ -965,9 +965,9 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "baby-halloween-26",
+    slug: "baby-halloween",
     title: "Little Boo",
-    searchTitle: "Baby's first Halloween outfits, newborn to toddler",
+    searchTitle: "Baby's first Halloween outfits",
     season: "Autumn 2026",
     published: "2026-09-12",
     updated: "2026-09-12",
@@ -994,7 +994,7 @@ export const edits: Edit[] = [
   // ---------------------------------------------------------------------------
 
   {
-    slug: "puddles-and-wellies-26",
+    slug: "puddles-and-wellies",
     title: "The 'Muddy Puddles' Edit",
     searchTitle: "Puddlesuits and wellies for babies and kids",
     season: "Autumn 2026",
@@ -1014,7 +1014,7 @@ export const edits: Edit[] = [
 
 
   {
-    slug: "under-forty-26",
+    slug: "under-forty",
     title: "Everything Under £40",
     season: "Autumn 2026",
     plannedFor: "Any time — no date attached",
@@ -1030,9 +1030,9 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "pramsuits-26",
+    slug: "pramsuits",
     title: "Wrapped Up",
-    searchTitle: "Winter pramsuits for baby girls, boys and unisex",
+    searchTitle: "Winter pramsuits for baby girls and boys",
     season: "Autumn 2026",
     published: "2026-09-17",
     updated: "2026-09-23",
@@ -1053,9 +1053,9 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "first-coats-26",
+    slug: "first-coats",
     title: "Get Cosy",
-    searchTitle: "Winter coats for babies and kids at three prices",
+    searchTitle: "Baby and kids' winter coats at three prices",
     season: "Autumn 2026",
     published: "2026-09-12",
     updated: "2026-09-12",
@@ -1075,7 +1075,7 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "the-newborn-edit-26",
+    slug: "the-newborn-edit",
     title: "The Newborn Edit",
     season: "Autumn 2026",
     plannedFor: "Any time — no date attached",
@@ -1092,7 +1092,7 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "to-infinity-and-beyond-26",
+    slug: "to-infinity-and-beyond",
     title: "To Infinity and Beyond",
     season: "Autumn 2026",
     plannedFor: "Any time — the first of the character edits",
@@ -1110,7 +1110,7 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "girl-power-26",
+    slug: "girl-power",
     title: "Girl Power",
     searchTitle: "90s girl group outfits for little girls",
     instagram: "Girl power, but make it everyday clothes 💛\n\nFive looks, one for each of the group: Sporty in three stripes, Scary in leopard print, Baby in soft pastels, Ginger in red and union jack, and Posh in black and sleek. Nothing dressing-up-box about any of it, just nineties energy you'd actually put them in.\n\nEvery piece is linked and priced up on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#girlpower #90sfashion #kidsfashion #girlsoutfits #ukmum",
@@ -1145,11 +1145,11 @@ export const edits: Edit[] = [
     ],
   },
   {
-    slug: "the-britpop-edit-26",
+    slug: "the-britpop-edit",
     title: "The 'R Kid' Edit",
     tiktok: "Britpop, sized down 🎸\n\nParkas, three stripes and proper adidas trainers. The Manchester look that never really went away, and it works just as well on a girl as a boy.\n\nBaby £101 · Girls £92.99 · Boys £158, every piece linked and priced up.\n\nStyled by me in Cumbria 🌈 Link in bio\n\n#britpop #kidsfashion #kidsstyle #adidaskids #ukmum",
     tiktokHook: "What the whole outfit actually costs 👀",
-    searchTitle: "Britpop style outfits for kids: parkas and adidas",
+    searchTitle: "Britpop outfits for kids: parkas and adidas",
     season: "Autumn 2026",
     published: "2026-09-12",
     updated: "2026-09-12",
@@ -1171,7 +1171,7 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "hot-wheels-26",
+    slug: "hot-wheels",
     title: "The Hot Wheels Edit",
     season: "Autumn 2026",
     plannedFor: "Any time — the second character edit",
@@ -1192,7 +1192,7 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "the-varsity-edit-26",
+    slug: "the-varsity-edit",
     title: "The Varsity Edit",
     season: "Autumn 2026",
     plannedFor: "Any time — autumn through spring",
@@ -1210,7 +1210,7 @@ export const edits: Edit[] = [
   },
 
   {
-    slug: "sunday-best-26",
+    slug: "sunday-best",
     title: "Sunday Best",
     season: "Autumn 2026",
     plannedFor: "Any time — no date attached",

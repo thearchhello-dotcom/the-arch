@@ -104,6 +104,12 @@ caption style below, and the affiliate note stays above the first link.
   parent would search ("Bonfire night outfits for babies and kids"). It is the
   search result title, shows under the edit name, and leads the Pinterest pin.
   Keep each one distinct; never two that differ by a single word.
+  Keep it to about 45 characters and leave the price out: the page title adds
+  the money from the pieces (", £26.50 all in"), and Google cuts a title off at
+  about 60 characters.
+- No year in a slug (`easter-outfits`, not `easter-outfits-27`). A seasonal edit
+  is refreshed on the same address each year so it keeps its ranking. The old
+  "-26" addresses redirect from `next.config.js`.
 - When an edit is published, set its `published` date. When its content
   changes, set `updated`. These drive the sitemap, the structured data and the
   date under the title. Never set them automatically from the build time.

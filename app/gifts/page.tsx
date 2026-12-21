@@ -88,12 +88,12 @@ function keepsakeCard(): GiftCard | null {
 export default function GiftsPage() {
   // The order is Gemma's: smallest budget first, the one big present last.
   const cards = [
-    editCard("stocking-fillers-26", () => "Under £15"),
-    editCard("little-christmas-presents-26", () => "Under £40"),
+    editCard("stocking-fillers", () => "Under £15"),
+    editCard("little-christmas-presents", () => "Under £40"),
     // Three boards sorted by budget, so no single "under" figure is true of all of it.
-    editCard("babys-first-christmas-26", (low) => `From ${money(low)}, sorted by budget`),
+    editCard("babys-first-christmas", (low) => `From ${money(low)}, sorted by budget`),
     keepsakeCard(),
-    editCard("big-christmas-presents-26", () => "Under £150"),
+    editCard("big-christmas-presents", () => "Under £150"),
   ].filter((c): c is GiftCard => Boolean(c));
 
   return (

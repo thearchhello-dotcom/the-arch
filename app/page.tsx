@@ -93,7 +93,8 @@ export default function HomePage() {
                     alt={`${featured.title} mood board`}
                     width={1200}
                     height={1800}
-                    priority
+                    loading="eager"
+                    fetchPriority="high"
                     sizes="(max-width: 768px) 80vw, 440px"
                     className="w-full h-auto"
                   />

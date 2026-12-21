@@ -30,7 +30,7 @@ export const futureEdits: Edit[] = [
 
   {
     // Evergreen, so no rush — parked to keep the current run at ten.
-    slug: "the-weekend-edit-26",
+    slug: "the-weekend-edit",
     title: "The Weekend Edit",
     season: "Any season",
     plannedFor: "Any time — a spare idea if you want one",
@@ -46,7 +46,7 @@ export const futureEdits: Edit[] = [
     // rest of the year combined, so this single page is worth more than most of
     // the outfit edits put together. Note the looks aren't outfits here — a
     // gift guide is sectioned by budget, which the `label` field allows.
-    slug: "christmas-gift-guide-26",
+    slug: "christmas-gift-guide",
     title: "The Christmas Gift Guide",
     season: "Winter 2026",
     plannedFor: "Early November — publish before the 10th",
@@ -64,7 +64,7 @@ export const futureEdits: Edit[] = [
   },
 
   {
-    slug: "party-season-26",
+    slug: "party-season",
     title: "The Party Edit",
     season: "Winter 2026",
     plannedFor: "Late November / early December",
@@ -80,7 +80,7 @@ export const futureEdits: Edit[] = [
   },
 
   {
-    slug: "the-in-between-26",
+    slug: "the-in-between",
     title: "The In-Between",
     season: "Winter 2026",
     plannedFor: "Boxing Day to New Year",

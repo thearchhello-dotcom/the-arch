@@ -29,7 +29,7 @@ export const journalPosts: JournalPost[] = [
     description: "Six small stocking fillers for babies and toddlers, all under £15 and all from Mabel & Fox, with the last order dates for Christmas.",
     intro: "The big presents are sorted, and then the stockings sneak up on you. These are six little fillers for babies and toddlers, every one under £15 and all from Mabel & Fox, so it's one order and one delivery. Order by the dates below and they should be with you in time for Christmas.",
     heroIds: ["mf-jr-maileg-mini-bunny", "mf-jr-ld-music-box-deer", "mf-jr-gamcha-beaded-star", "mf-jr-ks-magic-water-book", "mf-jr-meri-gingerbread-stickers", "mf-jr-speedy-monkey-car"],
-    alsoLikeSlugs: ["stocking-fillers-26", "little-christmas-presents-26"],
+    alsoLikeSlugs: ["stocking-fillers", "little-christmas-presents"],
     published: "2026-12-11",
     updated: "2026-12-11",
     instagram: "Stocking sorted 🎄\n\nThe big presents are done and then the stockings sneak up on you. Six little fillers for babies and toddlers, every one under £15 and all from Mabel & Fox, so it's one order and one delivery.\n\nStandard delivery order by Thursday 17 Dec, priority by 12pm on Tuesday 22 Dec. Every piece is linked and priced in the Journal.\n\nStyled by me in Cumbria 🌈\nLink in bio\n\n#stockingfillers #christmasgifts #babygifts #toddlergifts #ukmum",

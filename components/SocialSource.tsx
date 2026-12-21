@@ -6,7 +6,7 @@ import { sourceCode } from "@/lib/socialLinks";
 /**
  * Adds which social a visitor came from to the Awin clickref, so Awin's
  * report says "edit-christmas-gifts-26-ig" for a sale that started on
- * Instagram, not only "edit-christmas-gifts-26".
+ * Instagram, not only "edit-christmas-gifts".
  *
  * The source is worked out once, on the page the visitor lands on, from the
  * utm_source tag (lib/social.ts adds it to every bio and pin link) or, for

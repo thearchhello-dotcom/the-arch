@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { pinCopy } from "@/lib/pinCopy";
 import { adPin } from "@/lib/disclosure";
 import { editShareTitle, socialUrl } from "@/lib/social";
+import formerlyDatedSlugs from "@/data/formerly-dated-slugs.json";
 
 /**
  * /feed.xml: an RSS feed of every published edit and Journal post, newest first.
@@ -18,6 +19,8 @@ import { editShareTitle, socialUrl } from "@/lib/social";
  */
 export const dynamic = "force-static";
 
+const formerlyDated: string[] = formerlyDatedSlugs;
+
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -27,7 +30,10 @@ type Item = { title: string; link: string; guid: string; description: string; da
 // the title has the money straight after the name, the description starts
 // "Ad: " and leads with the total (the same wording the Studio gives for a
 // pin by hand), and the link is tagged so the visit counts as Pinterest.
-// The guid stays the plain address, so readers never see an item twice.
+// The guid stays the plain address, so readers never see an item twice. An
+// edit whose address lost its "-26" keeps its old address as its guid (it
+// still redirects), otherwise Pinterest would take every old edit for a new
+// one and pin them all again.
 
 export function GET() {
   const items: Item[] = [
@@ -36,7 +42,7 @@ export function GET() {
       .map((e) => ({
         title: editShareTitle(e),
         link: socialUrl(`/edits/${e.slug}`, "pinterest", "feed"),
-        guid: `${site.domain}/edits/${e.slug}`,
+        guid: `${site.domain}/edits/${e.slug}${formerlyDated.includes(e.slug) ? "-26" : ""}`,
         description: pinCopy(e).description,
         date: e.published,
         image: `${site.domain}/edits/${e.slug}/pin`,

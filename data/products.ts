@@ -140,7 +140,7 @@ export const products: Product[] = [
   { id: "next-little-one-pramsuit", name: "Cream Little One Back Slogan Quilted Nylon Pramsuit", category: "Baby", retailer: "Next", price: 28.00, type: "top", affiliateUrl: "https://www.next.co.uk/search?w=pramsuit", imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/G93117s.jpg?im=Resize,width=600" },
   { id: "hm-pile-pramsuit-ears", name: "Pile Pram Suit with Ears", category: "Baby", retailer: "H&M", price: 14.99, type: "top", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1230866001.html", imageUrl: "https://image.hm.com/assets/hm/c8/02/c8028bb6d8e089766c395e3f4915a18f72eba448.jpg?imwidth=600" },
   { id: "mp-faux-fur-pramsuit", name: "Faux Fur Pramsuit", category: "Baby", retailer: "Mamas & Papas", price: 45.00, onSale: true, salePrice: 31.50, type: "top", affiliateUrl: "https://www.mamasandpapas.com/products/faux-fur-pramsuit-nb-s07gn9kb0", imageUrl: "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Acdn.shopify.com%2Fs%2Ffiles%2F1%2F0414%2F6023%2F6453%2Ffiles%2Fmamas-papas-pramsuits-faux-fur-pramsuit-1249087634.jpg%3Fv%3D1784050811&feedId=112637&k=f41972ec932f440900ef3849d08b1e9471295d03" },
-  // ---- Knit Picks (the-knitwear-edit-26) ----------------------------------
+  // ---- Knit Picks (the-knitwear-edit) ----------------------------------
   // Three of these are priced by size: Next steps the price up for bigger
   // feet and bigger jumpers, so they carry a priceTo and the outfits they sit
   // in read as "from" rather than pretending to a figure they cannot hold.
@@ -154,7 +154,7 @@ export const products: Product[] = [
   { id: "next-checkerboard-jumper", name: "Neutral Checkerboard Knitted Crew Neck Jumper", category: "Boys", retailer: "Next", price: 14.00, priceTo: 16.00, type: "top", affiliateUrl: "https://www.next.co.uk/style/SU969871/G67174" },
   { id: "next-cord-barrel-trousers", name: "Brown Barrel Leg Textured Corduroy Pull On Trousers", category: "Boys", retailer: "Next", price: 10.00, priceTo: 12.00, type: "bottom", affiliateUrl: "https://www.next.co.uk/style/SU540715/G55758" },
   { id: "next-chelsea-boots-brown", name: "Neutral Brown Warm Lined Leather Chelsea Boots", category: "Boys", retailer: "Next", price: 30.00, priceTo: 34.00, type: "foot", affiliateUrl: "https://www.next.co.uk/style/ST018312/F27493" },
-  // ---- After Dark (after-dark-26) ----------------------------------------
+  // ---- After Dark (after-dark) ----------------------------------------
   // The Mamas & Papas pramsuit is the first product on the site that both
   // earns and shows its photograph, M&P being the only approved programme.
   // Everything else here links out untracked for now.
@@ -172,7 +172,7 @@ export const products: Product[] = [
   // Half price at the time of building. onSale drives the sale badge and means
   // the total uses 24.99, not the 56.99 it was.
   { id: "mm-levis-dereck-trainers", name: "Levi's Dereck Mid Trainers", category: "Boys", retailer: "MandM Direct", price: 56.99, onSale: true, salePrice: 22.99, type: "foot", affiliateUrl: "https://www.mandmdirect.com/gb/en/product/lv33252/levis-boys-dereck-mid-trainers-navy-khaki-light-brown" },
-  // ---- The Spooky Edit (halloween-costumes-26) ----------------------------
+  // ---- The Spooky Edit (halloween-costumes) ----------------------------
   // Costumes are alternatives, not an outfit: nobody buys the ghost AND the
   // bat. Baby and Boys are pick-one shortlists. The two Girls costumes each
   // come with a head piece bought separately, so each is its own look with
@@ -187,7 +187,7 @@ export const products: Product[] = [
   { id: "hm-clown-alice-band", name: "Appliqued Alice Band, Striped", category: "Girls", retailer: "H&M", price: 5.99, type: "head", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1360923001.html" },
   { id: "hm-astronaut-costume", name: "Astronaut Fancy Dress Set", category: "Boys", retailer: "H&M", price: 19.99, type: "top", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1313203001.html" },
   { id: "hm-dragon-costume", name: "Fancy Dress Costume, How To Train Your Dragon", category: "Boys", retailer: "H&M", price: 17.99, type: "top", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1300054001.html" },
-  // ---- The Big Christmas Present Edit (big-christmas-presents-26) --------
+  // ---- The Big Christmas Present Edit (big-christmas-presents) --------
   // Gifts, so category is Baby (the site's baby and toddler bucket) and type
   // is toy. Scandiborn, M&P and Momcozy are tracked; Argos is not.
   { id: "mp-tiny-love-activity-centre", name: "Tiny Love 5-in-1 Here I Grow Activity Center", category: "Baby", retailer: "Mamas & Papas", price: 139.99, type: "toy", affiliateUrl: "https://www.mamasandpapas.com/products/tiny-love-5in1-activity-centre-ds-6737kg200", imageUrl: "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Acdn.shopify.com%2Fs%2Ffiles%2F1%2F0414%2F6023%2F6453%2Ffiles%2Ftiny-love-activity-toys-tiny-love-5-in-1-here-i-grow-activity-center-1182491413.jpg%3Fv%3D1753969975&feedId=112637&k=ee87423377a32997bb1cb8547ab25d1119678cf9" },
@@ -198,7 +198,7 @@ export const products: Product[] = [
   { id: "argos-toniebox2-grey", name: "tonies Grey Toniebox2 Starter Set and Creative Tonie", category: "Baby", retailer: "Argos", price: 110.00, type: "toy", affiliateUrl: "https://www.argos.co.uk/product/7698666" },
   { id: "mp-globber-go-bike-sage", name: "Globber Go Bike Elite, Sage", category: "Baby", retailer: "Mamas & Papas", price: 79.99, onSale: true, salePrice: 67.99, type: "toy", affiliateUrl: "https://www.mamasandpapas.com/products/globber-go-bike-elite-sage-7727tg300", imageUrl: "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Acdn.shopify.com%2Fs%2Ffiles%2F1%2F0414%2F6023%2F6453%2Ffiles%2Fglobber-ride-on-toy-globber-go-bike-elite-sage-1250831827.jpg%3Fv%3D1784911453&feedId=112637&k=d46554ffe858c0a913c44c4cb5cb3bea3a7e1372" },
   { id: "sb-little-dutch-trike-pink", name: "Little Dutch 4-in-1 Trike, Pink", category: "Baby", retailer: "Scandiborn", price: 129.00, onSale: true, salePrice: 99.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-trike-pink", imageUrl: "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Acdn.shopify.com%2Fs%2Ffiles%2F1%2F1257%2F2223%2Ffiles%2FLittleDutchTricycle-Pink-Product-1.png%3Fv%3D1740389954&feedId=116016&k=6872a1b742a332de337d6418e48c57160104e8b4" },
-  // ---- The Little Christmas Present Edit (little-christmas-presents-26) ---
+  // ---- The Little Christmas Present Edit (little-christmas-presents) ---
   // All under £40. Prices are from the shops' own pages on 30 Sep 2026; the
   // Scandiborn feed is stale (it had the ark at £36) and is used for pictures
   // only. The ark and the blocks are 5p under the £40 badge: re-check both.
@@ -211,7 +211,7 @@ export const products: Product[] = [
   { id: "sb-music-set-green", name: "Little Dutch Music Set, Green Safari Friends", category: "Baby", retailer: "Scandiborn", price: 36.95, onSale: true, salePrice: 31.41, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-music-set-green-safari-friends", imageUrl: "https://cdn.shopify.com/s/files/1/1257/2223/files/LD-Safari-Friends-Green-Music-Set-2.jpg?v=1780922117" },
   { id: "mp-le-toy-van-blocks", name: "Le Toy Van Colourful Wooden Building Blocks", category: "Baby", retailer: "Mamas & Papas", price: 39.95, type: "toy", affiliateUrl: "https://www.mamasandpapas.com/products/le-toy-van-wooden-building-blocks-9821vj300", imageUrl: "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Acdn.shopify.com%2Fs%2Ffiles%2F1%2F0414%2F6023%2F6453%2Ffiles%2Fle-toy-van-jigsaws-puzzles-le-toy-van-colourful-wooden-building-blocks-1243344253.jpg%3Fv%3D1781702138&feedId=112637&k=7add442e7f56e77dcfaa75158c1ed6ff89e24dcd" },
   { id: "mp-babyplay-gift-box", name: "Babyplay Soft Toy Gift Box", category: "Baby", retailer: "Mamas & Papas", price: 37.00, onSale: true, salePrice: 31.60, type: "toy", affiliateUrl: "https://www.mamasandpapas.com/products/giftbox-babyplay-med-80371bw00", imageUrl: "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Acdn.shopify.com%2Fs%2Ffiles%2F1%2F0414%2F6023%2F6453%2Ffiles%2FUntitled-1_0001_80371BW00BabyplayMediumBoxLifestyle.jpg%3Fv%3D1789989994&feedId=112637&k=3ebc21712ffe75e3fd68116a1a9deb5208f3f89f" },
-  // ---- Autumn Edit: Little Ones (autumn-winter-little-ones-26) -----------
+  // ---- Autumn Edit: Little Ones (autumn-winter-little-ones) -----------
   // Twelve of the fifteen are Mamas & Papas, so most of it earns. Their
   // photographs are mixed: only the ones showing the clothes on their own are
   // stored (clothes never children). The picot bodysuit is in two looks.
@@ -229,7 +229,7 @@ export const products: Product[] = [
   { id: "mp-imagine-sweatshirt", name: "Imagine Sweatshirt", category: "Boys", retailer: "Mamas & Papas", price: 17.00, onSale: true, salePrice: 11.90, type: "top", affiliateUrl: "https://www.mamasandpapas.com/products/imagine-sweatshirt-up-to-1-month-s94on7hb1", imageUrl: "https://cdn.shopify.com/s/files/1/0414/6023/6453/files/mamas-papas-jumpers-knitwear-imagine-sweatshirt-1249074719.jpg" },
   { id: "mp-clay-cream-stripe-trouser", name: "Clay & Cream Stripe Trouser", category: "Boys", retailer: "Mamas & Papas", price: 18.00, type: "bottom", affiliateUrl: "https://www.mamasandpapas.com/products/clay-cream-stripe-trouser-up-to-1-month-s84co1hb1", imageUrl: "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Acdn.shopify.com%2Fs%2Ffiles%2F1%2F0414%2F6023%2F6453%2Ffiles%2Fmamas-papas-trousers-leggings-clay-cream-stripe-trouser-1249221502.jpg%3Fv%3D1784140240&feedId=112637&k=36371b02bdcc1787546aa3fbdb68eb1a9b111a5c" },
   { id: "next-khaki-suede-trainers", name: "Khaki Green Suede Trainers", category: "Boys", retailer: "Next", price: 18.00, type: "foot", affiliateUrl: "https://www.next.co.uk/style/SU965885/G58893" },
-  // ---- The Stocking Filler Edit (stocking-fillers-26) --------------------
+  // ---- The Stocking Filler Edit (stocking-fillers) --------------------
   // Everything under £15, prices from the shops' own pages on 3 Oct 2026.
   // Mamas & Papas and Scandiborn earn and may show a picture; My 1st Years is
   // still a pending Awin application, so those two link out untracked with no
@@ -254,7 +254,7 @@ export const products: Product[] = [
   { id: "jl-bath-time-crab", name: "John Lewis Bath Time Crab Toy", category: "Baby", retailer: "John Lewis", price: 12.00, onSale: true, salePrice: 8.40, type: "toy", affiliateUrl: "https://www.johnlewis.com/john-lewis-bath-time-crab-toy/p112356432" },
   { id: "my1y-gruffalo-library", name: "The Gruffalo: Little Library Book Set", category: "Baby", retailer: "My 1st Years", price: 7.00, type: "toy", affiliateUrl: "https://www.my1styears.com/products/the-gruffalo-little-library-book-set" },
   { id: "sb-finger-paints-safari", name: "Little Dutch Finger Paints, Safari Friends", category: "Baby", retailer: "Scandiborn", price: 11.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-finger-paints-safari-friends", imageUrl: "https://cdn.shopify.com/s/files/1/1257/2223/files/Little-Dutch-Finger-Paints-Safari-friends-Product-1.jpg?v=1781686012" },
-  // ---- The Christmas Arch: Merry and Bright (christmas-arch-merry-bright-26) ----
+  // ---- The Christmas Arch: Merry and Bright (christmas-arch-merry-bright) ----
   // Prices read by Gemma off the shops' pages on 6 Oct 2026 (Next and adidas block
   // automated reads). Next prices are size priced. The baby sleepsuits are packs of
   // four and three, so the baby totals include the whole pack. The two adidas Gazelles
@@ -271,7 +271,7 @@ export const products: Product[] = [
   { id: "next-santa-moped-tee", name: "Red Santa Moped Long Sleeve Christmas T-Shirt (3mths-7yrs)", category: "Boys", retailer: "Next", price: 5.50, priceTo: 7.50, type: "top", affiliateUrl: "https://www.next.co.uk/style/SV011961/G90591" },
   { id: "next-checkerboard-trousers", name: "Black / White Checkerboard Pull On Wide Trousers (3mths-7yrs)", category: "Boys", retailer: "Next", price: 11.00, priceTo: 13.00, type: "bottom", affiliateUrl: "https://www.next.co.uk/style/SU367655/G77221" },
   { id: "adidas-gazelle-indoor-green", name: "Gazelle Indoor Comfort Closure Elastic Lace Shoes, Green", category: "Boys", retailer: "adidas", price: 45.00, type: "foot", affiliateUrl: "https://www.adidas.co.uk/gazelle-indoor-comfort-closure-elastic-lace-shoes/IH9130.html" },
-  // ---- The Christmas Arch: Berry Christmas (christmas-arch-berry-christmas-26) ----
+  // ---- The Christmas Arch: Berry Christmas (christmas-arch-berry-christmas) ----
   // Prices read by Gemma off the shops' pages on 7 Oct 2026 (Next, H&M and M&S block
   // automated reads); Mamas & Papas read from its own feed. The H&M 15% off is for
   // members only, so the normal price is used and the member price is said on the page.
@@ -287,7 +287,7 @@ export const products: Product[] = [
   { id: "next-berry-embroidered-xmas-tee", name: "Berry Red All over Embroidered Long Sleeve Christmas T-Shirt (3mths-7yrs)", category: "Boys", retailer: "Next", price: 8.50, priceTo: 10.50, type: "top", affiliateUrl: "https://www.next.co.uk/style/SV011961/G90595" },
   { id: "ms-ticking-stripe-trousers-brown", name: "Pure Cotton Ticking Stripe Trousers, Brown (0-5 Yrs)", category: "Boys", retailer: "M&S", price: 10.00, priceTo: 12.00, type: "bottom", affiliateUrl: "https://www.marksandspencer.com/pure-cotton-ticking-stripe-trousers-0-5-yrs-/p/clp61224919?color=Brown" },
   { id: "next-converse-white-infant", name: "Converse White Lace Up Chuck Taylor All Star Infant Trainers", category: "Boys", retailer: "Next", price: 32.00, type: "foot", affiliateUrl: "https://www.next.co.uk/style/ST503078/946344" },
-  // ---- The Christmas Arch: Traditions (christmas-arch-traditions-26) -----
+  // ---- The Christmas Arch: Traditions (christmas-arch-traditions) -----
   // All sold by Mabel & Fox (some are other brands on their site), so every link
   // earns through Gemma's UpPromote reference and the page can say one delivery.
   // Prices read from Mabel & Fox's own product pages on 12 Oct 2026. Their
@@ -305,7 +305,7 @@ export const products: Product[] = [
   { id: "mf-mp-christmas-eve-plate", name: "Mamas & Papas Christmas Eve Plate", category: "Nursery", retailer: "Mabel & Fox", price: 15.00, type: "gift", affiliateUrl: "https://www.mabelandfox.com/products/mamas-papas-christmas-eve-plate", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/mamas-papas-keepsake-gifts-xmas-eve-plate-2026-personalisable-1259881505.jpg" },
   { id: "mf-mp-first-christmas-bauble", name: "Mamas & Papas Glass Bauble, My First Christmas 2026, Neutral", category: "Baby", retailer: "Mabel & Fox", price: 15.00, type: "gift", affiliateUrl: "https://www.mabelandfox.com/products/mamas-papas-glass-christmas-bauble-my-first-christmas-2026-neutral", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/mamas-papas-baubles-glass-bauble-2026-neutral-1259881562.jpg" },
   { id: "mf-little-dutch-rosa-decorations", name: "Little Dutch Christmas Tree Decorations, Rosa", category: "Baby", retailer: "Mabel & Fox", price: 29.99, type: "gift", affiliateUrl: "https://www.mabelandfox.com/products/little-dutch-christmas-tree-decorations-rosa", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/little-dutch-christmas-tree-decorations-rosa-tree-decoration-little-dutch-65082898383224.jpg" },
-  // ---- The Christmas Arch: The Countdown (christmas-arch-countdown-26) ----
+  // ---- The Christmas Arch: The Countdown (christmas-arch-countdown) ----
   // Advent calendars, prices read 19 Oct 2026: Mabel & Fox, Mamas & Papas and My 1st
   // Years from the shops' own product data; JoJo Maman Bébé from Gemma's screenshot
   // (the shop blocks automated reads). The green gingham calendar was out of stock,
@@ -317,7 +317,7 @@ export const products: Product[] = [
   { id: "my1y-fabric-tree-advent", name: "Personalised Fabric Christmas Tree Hanging Advent Calendar", category: "Nursery", retailer: "My 1st Years", price: 46.00, type: "gift", affiliateUrl: "https://www.my1styears.com/products/personalised-fabric-christmas-tree-hanging-advent-calendar" },
   { id: "my1y-dinosaur-advent", name: "Personalised Meri Meri Dinosaur Advent Calendar", category: "Boys", retailer: "My 1st Years", price: 50.00, type: "gift", affiliateUrl: "https://www.my1styears.com/products/personalised-meri-meri-dinosaur-advent-calendar" },
   { id: "my1y-gingerbread-advent-house", name: "Personalised Gingerbread Advent House", category: "Nursery", retailer: "My 1st Years", price: 62.00, type: "gift", affiliateUrl: "https://www.my1styears.com/products/personalised-gingerbread-advent-house" },
-  // ---- The Christmas Arch: Matching PJs at Next (christmas-arch-matching-pjs-26) ----
+  // ---- The Christmas Arch: Matching PJs at Next (christmas-arch-matching-pjs) ----
   // One print, ecru stamps, for the whole family. Prices read by Gemma off Next on
   // 21 Oct 2026 (Next blocks automated reads). Next is not an affiliate programme, so
   // these links are plain and show no photographs. No comfort or safety claims.
@@ -326,7 +326,7 @@ export const products: Product[] = [
   { id: "next-stamps-pyjamas-children", name: "Ecru Family Christmas Matching Pyjamas Set (9mths-16yrs)", category: "Girls", retailer: "Next", price: 13.00, priceTo: 21.00, type: "top", affiliateUrl: "https://www.next.co.uk/style/sv042078/v67719" },
   { id: "next-stamps-sleepsuit-baby", name: "Ecru Stamps Christmas Two Way Zip Baby Sleepsuit (0mths-2yrs)", category: "Baby", retailer: "Next", price: 9.00, priceTo: 10.00, type: "top", affiliateUrl: "https://www.next.co.uk/style/sv356001/v77061" },
   { id: "next-stamps-pyjamas-pet", name: "Ecru Stamps Matching Family Christmas Pet Pyjamas", category: "Nursery", retailer: "Next", price: 14.00, type: "gift", affiliateUrl: "https://www.next.co.uk/style/sv054015/h08928" },
-  // ---- Tried & Loved (tried-and-loved-26) --------------------------------
+  // ---- Tried & Loved (tried-and-loved) --------------------------------
   // What Gemma actually used with her two boys. Prices read 28-29 Oct 2026 from the
   // shops' own pages. Several are on sale ahead of Black Friday: re-check them.
   // Tommee Tippee is not an approved programme yet, so that link is plain. No tile
@@ -338,7 +338,7 @@ export const products: Product[] = [
   { id: "tb-nova-highchair-package", name: "Nova Birth to 12 Years Complete Highchair Package, Grey/Oak", category: "Nursery", retailer: "Tutti Bambini", price: 249.00, onSale: true, salePrice: 179.00, type: "nursery", affiliateUrl: "https://www.tuttibambini.com/products/nova-birth-to-12-years-complete-highchair-package-grey-oak", imageUrl: "https://cdn.shopify.com/s/files/1/0892/1923/6165/files/Nova-Complete-Set-Grey-Oak.jpg?v=1744880196" },
   { id: "mp-chenille-blanket-moon-star", name: "Chenille Blanket, Mustard Moon/Star", category: "Baby", retailer: "Mamas & Papas", price: 18.00, onSale: true, salePrice: 14.40, type: "nursery", affiliateUrl: "https://www.mamasandpapas.com/products/chenille-blanket-honey-moon-star-7883kj300", imageUrl: "https://cdn.shopify.com/s/files/1/0414/6023/6453/files/mamas-papas-blankets-chenille-blanket-mustard-moon-star-1186785655.jpg?v=1755870178" },
   { id: "tt-original-grobag-swaddlebag", name: "The Original Grobag Swaddlebag, Navy Spec", category: "Baby", retailer: "Tommee Tippee", price: 19.99, type: "nursery", affiliateUrl: "https://www.tommeetippee.com/en-gb/products/the-original-grobag-navy-spec-swaddlebag" },
-  // ---- The Christmas Arch: Baby's First Christmas (christmas-arch-first-christmas-26) ----
+  // ---- The Christmas Arch: Baby's First Christmas (christmas-arch-first-christmas) ----
   // Prices read from each shop's own page on 3 Nov 2026 (ball pit and train are on sale).
   // Scandiborn, Mamas & Papas and Mabel & Fox earn; My 1st Years is still pending. The
   // pull-along dog is listed by Mabel & Fox for ages 3 and over: the page says so.
@@ -352,7 +352,7 @@ export const products: Product[] = [
   { id: "mf-dudley-pull-along-dog", name: "Tender Leaf Dudley Pull Along Dog", category: "Baby", retailer: "Mabel & Fox", price: 35.00, type: "toy", affiliateUrl: "https://www.mabelandfox.com/products/tender-leaf-dudley-pull-along-dog", imageUrl: "https://www.mabelandfox.com/cdn/shop/files/TB4050DudleyDog_1.jpg?v=1777979861", ageNote: "Maker lists it for ages 3 and over" },
   { id: "sb-spiral-tower-pink", name: "Little Dutch Spiral Tower, Pink", category: "Baby", retailer: "Scandiborn", price: 24.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-spiral-tower-pink", imageUrl: "https://www.scandiborn.co.uk/cdn/shop/products/little-dutch-spiral-pink.jpg?v=1636557995", ageNote: "Recommended age from 10 months" },
   { id: "sb-multi-activity-walker-farm", name: "Little Dutch Multi Activity Walker, Little Farm", category: "Baby", retailer: "Scandiborn", price: 74.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-multi-activity-walker-little-farm", imageUrl: "https://www.scandiborn.co.uk/cdn/shop/products/LD7132_20Multi_20Activity_20Baby_20Walker_201.jpg?v=1694792090&width=1000", ageNote: "Recommended age from 12 months" },
-  // ---- The Christmas Arch: Christmas Eve Box (christmas-arch-eve-box-26) ----
+  // ---- The Christmas Arch: Christmas Eve Box (christmas-arch-eve-box) ----
   // Prices read from each shop's own product page on 2 Nov 2026. The pyjama sets are on sale.
   { id: "mf-brown-bear-twelve-days", name: "Brown Bear Wood: The Twelve Days of Christmas", category: "Baby", retailer: "Mabel & Fox", price: 7.99, type: "toy", affiliateUrl: "https://www.mabelandfox.com/products/brown-bear-wood-the-twelve-days-of-christmas", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/brown-bear-wood-the-twelve-days-of-christmas-story-book-abrams-chronicle-books-65129555886456.jpg" },
   { id: "mp-red-stripe-jersey-pyjamas", name: "Red Stripe Jersey Pyjama Set (0-3mths to 2-3yrs)", category: "Baby", retailer: "Mamas & Papas", price: 22.00, onSale: true, salePrice: 13.20, type: "top", affiliateUrl: "https://www.mamasandpapas.com/products/wide-red-stripe-jersey-pyjamas-0-3-s105s2zb2", imageUrl: "https://cdn.shopify.com/s/files/1/0414/6023/6453/files/mamas-papas-pyjamas-nightwear-red-stripe-jersey-pyjama-set-1260374177.jpg" },
@@ -361,7 +361,7 @@ export const products: Product[] = [
   { id: "mf-cottonhead-father-christmas-cam", name: "Cottonhead Monkeys Wooden Tree Decoration, Father Christmas Cam", category: "Nursery", retailer: "Mabel & Fox", price: 11.99, type: "gift", affiliateUrl: "https://www.mabelandfox.com/products/cottonhead-monkeys-wooden-tree-decoration-father-christmas-cam", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/cottonhead-monkeys-wooden-tree-decoration-father-christmas-cam-tree-decoration-cottonhead-monkeys-35319015112931.jpg" },
   { id: "my1y-gingerbread-puzzle", name: "Gingerbread Wooden Puzzle", category: "Baby", retailer: "My 1st Years", price: 8.00, type: "toy", affiliateUrl: "https://www.my1styears.com/products/gingerbread-wooden-puzzle-fsc%C2%AE-12-months", ageNote: "Maker lists it from 12 months" },
   { id: "mp-plush-letter-decoration", name: "Plush Letter Christmas Decoration", category: "Nursery", retailer: "Mamas & Papas", price: 10.00, type: "gift", affiliateUrl: "https://www.mamasandpapas.com/products/hanging-dec-plush-letter-48062xs00", imageUrl: "https://cdn.shopify.com/s/files/1/0414/6023/6453/files/mamas-papas-keepsake-gifts-hanging-dec-plush-letter-1259881508.jpg" },
-  // ---- Christmas at H&M (christmas-at-hm-26) ----
+  // ---- Christmas at H&M (christmas-at-hm) ----
   // Prices read from H&M's own product pages on 4 Nov 2026: the normal price, not the member price.
   // Plain links: no tracked links and no photos until H&M approves Gemma on a programme.
   { id: "hm-velour-set-red", name: "Red 2-Piece Velour Set", category: "Baby", retailer: "H&M", price: 14.99, type: "top", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1360938001.html" },
@@ -386,7 +386,7 @@ export const products: Product[] = [
   { id: "hm-gingham-muslin-dress", name: "Dark Red Checked Cotton Muslin Bodysuit Dress", category: "Baby", retailer: "H&M", price: 17.99, type: "top", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1343096003.html" },
   { id: "hm-velvet-bow-clips-2pack", name: "Dark Red and Black 2-Pack Velvet-Bow Hair Clips", category: "Baby", retailer: "H&M", price: 8.99, type: "head", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1304047001.html" },
   { id: "hm-red-collared-sleepsuit", name: "Red Collared Cotton Sleepsuit", category: "Baby", retailer: "H&M", price: 9.99, type: "top", affiliateUrl: "https://www2.hm.com/en_gb/productpage.1346273004.html" },
-  // ---- Christmas at F&F (christmas-at-ff-26) ----
+  // ---- Christmas at F&F (christmas-at-ff) ----
   // F&F is Tesco's clothing range. Prices read from Tesco's own product pages on 11 Nov 2026.
   // Plain links: Gemma is not on a programme for Tesco, so no tracking and no photographs.
   { id: "ff-gingham-bodysuit-cardigan-tights", name: "F&F Baby Christmas Gingham Bodysuit, Cardigan and Tights Set, Neutral", category: "Baby", retailer: "F&F", price: 16.00, type: "top", affiliateUrl: "https://www.tesco.com/shop/en-GB/clothing/products/349912960" },
@@ -404,7 +404,7 @@ export const products: Product[] = [
   { id: "ff-santa-dress-tights", name: "F&F Christmas Baby Santa Dress and Tights Set, Red", category: "Baby", retailer: "F&F", price: 12.50, type: "top", affiliateUrl: "https://www.tesco.com/shop/en-GB/clothing/products/349961987" },
   { id: "ff-revere-pyjamas-comforter", name: "F&F Christmas Baby Pure Cotton Printed Revere Pyjama Set with Comforter, White", category: "Baby", retailer: "F&F", price: 10.00, type: "top", affiliateUrl: "https://www.tesco.com/shop/en-GB/clothing/products/299488552" },
   { id: "ff-borg-reindeer-dungarees-set", name: "F&F Christmas Baby Borg Reindeer Dungarees and Striped Bodysuit Set, Brown", category: "Baby", retailer: "F&F", price: 12.50, type: "top", affiliateUrl: "https://www.tesco.com/shop/en-GB/clothing/products/349962289" },
-  // ---- Christmas Gifts (christmas-gifts-26) ----
+  // ---- Christmas Gifts (christmas-gifts) ----
   // Mabel & Fox. Links and prices as sent by Gemma on 20 Nov 2026; not yet checked
   // against the shop's own pages (the build environment could not reach the site).
   // The fox gift set is in the sale: price is the full price, salePrice what it costs now.
@@ -439,12 +439,12 @@ export const products: Product[] = [
   { id: "mf-gifts-christmas-mice", name: "Maileg Christmas Twin Mice Little Sister & Brother in Book", category: "Nursery", retailer: "Mabel & Fox", price: 47.75, type: "gift", affiliateUrl: "https://www.mabelandfox.com/search?q=maileg+christmas" },
   { id: "mf-gifts-campervan", name: "Little Dutch Vintage Campervan", category: "Nursery", retailer: "Mabel & Fox", price: 22.91, type: "toy", affiliateUrl: "https://www.mabelandfox.com/products/little-dutch-vintage-campervan-fsc", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/little-dutch-vintage-campervan-fsc-vehicle-toys-little-dutch-65976202494328.png?v=1777041807" },
   { id: "mf-gifts-scooter", name: "Little Dutch Scooter Blue", category: "Nursery", retailer: "Mabel & Fox", price: 47.96, type: "toy", affiliateUrl: "https://www.mabelandfox.com/products/little-dutch-scooter-blue", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/LD-Scooter-Blue-1.jpg?v=1785164353" },
-  // ---- Matching Christmas PJs, the Grinch edit (matching-grinch-pjs-26) ----
+  // ---- Matching Christmas PJs, the Grinch edit (matching-grinch-pjs) ----
   // Neither shop is on an affiliate programme, so plain links and no photographs.
   // Prices as Gemma sent them on 25 Nov 2026 (both reduced); recheck before publishing.
   { id: "george-grinch-pyjamas-baby", name: "Christmas The Grinch Green Long Sleeve Shirt Pyjamas", category: "Baby", retailer: "George", price: 10.00, type: "top", affiliateUrl: "https://direct.asda.com/george/baby/sleepsuits-pyjamas/christmas-the-grinch-green-long-sleeve-shirt-pyjamas/G002511888,default,pd.html" },
   { id: "matalan-grinch-family-pyjamas", name: "The Grinch Green Matching Family Christmas Pyjamas", category: "Nursery", retailer: "Matalan", price: 22.00, onSale: true, salePrice: 16.50, type: "top", affiliateUrl: "https://www.matalan.co.uk/p/clothing/the-grinch-green-matching-family-christmas-pyjamas/17868187/" },
-  // ---- Baby's First Christmas, three boards, all Scandiborn (babys-first-christmas-26) ----
+  // ---- Baby's First Christmas, three boards, all Scandiborn (babys-first-christmas) ----
   // Prices from Gemma's list of 1 Dec 2026, which she checked against Scandiborn's own pages.
   // Sixteen pieces show a struck-through "was" price (Black Friday or Offer): those carry onSale
   // and salePrice. The other seven are at one price. The sale prices are Black Friday offers and
@@ -473,7 +473,7 @@ export const products: Product[] = [
   { id: "sb-bfc-ball-pit", name: "CuddleCo Soft Play Ball Pit with Balls, Sea Salt", category: "Baby", retailer: "Scandiborn", price: 89.99, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/cuddleco-soft-play-ball-pit-with-balls-sea-salt", imageUrl: "https://cdn.shopify.com/s/files/1/1257/2223/files/Soft_Play_Ball_Pit_with_Balls_Sea_Salt_1600x1600_Cut_Out_b2590028-4a77-4daa-9393-b394dca1c9ba.jpg?v=1777636602" },
   { id: "sb-bfc-trike-4-in-1", name: "Little Dutch 4 in 1 Trike, Blue", category: "Baby", retailer: "Scandiborn", price: 129.00, onSale: true, salePrice: 99.95, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/little-dutch-4-in-1-trike-blue", imageUrl: "https://cdn.shopify.com/s/files/1/1257/2223/files/Little-Dutch-4-in-1-Trike-Blue-Product-1.jpg?v=1767788926" },
   { id: "sb-bfc-soft-play-set", name: "CuddleCo Soft Play Small 4 Piece Set", category: "Baby", retailer: "Scandiborn", price: 139.99, onSale: true, salePrice: 125.99, type: "toy", affiliateUrl: "https://www.scandiborn.co.uk/products/cuddleco-soft-play-small-4-piece-set", imageUrl: "https://cdn.shopify.com/s/files/1/1257/2223/files/Soft_Play_4pc_Set_Small_1600x1600_Cut_Out_d4c67d85-caf4-45d9-b23e-7169b3490bc7.jpg?v=1777636804" },
-  // ---- The Little Christmas Wardrobe, three boards, all Mamas & Papas (little-christmas-wardrobe-26) ----
+  // ---- The Little Christmas Wardrobe, three boards, all Mamas & Papas (little-christmas-wardrobe) ----
   // Full prices. These were in the Mamas & Papas sale until late on Sunday 6 Dec 2026 (sale prices
   // checked by Gemma on 3 Dec) and went back to full price on the site on 9 Dec. Plain shop links:
   // affiliateHref() adds the Awin tracking.
@@ -499,7 +499,7 @@ export const products: Product[] = [
   { id: "mp-lcw-candy-cane-sweatshirt", name: "Christmas Candy Cane Sweatshirt", category: "Baby", retailer: "Mamas & Papas", price: 18.00, type: "top", affiliateUrl: "https://www.mamasandpapas.com/products/candy-sweatshirt-0-3-s94os3ub2" },
   { id: "mp-lcw-santa-van-sweatshirt", name: "Christmas Santa Delivery Van Sweatshirt", category: "Baby", retailer: "Mamas & Papas", price: 18.00, type: "top", affiliateUrl: "https://www.mamasandpapas.com/products/santa-delivery-sweatshirt-0-3-s94os3sb2" },
   { id: "mp-lcw-icon-sweat-set", name: "Christmas Icon Sweat & Jogger Set", category: "Baby", retailer: "Mamas & Papas", price: 25.00, type: "top", affiliateUrl: "https://www.mamasandpapas.com/products/large-icon-sweat-set-up-to-1-month-s42ls3yb1" },
-  // ---- The Storage Edit, four boards, all Scandiborn (storage-edit-26) ----
+  // ---- The Storage Edit, four boards, all Scandiborn (storage-edit) ----
   // Prices as Gemma sent them on 9 Dec 2026. Five CuddleCo pieces show a was price: price is the full
   // price, salePrice what it costs now. The Zuri House crochet bag is "from" 21.00 (its top price was not
   // given, so no priceTo). Out of stock on 9 Dec and left out: Speedy Monkey World Map Animal Shelf, Kids

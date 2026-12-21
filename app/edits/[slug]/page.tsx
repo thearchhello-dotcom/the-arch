@@ -49,8 +49,14 @@ export async function generateMetadata({
   // type, url, site name and dates as well as the title and picture.
   const shareTitle = editShareTitle(edit);
   const image = edit.shareImage ?? edit.boardImage ?? "/logo-the-arch-square-dot.png";
+  const searchMoney = editMoney(edit);
   return {
-    title: edit.searchTitle ?? edit.title,
+    // The money goes on the end of the search title as well ("Matching Grinch
+    // pyjamas for baby and adults, £26.50 all in"), worked out from the
+    // pieces so it is always the live figure. Search titles are kept to about
+    // 45 characters so the whole line, money included, fits before Google
+    // cuts it off at about 60.
+    title: searchMoney ? `${edit.searchTitle ?? edit.title}, ${searchMoney}` : edit.searchTitle ?? edit.title,
     description: edit.description,
     openGraph: {
       type: "article",
