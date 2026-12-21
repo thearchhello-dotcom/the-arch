@@ -116,6 +116,9 @@ caption style below, and the affiliate note stays above the first link.
 - After publishing or meaningfully changing an edit, once the deploy is live:
   `node scripts/indexnow-ping.mjs /edits/<slug>` (tells Bing and others).
   In Search Console, use URL Inspection and Request Indexing on the new edit.
+- Category pages /nursery, /baby, /toddler, /christmas and /halloween are listed
+  in `lib/hubs.ts`. When a new edit goes live, add its slug to every category
+  page it belongs on. The home page tiles, phone menu and footer link to them.
 - Never make near duplicate pages that swap one word ("christmas outfit for
   toddler girl" / "...baby boy"). One strong page instead.
 - Every edit page links to four others in a rotating ring. Keep it that way;

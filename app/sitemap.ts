@@ -3,6 +3,7 @@ import { publishedEdits } from "@/data/edits";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
 import { saleIsOpen } from "@/lib/sale";
+import { hubs as categoryPages } from "@/lib/hubs";
 
 /**
  * Only real dates, and only pages worth ranking.
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const newest = dates.length ? new Date(dates[dates.length - 1]) : undefined;
 
   // /sale only while it is open; it is a 404 the rest of the time.
-  const hubs: MetadataRoute.Sitemap = ["", ...(saleIsOpen() ? ["/sale"] : []), "/edits", "/shop", "/gifts"].map((path) => ({
+  const hubs: MetadataRoute.Sitemap = ["", ...(saleIsOpen() ? ["/sale"] : []), "/edits", ...categoryPages.map((h) => `/${h.slug}`), "/shop", "/gifts"].map((path) => ({
     url: `${site.domain}${path}`,
     ...(newest ? { lastModified: newest } : {}),
   }));

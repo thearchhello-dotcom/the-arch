@@ -95,6 +95,7 @@ export default function HomePage() {
                     height={1800}
                     loading="eager"
                     fetchPriority="high"
+                    quality={60}
                     sizes="(max-width: 768px) 80vw, 440px"
                     className="w-full h-auto"
                   />

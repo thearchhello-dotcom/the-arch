@@ -3,6 +3,7 @@ import Link from "next/link";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
 import { saleIsOpen } from "@/lib/sale";
+import { hubs } from "@/lib/hubs";
 
 // The Journal link appears once there is a live post, so there is never a menu
 // item that leads to an empty page.
@@ -119,6 +120,18 @@ export default function Header() {
                 className="px-5 py-3 text-[16px] font-semibold text-ink hover:bg-card transition-colors"
               >
                 {item.label}
+              </Link>
+            ))}
+            {/* The category pages, below a rule, so a parent on a phone can go
+                straight to Nursery or Baby. */}
+            <div className="mx-5 my-1.5 border-t border-line" />
+            {hubs.map((h) => (
+              <Link
+                key={h.slug}
+                href={`/${h.slug}`}
+                className="px-5 py-2.5 text-[15px] font-semibold text-ink-soft hover:bg-card transition-colors"
+              >
+                {h.name}
               </Link>
             ))}
           </nav>

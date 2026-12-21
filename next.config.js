@@ -13,6 +13,9 @@ const nextConfig = {
     // Placeholder — once retailer affiliate feeds are wired in (see the build brief),
     // add each retailer's image CDN hostname here so next/image can optimise their photos.
     remotePatterns: [],
+    // 60 is used only for the home page's first picture, so it arrives sooner
+    // on a phone signal; everything else stays at the default 75.
+    qualities: [60, 75],
   },
 
   // Old addresses of pages that were renamed, sent on permanently so links
