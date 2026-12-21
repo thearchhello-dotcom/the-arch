@@ -15,6 +15,8 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import EditNote from "@/components/EditNote";
 import ShareButtons from "@/components/ShareButtons";
+import StickyShopBar from "@/components/StickyShopBar";
+import { deliveryCheckedAt, freeDelivery } from "@/lib/delivery";
 import { getEdit, publishedEdits } from "@/data/edits";
 import { site } from "@/lib/site";
 import { pinCopy } from "@/lib/pinCopy";
@@ -541,6 +543,53 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 </span>
               </div>
             )}
+            {/* The look as baskets, one per shop: what each shop's share comes
+                to and, at a shop that pays, how far it is from free delivery.
+                Only for a whole outfit from more than one shop, or one shop
+                with a delivery threshold; a shortlist is one piece, not a basket. */}
+            {(() => {
+              if (shortlist || look.hideTotal || items.length < 2) return null;
+              const byShop = [...shops].map((shop) => {
+                const mine = items.filter((p) => p.retailer === shop);
+                const sub = mine.reduce((s, p) => s + priceOf(p), 0);
+                const sized = mine.some((p) => p.priceTo && p.priceTo > priceOf(p) && !(p.onSale && p.salePrice));
+                return { shop, count: mine.length, sub, sized, free: freeDelivery[shop] };
+              }).sort((a, b) => b.sub - a.sub);
+              if (byShop.length < 2 && !byShop[0]?.free) return null;
+              return (
+                <div className="mt-4 rounded-[22px] border border-line bg-card px-5 py-4 sm:px-7">
+                  <span className="font-body font-bold text-[11px] tracking-widest uppercase text-terracotta">
+                    Shop by shop
+                  </span>
+                  <ul className="mt-2 divide-y divide-line">
+                    {byShop.map((b) => (
+                      <li key={b.shop} className="py-2.5 flex items-start justify-between gap-3">
+                        <span className="text-[15px] text-ink min-w-0">
+                          <span className="font-semibold">{b.shop}</span>
+                          <span className="text-ink-faint"> &middot; {b.count} piece{b.count === 1 ? "" : "s"}</span>
+                          {b.free && (
+                            <span className="block text-sm text-ink-soft">
+                              {b.sub >= b.free.over
+                                ? `Free delivery (over £${b.free.over})`
+                                : `£${(b.free.over - b.sub).toFixed(2)} more for free delivery (over £${b.free.over})`}
+                              {b.free.note && ` · ${b.free.note}`}
+                            </span>
+                          )}
+                        </span>
+                        <span className="shrink-0 font-display text-lg font-semibold text-ink">
+                          {b.sized ? "from " : ""}£{b.sub.toFixed(2)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {byShop.some((b) => b.free) && (
+                    <p className="mt-2 text-xs text-ink-faint">
+                      Free delivery amounts as shown on each shop&apos;s site on {deliveryCheckedAt}.
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
             {items.length > 0 && (
               <p className="font-hand text-[24px] leading-none text-terracotta -rotate-1 mt-4 flex items-center gap-2">
                 <Doodle kind="heart" colour="terracotta" size={22} rotate={-8} filled />
@@ -613,6 +662,9 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         </section>
       )}
 
+      {firstLook && (
+        <StickyShopBar money={money} href={`#${lookId(firstLook)}`} count={pieces.length} />
+      )}
       <Newsletter />
       <Footer />
     </div>
