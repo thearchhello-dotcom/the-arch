@@ -87,5 +87,6 @@ export const site = {
   networks: [
     "Awin: Mamas & Papas, Scandiborn, Momcozy, Silver Cross and Tutti Bambini",
     "UpPromote: Mabel & Fox",
+    "Sovrn Commerce: some Next links",
   ] as string[],
 } as const;

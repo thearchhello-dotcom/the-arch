@@ -36,6 +36,15 @@ const UPPROMOTE_REFS: Partial<Record<Retailer, string>> = {
   "Mabel & Fox": "12475520.uYCEmZwvV1Bu",
 };
 
+/** Single Sovrn Commerce links, by product id, made by hand in Gemma's Sovrn
+ *  dashboard (21 Dec 2026). Sovrn reviews a new site only once one of its links
+ *  is live and getting clicks, so this starts with one Next piece. Clicks
+ *  before approval earn nothing, but these pieces earned nothing before either.
+ *  The plain link stays in data/products.ts for the product checker. */
+const SOVRN_LINKS: Record<string, string> = {
+  "next-little-one-pramsuit": "https://sovrn.co/z7chebc",
+};
+
 /** Shops whose links earn but whose photographs must NOT show yet, because the
  *  shop has not confirmed that The Arch may use them. Take a shop off this list
  *  the day they say yes.
@@ -66,6 +75,9 @@ const PROGRAMMES: Partial<Record<Retailer, { network: "awin"; merchantId: string
 export function affiliateHref(product: Product, source?: string): string | undefined {
   const plain = product.affiliateUrl;
   if (!plain) return undefined;
+
+  const sovrn = SOVRN_LINKS[product.id];
+  if (sovrn) return sovrn;
 
   const upRef = UPPROMOTE_REFS[product.retailer];
   if (upRef) {
