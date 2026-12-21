@@ -35,7 +35,7 @@ export const sale = {
 
   /** Gemma's sale looks, by edit slug, shown in their own row at the top once
    *  she has styled them. Leave empty until then. */
-  featured: [] as string[],
+  featured: ["dream-nursery"] as string[],
 
   /** Pieces left out of the page even though they are on sale (a reduced piece
    *  that sold out in most sizes, say), by product id. */

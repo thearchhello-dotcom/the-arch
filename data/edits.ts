@@ -34,7 +34,7 @@ export const edits: Edit[] = [
     slug: "dream-nursery",
     title: "The Dream Nursery",
     searchTitle: "Whole nursery room ideas in the sale, with the exact total for each room",
-    draft: true,
+    published: "2026-12-21",
     instagram: "Ad | contains affiliate links\n\nWhen I was getting our nursery ready, I could find cots everywhere but never the whole room. So I've put three together, each in one theme, and added them up at today's sale prices.\n\nThe Little Forest: sage, green gingham and oak, £530.88 for the whole room.\nStrawberry Milk: blush gingham and white, £462.41.\nHoney Cottage: oatmeal gingham and honey wood, £542.62.\n\nAlready got the cot? Each room has a second total for just the pretty bits, from £83.41.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#nurseryinspo #nurseryideas #babynursery #ukmum #thearchedits",
     tiktok: "Ad | contains affiliate links\nThree dream nurseries, every piece added up. Sage £530.88, blush £462.41, oatmeal £542.62, all at sale prices.\n\nStyled by me in Cumbria\n\n#nurseryinspo #nurseryideas #babynursery #ukmum",
     tiktokHook: "The whole nursery, added up: from £462.41 in the sale",
