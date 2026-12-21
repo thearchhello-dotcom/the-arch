@@ -31,22 +31,22 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
-    // Replaces the empty "the-newborn-edit" placeholder. Before publishing: confirm the two £24.00 sleepsuit
-    // packs (see data/products.ts), re-check every price and size, redraw the boards, set `published`,
+    // Replaces the empty "the-newborn-edit" placeholder. Before publishing: re-check every price and size,
+    // redraw the boards if any changed, set `published`,
     // delete `draft`.
     slug: "first-wardrobe",
     title: "The First Wardrobe",
     searchTitle: "Newborn first wardrobe: what to buy",
     draft: true,
-    instagram: "Ad | contains affiliate links\n\nThree first wardrobes for a new baby, every piece added up.\n\nThe Little Nest: soft neutrals, for when it's a surprise, £164.08.\nBramble & Rose: berry pinks and tiny flowers, £154.78.\nLittle Adventurer: stripes, lions and a big blue check, £143.78.\n\nEach one is three sleepsuits, five bodysuits, a knit, a hat, a pramsuit, a swaddle and a blanket. Not a winter baby? Leave out the pramsuit and they start from £112.28.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items). It works on the white and lilac blankets.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornclothes #newbornessentials #babyclothes #ukmum #thearchedits",
-    tiktok: "Ad | contains affiliate links\nA newborn's whole first wardrobe, added up. Neutral £164.08, berry pink £154.78, blue £143.78. Without the pramsuit, from £112.28.\n\nStyled by me in Cumbria\n\n#newbornclothes #newbornessentials #babyclothes #ukmum",
+    instagram: "Ad | contains affiliate links\n\nThree first wardrobes for a new baby, every piece added up.\n\nThe Little Nest: soft neutrals, for when it's a surprise, £155.48.\nBramble & Rose: berry pinks and tiny flowers, £147.58.\nLittle Adventurer: stripes, lions and a big blue check, £143.78.\n\nEach one is three sleepsuits or rompers, five bodysuits, a knit, a hat, a pramsuit, a swaddle and a blanket. Not a winter baby? Leave out the pramsuit and they start from £112.28.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items). It works on the white and lilac blankets.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornclothes #newbornessentials #babyclothes #ukmum #thearchedits",
+    tiktok: "Ad | contains affiliate links\nA newborn's whole first wardrobe, added up. Neutral £155.48, berry pink £147.58, blue £143.78. Without the pramsuit, from £112.28.\n\nStyled by me in Cumbria\n\n#newbornclothes #newbornessentials #babyclothes #ukmum",
     tiktokHook: "A newborn's whole first wardrobe: from £143.78",
     pins: [
-      { label: "The Little Nest", title: "Neutral newborn wardrobe: everything for £164.08", description: "Ad: A whole first wardrobe in soft neutrals, for when it's a surprise. Three sleepsuits, five bodysuits, a duck knit set, hat and booties, pramsuit, swaddle and blanket. Without the pramsuit it's £122.08. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "newborn essentials, neutral baby clothes, newborn wardrobe, unisex baby clothes, first baby" },
-      { label: "Bramble & Rose", title: "Pink newborn wardrobe: everything for £154.78", description: "Ad: A whole first wardrobe in berry pinks and tiny flowers. Three sleepsuits, five bodysuits, an embroidered cardigan, hat and booties, pramsuit, swaddle and blanket. Without the pramsuit it's £123.28. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "newborn essentials, baby girl clothes, newborn wardrobe, floral baby clothes, first baby" },
+      { label: "The Little Nest", title: "Neutral newborn wardrobe: everything for £155.48", description: "Ad: A whole first wardrobe in soft neutrals, for when it's a surprise. Three sleepsuits, five bodysuits, a duck knit set, hat and booties, pramsuit, swaddle and blanket. Without the pramsuit it's £113.48. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "newborn essentials, neutral baby clothes, newborn wardrobe, unisex baby clothes, first baby" },
+      { label: "Bramble & Rose", title: "Pink newborn wardrobe: everything for £147.58", description: "Ad: A whole first wardrobe in berry pinks and tiny flowers. Three rompers, five bodysuits, an embroidered cardigan, hat and booties, pramsuit, swaddle and blanket. Without the pramsuit it's £116.08. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "newborn essentials, baby girl clothes, newborn wardrobe, floral baby clothes, first baby" },
       { label: "Little Adventurer", title: "Blue newborn wardrobe: everything for £143.78", description: "Ad: A whole first wardrobe of stripes, lions and a big blue check. Three sleepsuits, five bodysuits, a stripe knit set, hat and mitts, pramsuit, swaddle and blanket. Without the pramsuit it's £112.28.", tags: "newborn essentials, baby boy clothes, newborn wardrobe, blue baby clothes, first baby" },
     ],
-    intro: "I wanted to see a newborn's whole first wardrobe in one place, with one number at the bottom. So I've put three together, each in colours that all go with each other, so anything you pull out of the drawer matches. Every one has three sleepsuits, five bodysuits, a knit, a hat, a pramsuit, a swaddle and a blanket. If your baby isn't due in the cold, the second total leaves out the pramsuit.",
+    intro: "I wanted to see a newborn's whole first wardrobe in one place, with one number at the bottom. So I've put three together, each in colours that all go with each other, so anything you pull out of the drawer matches. Every one has three sleepsuits or rompers, five bodysuits, a knit, a hat, a pramsuit, a swaddle and a blanket. If your baby isn't due in the cold, the second total leaves out the pramsuit.",
     note: "Prices checked on 21 December. Most of these are sale prices, so they may go back up when the sales end. A few of the smallest sizes had sold out: the jersey pramsuit, the ditsy pramsuit and the duck set in newborn, and the stripe set in up to 1 month. The borg hat and mitts only had newborn and up to 1 month left.",
     pieceNotes: {
       "mp-duck-legging-set": "I built this whole wardrobe around the duck.",
@@ -57,7 +57,7 @@ export const edits: Edit[] = [
       "mp-hobby-horse-sleepsuits-3pk": "I like that the three don't match but still go together.",
     },
     offer: "5% off the white and lilac Mabel & Fox blankets with code THEARCH. On orders over £30, one use per customer, not on sale items.",
-    plannedFor: "2 January, with the nursery, pram and hospital bag edits",
+    plannedFor: "2 January",
     section: "outfits",
     season: "Winter 2026",
     boardImage: "/edits/first-wardrobe-board-1.png",
@@ -68,8 +68,8 @@ export const edits: Edit[] = [
     description:
       "Three first wardrobes for a newborn, in soft neutrals, berry pinks and blues. Sleepsuits, bodysuits, a knit, hat, pramsuit, swaddle and blanket, every piece linked and the whole lot added up.",
     looks: [
-      { label: "The Little Nest", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-jersey-pramsuit"] }, productIds: ["mp-jersey-pramsuit", "mp-white-ls-bodysuits-5pk", "mp-wttw-hat-booties", "mp-duck-legging-set", "mp-hedgehog-sleepsuits-3pk", "mf-mushie-swaddle-sage-stripe", "mf-knitted-baby-blanket-cloud-white"] },
-      { label: "Bramble & Rose", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-ditsy-print-pramsuit"] }, productIds: ["mp-ditsy-print-pramsuit", "mp-bramble-bodysuits-5pk", "mp-pink-hat-booties", "mp-floral-embroidered-cardigan", "mp-floral-frill-sleepsuits-3pk", "mf-mushie-swaddle-pink-flowers", "mf-knitted-baby-blanket-dusty-lilac"] },
+      { label: "The Little Nest", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-jersey-pramsuit"] }, productIds: ["mp-jersey-pramsuit", "mp-white-ls-bodysuits-5pk", "mp-wttw-hat-booties", "mp-duck-legging-set", "mp-elephant-sleepsuits-3pk", "mf-mushie-swaddle-sage-stripe", "mf-knitted-baby-blanket-cloud-white"] },
+      { label: "Bramble & Rose", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-ditsy-print-pramsuit"] }, productIds: ["mp-ditsy-print-pramsuit", "mp-bramble-bodysuits-5pk", "mp-pink-hat-booties", "mp-floral-embroidered-cardigan", "mp-creative-floral-rompers-3pk", "mf-mushie-swaddle-pink-flowers", "mf-knitted-baby-blanket-dusty-lilac"] },
       { label: "Little Adventurer", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-gingham-pramsuit"] }, productIds: ["mp-gingham-pramsuit", "mp-lion-bodysuits-5pk", "mp-borg-hat-mitts", "mp-stripe-knit-set", "mp-hobby-horse-sleepsuits-3pk", "mf-mushie-swaddle-whales", "mf-knitted-baby-blanket-sky-blue"] },
     ],
   },
