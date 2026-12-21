@@ -20,11 +20,12 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/edits/top-pick-pramsuit-26", destination: "/edits/top-pick-blue-stripe-pramsuit", permanent: true },
-      ...formerlyDated.map((slug) => ({
-        source: `/edits/${slug}-26/:rest*`,
-        destination: `/edits/${slug}/:rest*`,
-        permanent: true,
-      })),
+      // Two rules each, so the page itself lands in one hop with no trailing
+      // slash, and its /pin picture still follows.
+      ...formerlyDated.flatMap((slug) => [
+        { source: `/edits/${slug}-26`, destination: `/edits/${slug}`, permanent: true },
+        { source: `/edits/${slug}-26/:rest+`, destination: `/edits/${slug}/:rest+`, permanent: true },
+      ]),
     ];
   },
 
