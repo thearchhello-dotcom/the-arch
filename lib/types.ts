@@ -101,6 +101,11 @@ export interface EditLook {
   perPiece?: boolean;
 
   productIds: string[];
+
+  /** A second total under the main one, for the same look with some pieces
+   *  left out: "The room dressed, without the furniture" for a parent who
+   *  already has a cot. Worked out from the products, so it stays exact. */
+  alsoTotal?: { label: string; leaveOut: string[] };
 }
 
 /** The part of the site an edit belongs to.

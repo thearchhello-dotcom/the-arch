@@ -31,6 +31,40 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "dream-nursery",
+    title: "The Dream Nursery",
+    searchTitle: "Whole nursery room ideas in the sale, with the exact total for each room",
+    draft: true,
+    instagram: "Ad | contains affiliate links\n\nWhen I was getting our nursery ready, I could find cots everywhere but never the whole room. So I've put three together, each in one theme, and added them up at today's sale prices.\n\nThe Little Forest: sage, green gingham and oak, £530.88 for the whole room.\nStrawberry Milk: blush gingham and white, £462.41.\nHoney Cottage: oatmeal gingham and honey wood, £542.62.\n\nAlready got the cot? Each room has a second total for just the pretty bits, from £83.41.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#nurseryinspo #nurseryideas #babynursery #ukmum #thearchedits",
+    tiktok: "Ad | contains affiliate links\nThree dream nurseries, every piece added up. Sage £530.88, blush £462.41, oatmeal £542.62, all at sale prices.\n\nStyled by me in Cumbria\n\n#nurseryinspo #nurseryideas #babynursery #ukmum",
+    tiktokHook: "The whole nursery, added up: from £462.41 in the sale",
+    pins: [
+      { label: "The Little Forest", title: "Sage gingham nursery: the whole room for £530.88", description: "Ad: A whole nursery in one theme, sage, green gingham and oak, added up at today's sale prices. Cot bed and changer, changing mat and caddy, blanket, basket and garland. Already got the cot? The rest is £101.88.", tags: "nursery ideas, sage nursery, gingham nursery, baby room, nursery inspiration" },
+      { label: "Strawberry Milk", title: "Pink gingham nursery: the whole room for £462.41", description: "Ad: A blush gingham and white nursery, styled together and added up at today's sale prices. Cot bed, changers, changing mat and caddy, basket and cushion. Already got the cot? The rest is £83.41.", tags: "pink nursery, gingham nursery, baby girl nursery, nursery ideas, nursery inspiration" },
+      { label: "Honey Cottage", title: "Neutral gingham nursery: the whole room for £542.62", description: "Ad: An oatmeal gingham and honey wood nursery for any baby, added up at today's sale prices. Cot bed and changer, changing mat, nappy caddy, basket, cushion, bow and garland. Already got the cot? The rest is £113.62.", tags: "neutral nursery, gender neutral nursery, gingham nursery, nursery ideas, nursery inspiration" },
+    ],
+    intro: "When I was getting our nursery ready, I could find cots everywhere, but never the whole room. I wanted to see the cot, the changing mat, the blanket and the little bits on the shelf all together, so I could picture it. So that's what this is: three whole rooms, each styled in one theme and added up at sale prices. If you've already got the cot, the second total under each room is just the pretty bits.",
+    note: "Prices checked on 21 December. Most of these are sale prices, so they may go back up when the sales end.",
+    pieceNotes: {
+      "sb-garland-pure-sage": "I'd hang this above the cot.",
+      "mf-ruffle-cushion-pink": "I'd put this on the feeding chair.",
+      "mf-gingham-bow-beige": "I'd hang this over the cot or on the door.",
+    },
+    plannedFor: "Now: January sales, then refresh for 2 January nursery week",
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/dream-nursery-board-1.png",
+    moreBoards: ["/edits/dream-nursery-board-2.png", "/edits/dream-nursery-board-3.png"],
+    palette: ["#566E4A", "#B05C64", "#8A6842", "#F7F1E3"],
+    description:
+      "Three whole nurseries, each in one theme: sage gingham, blush gingham and oatmeal gingham. Cot, changer and every finishing touch, added up at today's sale prices, with a second total if you already have the cot.",
+    looks: [
+      { label: "The Little Forest", noun: "room", alsoTotal: { label: "The room dressed, without the furniture", leaveOut: ["tb-misha-hallee-set-sage"] }, productIds: ["tb-misha-hallee-set-sage", "mf-nappy-caddy-wedge-sage-gingham", "mf-knitted-baby-blanket-sage", "mf-ruffle-basket-olive", "sb-garland-pure-sage"] },
+      { label: "Strawberry Milk", noun: "room", alsoTotal: { label: "The room dressed, without the furniture", leaveOut: ["tb-rio-2pc-room-set-white"] }, productIds: ["tb-rio-2pc-room-set-white", "mf-nappy-caddy-wedge-blush-gingham", "mf-ruffle-basket-pink", "mf-ruffle-cushion-pink"] },
+      { label: "Honey Cottage", noun: "room", alsoTotal: { label: "The room dressed, without the furniture", leaveOut: ["tb-misha-hallee-set-mushroom"] }, productIds: ["tb-misha-hallee-set-mushroom", "mf-changing-mat-beige-gingham", "mf-nappy-caddy-beige-gingham", "mf-ruffle-basket-beige", "mf-ruffle-cushion-beige", "mf-gingham-bow-beige", "sb-garland-pure-soft-beige"] },
+    ],
+  },
+  {
     slug: "top-pick-blue-stripe-pramsuit",
     title: "Top Pick: The Blue Stripe Pramsuit",
     searchTitle: "Blue stripe borg pramsuit for babies, styled for the pram",

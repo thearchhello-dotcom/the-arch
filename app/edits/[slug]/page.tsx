@@ -543,6 +543,20 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 </span>
               </div>
             )}
+            {/* A second, smaller total for the same look minus some pieces. */}
+            {items.length > 0 && !look.hideTotal && !shortlist && look.alsoTotal && (() => {
+              const kept = items.filter((p) => !look.alsoTotal!.leaveOut.includes(p.id));
+              const sum = kept.reduce((s, p) => s + priceOf(p), 0);
+              return (
+                <div className="mt-3 rounded-[22px] border border-line bg-card px-7 py-4 flex items-center justify-between flex-wrap gap-3">
+                  <span className="flex flex-col">
+                    <span className="font-body font-bold text-[11px] tracking-widest uppercase text-terracotta">{look.alsoTotal!.label}</span>
+                    <span className="text-sm text-ink-soft">{kept.length} piece{kept.length === 1 ? "" : "s"}</span>
+                  </span>
+                  <span className="font-display text-2xl font-semibold text-ink">£{sum.toFixed(2)}</span>
+                </div>
+              );
+            })()}
             {/* The look as baskets, one per shop: what each shop's share comes
                 to and, at a shop that pays, how far it is from free delivery.
                 Only for a whole outfit from more than one shop, or one shop
