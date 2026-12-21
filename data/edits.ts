@@ -31,6 +31,43 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "hospital-bag",
+    title: "The Hospital Bag",
+    searchTitle: "Hospital bag checklist for mum and baby",
+    instagram: "Ad | contains affiliate links\n\nThe hospital bag, packed and added up.\n\nI found a gingham maternity suitcase with a wash bag, snack bag and muslin to match, and the rest came together around it.\n\nFor mum: suitcase, wash bag, snack bag, star nursing nightie, nursing bras and a lip balm, £150.26.\nFor baby: white sleepsuits, knitted cardigan, pom pom hat, gingham swaddle, blanket and milestone cards, £116.93.\nBoth bags, all in: £267.19.\n\nThere's a tick list of the boring but important bits on each board too, so save this one for later.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items or furniture).\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#hospitalbag #hospitalbagchecklist #mumtobe #newbornessentials #ukmum",
+    tiktok: "Ad | contains affiliate links\nThe hospital bag, packed and added up. Mum £150.26, baby £116.93, both £267.19. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.\n\nStyled by me in Cumbria\n\n#hospitalbag #hospitalbagchecklist #mumtobe #ukmum",
+    tiktokHook: "The hospital bag, added up: £267.19 for mum and baby",
+    pins: [
+      { label: "For mum", title: "Hospital bag checklist for mum: £150.26 all in", description: "Ad: What I would pack for mum, added up: a gingham maternity suitcase with matching wash bag and snack bag, a star nursing nightie, nursing bras and lip balm. Plus a tick list of the bits you already have at home. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "hospital bag checklist, hospital bag for mum, maternity bag, mum to be, labour bag" },
+      { label: "For baby", title: "Baby hospital bag checklist: £116.93 all in", description: "Ad: What I would pack for baby, added up: white sleepsuits, a knitted cardigan, pom pom hat, gingham muslin swaddle, white blanket and milestone cards. Plus a tick list of the everyday bits. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "baby hospital bag, hospital bag checklist, newborn essentials, coming home outfit, newborn clothes" },
+    ],
+    intro: "I started with the suitcase. It's gingham with a frill, and there's a wash bag, a snack bag and a muslin to match, so everything else followed from there. One bag for mum, one lot for baby, and each has its own total so you can shop just the half you need. The tick list on each board is for the bits you'll pick up at the supermarket or already have. Your own midwife or hospital may have a list too, so check that first.",
+    note: "Prices checked on 21 December. Tiny sizes sell out quickly, so check yours is there before you order. I'd pack the sleepsuits in two sizes if I could, because you never know.",
+    pieceNotes: {
+      "mf-hb-maternity-suitcase-matcha": "The piece I started with. Everything else is matched to it.",
+      "mf-hb-thermal-bag-matcha": "I'd fill this with snacks.",
+      "mp-hb-star-nursing-nightgown": "I picked this one because the colour goes with the gingham.",
+      "mp-hb-white-cable-cardigan": "I'd put this over a white sleepsuit for coming home.",
+      "mf-hb-milestone-cards-bunny": "I'd tuck these in the front pocket for the first photo.",
+    },
+    offer: "5% off the Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
+    draft: true,
+    plannedFor: "2 January 2027",
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/hospital-bag-board-1.png",
+    moreBoards: ["/edits/hospital-bag-board-2.png"],
+    cardImage: "/edits/hospital-bag-card.png",
+    shareImage: "/edits/hospital-bag-share.png",
+    palette: ["#546A68", "#E2E8E5", "#DE8468", "#F7F1E3"],
+    description:
+      "What I'd pack for the hospital, for mum and for baby, in soft green gingham and white knits. Twelve pieces, £267.19 for everything, with a tick list for the bits you already have.",
+    looks: [
+      { label: "For mum", noun: "bag", productIds: ["mf-hb-maternity-suitcase-matcha", "mf-hb-toiletry-bag-matcha", "mf-hb-thermal-bag-matcha", "mp-hb-star-nursing-nightgown", "mp-hb-lace-nursing-bra-2pk", "mp-hb-lip-service-balm"] },
+      { label: "For baby", noun: "bag", productIds: ["mp-hb-white-sleepsuits-3pk", "mp-hb-pom-pom-hat-oatmeal", "mf-hb-muslin-swaddle-matcha", "mp-hb-white-cable-cardigan", "mf-hb-knitted-blanket-white", "mf-hb-milestone-cards-bunny"] },
+    ],
+  },
+  {
     slug: "dream-nursery",
     title: "The Dream Nursery",
     searchTitle: "Whole nursery room ideas in the sale",
