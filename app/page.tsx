@@ -11,6 +11,7 @@ import { publishedEdits } from "@/data/edits";
 import { costOf } from "@/data/products";
 import { site } from "@/lib/site";
 import { Doodle, DoodleUnderline } from "@/components/Doodles";
+import { capitalise, editMoney } from "@/lib/social";
 
 /** What the site does that the editorial kids'-style sites don't: a real,
  *  complete number. Worked out from the actual data rather than written in. */
@@ -63,6 +64,11 @@ export default function HomePage() {
                 of the large/small pairing rather than a paragraph — and it
                 stays clear of the word "outfit", because the edits already run
                 wider than that. */}
+            {featured && editMoney(featured) && (
+              <span className="font-display text-xl sm:text-2xl font-semibold text-ink bg-pop-sun/80 rounded-pill px-5 py-2 mt-1">
+                {capitalise(editMoney(featured)!)}
+              </span>
+            )}
             <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft text-balance">
               Complete looks, gifts and nursery pieces for babies and children, every piece
               linked and the whole thing priced up.
@@ -228,6 +234,9 @@ export default function HomePage() {
                   <span className="font-display text-[17px] leading-tight font-semibold text-ink group-hover:text-terracotta transition-colors text-balance">
                     {edit.title}
                   </span>
+                  {editMoney(edit) && (
+                    <span className="text-sm font-bold text-ink">{capitalise(editMoney(edit)!)}</span>
+                  )}
                 </div>
               </Link>
             ))}

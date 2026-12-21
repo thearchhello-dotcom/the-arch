@@ -7,7 +7,28 @@ import Link from "next/link";
  * obvious — a line in the footer isn't enough, because a reader can click a
  * link without ever scrolling that far. Networks check for this at review.
  */
-export default function DisclosureNote({ className = "", noun = "edit" }: { className?: string; noun?: string }) {
+export default function DisclosureNote({
+  className = "",
+  noun = "edit",
+  compact = false,
+}: {
+  className?: string;
+  noun?: string;
+  /** One short line, for edit pages, where the pieces should start high up. */
+  compact?: boolean;
+}) {
+  if (compact) {
+    return (
+      <p className={`text-sm leading-relaxed text-ink-soft ${className}`}>
+        <strong className="text-ink font-semibold">A note on links:</strong> some links earn The Arch a small
+        commission, at no extra cost to you.{" "}
+        <Link href="/disclosure" className="text-terracotta font-semibold underline underline-offset-4">
+          Full disclosure
+        </Link>
+        .
+      </p>
+    );
+  }
   return (
     <p
       className={`text-sm leading-relaxed text-ink-soft bg-card border border-line rounded-2xl px-5 py-4 ${className}`}

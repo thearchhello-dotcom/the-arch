@@ -37,6 +37,11 @@ export function editMoney(edit: Edit): string | undefined {
   return `from ${fmt(Math.min(...costs.map((c) => c.from)))}`;
 }
 
+/** "pieces from £3.95" becomes "Pieces from £3.95", for a line on its own. */
+export function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** The edit's name with the money straight after it: "Easter outfit, £38.50
  *  all in". Used for link previews, the share buttons and the Pinterest feed. */
 export function editShareTitle(edit: Edit): string {

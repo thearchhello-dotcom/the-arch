@@ -18,7 +18,7 @@ import ShareButtons from "@/components/ShareButtons";
 import { getEdit, publishedEdits } from "@/data/edits";
 import { site } from "@/lib/site";
 import { pinCopy } from "@/lib/pinCopy";
-import { editShareTitle } from "@/lib/social";
+import { capitalise, editMoney, editShareTitle } from "@/lib/social";
 import { costOf, getProduct, priceOf } from "@/data/products";
 
 /** "Baby Girl" becomes "baby-girl": the address of that look on the page. */
@@ -182,10 +182,59 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
   // "most similar" module breaks ties the same way every time and ends up
   // pointing every page at the same few favourites, leaving the rest with
   // nothing linking to them, which is how pages go uncrawled.
+  const moneyRaw = editMoney(edit);
+  const money = moneyRaw ? capitalise(moneyRaw) : undefined;
+  const firstLook = edit.looks.find((l) => l.productIds.length > 0)?.label;
+
   const ring = publishedEdits.filter((e) => e.slug !== edit.slug);
   const at = Math.max(0, publishedEdits.findIndex((e) => e.slug === edit.slug));
   const related =
     ring.length <= 4 ? ring : [0, 1, 2, 3].map((k) => ring[(at + k) % ring.length]);
+
+  // The board. A Canva mood board if one exists; otherwise the edit draws
+  // itself from its own palette, which is a finished look in its own right.
+  const boardSection = (extra: string) => (
+      <section className={`${extra} ${manyBoards ? "px-5 pb-12 sm:px-8 sm:pb-14 md:px-14" : "px-5 pb-12 sm:px-8 sm:pb-14 md:px-14 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:px-0 lg:pt-16"}`}>
+        <span className="font-body font-bold text-xs tracking-widest uppercase text-terracotta block mb-4">
+          The Board
+        </span>
+        {/* A mount, not just an image. The boards are cream and so is the page,
+            so without a frame the artwork bleeds into the background and stops
+            reading as a thing you could pin. The deeper mount plus a hairline
+            and a soft shadow give it an edge to sit against. */}
+        <div className={manyBoards ? "flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4" : "flex flex-wrap gap-6"}>
+        {[edit.boardImage, ...(edit.moreBoards ?? [])].map((board, bi) => (
+        <div key={board ?? "palette"} className={`${manyBoards ? "shrink-0 snap-start w-[78%] sm:w-[46%] lg:w-[31%]" : "w-full max-w-[480px]"} rounded-[28px] ${popFor(edit.slug)} p-3 sm:p-4 shadow-[0_20px_44px_-26px_rgba(74,55,42,0.5)]`}>
+          {board ? (
+            <Image
+              src={board}
+              alt={`${edit.title} mood board${bi > 0 ? ` ${bi + 1}` : ""}`}
+              width={1200}
+              height={1800}
+              className="w-full h-auto rounded-[18px] border border-line"
+            />
+          ) : (
+            <PaletteArt
+              palette={edit.palette}
+              seed={edit.slug}
+              cream="#FBF6EA"
+              className="w-full h-auto aspect-[4/5] rounded-[18px] border border-line"
+            />
+          )}
+        </div>
+        ))}
+        </div>
+        {/* Under the board, because the board is what gets pinned. */}
+        <ShareButtons
+          url={url}
+          title={editShareTitle(edit)}
+          pinDescription={pinCopy(edit).description}
+          pinImage={`${url}/pin`}
+          id={edit.slug}
+          className="mt-5"
+        />
+      </section>
+  );
 
   return (
     <div className="relative">
@@ -246,6 +295,26 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         {edit.searchTitle && (
           <p className="-mt-2 font-display text-lg sm:text-xl font-semibold text-ink-soft">{edit.searchTitle}</p>
         )}
+        {/* The money and the way to the pieces, straight under the name. On a
+            phone the pieces used to start three screens down, below notes and
+            boards; this gets a parent from the title to the shop in one tap. */}
+        {(money || firstLook) && (
+          <div className="flex flex-wrap items-center gap-3">
+            {money && (
+              <span className="font-display text-xl sm:text-2xl font-semibold text-ink bg-pop-sun/80 rounded-pill px-5 py-2">
+                {money}
+              </span>
+            )}
+            {firstLook && (
+              <a
+                href={`#${lookId(firstLook)}`}
+                className="font-display font-semibold text-[15px] px-6 py-2.5 rounded-pill bg-ink text-cream transition-transform hover:-translate-y-0.5"
+              >
+                Shop the {pieces.length} pieces &darr;
+              </a>
+            )}
+          </div>
+        )}
         <p className="text-ink-soft leading-relaxed">{edit.description}</p>
         {edit.intro && <p className="text-ink-soft leading-relaxed">{edit.intro}</p>}
         {edit.offer && (
@@ -259,7 +328,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
             {updatedOn && <> &middot; updated {updatedOn}</>}
           </p>
         )}
-        <div className="flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3">
           {edit.palette.map((hex) => (
             <div
               key={hex}
@@ -272,13 +341,8 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
 
       {/* Disclosure sits ABOVE the first affiliate link, not in the footer —
           UK CMA/ASA guidance is that it has to be seen before the click. */}
-      <section className="px-5 pb-10 sm:px-8 md:px-14 lg:col-start-1 lg:row-start-2">
-        <DisclosureNote className="max-w-2xl" />
-        <p className="max-w-2xl mt-3 text-sm leading-relaxed text-ink-soft">
-          <strong className="font-semibold text-ink">A note on ages:</strong> groups such as baby,
-          toddler, girl and boy are a guide to who a look is styled for. Many pieces come in a wider
-          range of sizes, so check the size guide on the shop&apos;s own page.
-        </p>
+      <section className="px-5 pb-6 sm:pb-10 sm:px-8 md:px-14 lg:col-start-1 lg:row-start-2">
+        <DisclosureNote compact className="max-w-2xl" />
       </section>
 
       {/* Where each look is. An edit with two or more looks (baby and toddler,
@@ -304,49 +368,10 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         </nav>
       )}
 
-      {/* The board. A Canva mood board if one exists; otherwise the edit draws
-          itself from its own palette — which is a finished look in its own
-          right, not a placeholder waiting to be replaced. */}
-      <section className={manyBoards ? "px-5 pb-12 sm:px-8 sm:pb-14 md:px-14" : "px-5 pb-12 sm:px-8 sm:pb-14 md:px-14 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:px-0 lg:pt-16"}>
-        <span className="font-body font-bold text-xs tracking-widest uppercase text-terracotta block mb-4">
-          The Board
-        </span>
-        {/* A mount, not just an image. The boards are cream and so is the page,
-            so without a frame the artwork bleeds into the background and stops
-            reading as a thing you could pin. The deeper mount plus a hairline
-            and a soft shadow give it an edge to sit against. */}
-        <div className={manyBoards ? "flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4" : "flex flex-wrap gap-6"}>
-        {[edit.boardImage, ...(edit.moreBoards ?? [])].map((board, bi) => (
-        <div key={board ?? "palette"} className={`${manyBoards ? "shrink-0 snap-start w-[78%] sm:w-[46%] lg:w-[31%]" : "w-full max-w-[480px]"} rounded-[28px] ${popFor(edit.slug)} p-3 sm:p-4 shadow-[0_20px_44px_-26px_rgba(74,55,42,0.5)]`}>
-          {board ? (
-            <Image
-              src={board}
-              alt={`${edit.title} mood board${bi > 0 ? ` ${bi + 1}` : ""}`}
-              width={1200}
-              height={1800}
-              className="w-full h-auto rounded-[18px] border border-line"
-            />
-          ) : (
-            <PaletteArt
-              palette={edit.palette}
-              seed={edit.slug}
-              cream="#FBF6EA"
-              className="w-full h-auto aspect-[4/5] rounded-[18px] border border-line"
-            />
-          )}
-        </div>
-        ))}
-        </div>
-        {/* Under the board, because the board is what gets pinned. */}
-        <ShareButtons
-          url={url}
-          title={editShareTitle(edit)}
-          pinDescription={pinCopy(edit).description}
-          pinImage={`${url}/pin`}
-          id={edit.slug}
-          className="mt-5"
-        />
-      </section>
+      {/* The boards. On a wide screen they sit beside the text as before. On a
+          phone they come after the pieces, so the shop buttons are near the
+          top; the pieces are what a parent came to buy. */}
+      {boardSection("hidden lg:block")}
       </div>
 
       {edit.looks.map((look) => {
@@ -383,6 +408,12 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
               </div>
               <span className="text-sm text-ink-faint">
                 {items.length} piece{items.length === 1 ? "" : "s"}
+                {/* A look without a total strip still says what it costs. */}
+                {look.hideTotal && cost.from > 0 && (
+                  <span className="font-semibold text-ink">
+                    {" "}&middot; {cost.from === cost.to ? `£${cost.from.toFixed(2)}` : `£${cost.from.toFixed(2)} to £${cost.to.toFixed(2)}`}
+                  </span>
+                )}
               </span>
             </div>
 
@@ -520,7 +551,11 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         );
       })}
 
+      {boardSection("lg:hidden pt-6")}
+
       <p className="px-5 sm:px-8 md:px-14 pt-4 text-xs text-ink-faint max-w-2xl leading-relaxed">
+        Groups such as baby, toddler, girl and boy are a guide to who a look is styled for. Many
+        pieces come in a wider range of sizes, so check the size guide on the shop&apos;s own page.{" "}
         Prices were correct when this edit was published and change often &mdash; always check on the
         retailer&apos;s site before buying. This is a styling site &mdash; on how something wears or
         sizes up, the shop&apos;s own reviews will tell you more than I can.{" "}
@@ -569,6 +604,9 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 <span className="font-display text-[17px] leading-tight font-semibold text-ink group-hover:text-terracotta transition-colors text-balance">
                   {r.title}
                 </span>
+                {editMoney(r) && (
+                  <span className="-mt-2 text-sm font-bold text-ink">{capitalise(editMoney(r)!)}</span>
+                )}
               </Link>
             ))}
           </div>
