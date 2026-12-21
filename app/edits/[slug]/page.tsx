@@ -545,7 +545,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                     ? shortlist
                       ? `£${cost.from.toFixed(2)} – £${cost.to.toFixed(2)}`
                       : `from £${cost.from.toFixed(2)}`
-                    : `£${cost.total.toFixed(2)}`}
+                    : `£${cost.total.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                 </span>
               </div>
             )}
@@ -597,7 +597,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                           )}
                         </span>
                         <span className="shrink-0 font-display text-lg font-semibold text-ink">
-                          {b.sized ? "from " : ""}£{b.sub.toFixed(2)}
+                          {b.sized ? "from " : ""}£{b.sub.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                       </li>
                     ))}

@@ -31,6 +31,45 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "prams-at-three-budgets",
+    draft: true,
+    title: "Prams at Three Budgets",
+    searchTitle: "Pram and pushchair bundles by budget",
+    instagram: "Ad | contains affiliate links\n\nPrams are such a big buy, and the price you see is never the whole price once you add the bag and the blanket. So I've put together three whole pram looks and added every piece up.\n\nThe Grab & Go: Silver Cross Pop 2 with a footmuff, gingham liner, matching bag and a fox book, £275.14.\nThe Everyday: Mamas & Papas Flip XT3 with the carrycot, quilted bag, giraffe blanket and pram chain, £540.44.\nThe Full Works: Mamas & Papas Ocarro 2 seven piece bundle, mitts, organiser, duck blanket and a little bear, £1,137.60.\n\nThe Pop has been on multiple holidays with us, and I had the original Ocarro for both my boys.\n\nCode THEARCH takes 5% off the gingham changing bag at Mabel & Fox (orders over £30, one use, not on sale items).\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#pram #pushchair #babyessentials #mumtobe #ukmum",
+    tiktok: "Ad | contains affiliate links\nThree whole pram looks, every piece added up: £275.14, £540.44 and £1,137.60. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.\n\nStyled by me in Cumbria\n\n#pram #pushchair #babyessentials #mumtobe #ukmum",
+    tiktokHook: "What a whole pram look costs at three budgets",
+    pins: [
+      { label: "The Grab & Go", title: "Whole pram look for £275.14: stroller, footmuff and bag", description: "Ad: A Silver Cross Pop 2 stroller and footmuff in Cobble, styled with a gingham seat liner, matching changing bag and a fox stroller book. Every piece linked, £275.14 all in. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "stroller, pram accessories, silver cross, baby essentials, changing bag" },
+      { label: "The Everyday", title: "Whole pram look for £540.44: pushchair and carrycot", description: "Ad: A Mamas & Papas Flip XT3 pushchair and carrycot in Fawn, styled with a quilted stroller bag, giraffe blanket and forest pram chain. Every piece linked, £540.44 all in.", tags: "pram, pushchair, mamas and papas, neutral baby, baby essentials" },
+      { label: "The Full Works", title: "Whole pram look for £1,137.60: the Ocarro 2 bundle", description: "Ad: The Mamas & Papas Ocarro 2 seven piece bundle in Crema, styled in chocolate and mocha with pram mitts, an organiser, a duck blanket and a little bear. Every piece linked, £1,137.60 all in.", tags: "ocarro 2, pram bundle, mamas and papas, brown pram, baby essentials" },
+    ],
+    intro: "A pram is one of the biggest things you buy for a baby, and the price on the label isn't the whole price once you've added the bag, the blanket and the bits that hang off it. So I've put together three whole pram looks at three budgets and added up every piece. Two of them start with prams I know: the Pop has been on multiple holidays with us, and I had the original Ocarro for both my boys. If you've already got the pram, the second total under each look is just the extras.",
+    note: "Prices checked on 21 December. Several of these are sale prices, so they may go back up. The Ocarro 2 is the newer version of the one I had.",
+    pieceNotes: {
+      "sc-pop-2-footmuff-cobble": "I've been using our Pop since my eldest was a year old, and it's been on multiple holidays with us. The footmuff comes in this bundle.",
+      "mf-walking-mum-bag-moka": "I matched this to the liner.",
+      "mp-flip-xt3-fawn-4pc": "The four pieces are the pushchair, carrycot, car seat adaptors and cup holder.",
+      "mp-ocarro2-essential-crema": "I had the original Ocarro, in grey and silver, for both my children. This is the new version, in the colour I'd choose now. The car seat adaptors in the bundle were a godsend.",
+      "mp-pram-mitts-crema": "I picked these because they come in the same colour as the pram.",
+    },
+    offer: "5% off the changing bag at Mabel & Fox with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
+    plannedFor: "Saturday 9 January 2027",
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/prams-at-three-budgets-board-1.png",
+    moreBoards: ["/edits/prams-at-three-budgets-board-2.png", "/edits/prams-at-three-budgets-board-3.png"],
+    cardImage: "/edits/prams-at-three-budgets-card.png",
+    shareImage: "/edits/prams-at-three-budgets-share.png",
+    palette: ["#7E624E", "#8A7858", "#684E3E", "#F7F1E3"],
+    description:
+      "Three whole pram looks at three budgets, from a stroller and footmuff to a full pram and carrycot bundle, each styled with a bag and a few extras. Every piece linked and added up, with a second total if you already have the pram.",
+    looks: [
+      { label: "The Grab & Go", noun: "pram look", alsoTotal: { label: "Just the extras, without the pram", leaveOut: ["sc-pop-2-footmuff-cobble"] }, productIds: ["sc-pop-2-footmuff-cobble", "mf-walking-mum-liner-moka", "mf-walking-mum-bag-moka", "sb-stroller-book-forest"] },
+      { label: "The Everyday", noun: "pram look", alsoTotal: { label: "Just the extras, without the pram", leaveOut: ["mp-flip-xt3-fawn-4pc"] }, productIds: ["mp-flip-xt3-fawn-4pc", "sb-ralphie-stroller-bag-beige", "mp-giraffe-blanket-oatmeal", "sb-pram-chain-forest"] },
+      { label: "The Full Works", noun: "pram look", alsoTotal: { label: "Just the extras, without the pram", leaveOut: ["mp-ocarro2-essential-crema"] }, productIds: ["mp-ocarro2-essential-crema", "mp-pram-mitts-crema", "sb-tiba-marl-inka-mocha", "mp-duckling-blanket-mocha", "mp-small-boris-bear"] },
+    ],
+  },
+  {
     slug: "dream-nursery",
     title: "The Dream Nursery",
     searchTitle: "Whole nursery room ideas in the sale",
