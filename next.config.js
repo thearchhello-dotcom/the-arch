@@ -12,6 +12,14 @@ const nextConfig = {
   // and tell browsers to use https only. Search engines read them as a sign of
   // a maintained site. The Strict-Transport-Security line is safe here because
   // Vercel already serves everything over https and redirects http with a 308.
+  // Old addresses of pages that were renamed, sent on permanently so links
+  // already shared keep working.
+  async redirects() {
+    return [
+      { source: "/edits/top-pick-pramsuit-26", destination: "/edits/top-pick-blue-stripe-pramsuit", permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {

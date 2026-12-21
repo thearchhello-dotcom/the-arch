@@ -31,7 +31,7 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
-    slug: "top-pick-pramsuit-26",
+    slug: "top-pick-blue-stripe-pramsuit",
     title: "Top Pick: The Blue Stripe Pramsuit",
     searchTitle: "Blue stripe borg pramsuit for babies, styled for the pram",
     instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nAll four pieces come to £66.39, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
@@ -49,7 +49,7 @@ export const edits: Edit[] = [
     plannedFor: "Now: winter pram walks",
     section: "outfits",
     season: "Winter 2026",
-    boardImage: "/edits/top-pick-pramsuit-26-board.png",
+    boardImage: "/edits/top-pick-blue-stripe-pramsuit-board.png",
     palette: ["#7E93A3", "#8FA383", "#F7F1E3", "#4A372A"],
     description:
       "My top pick this week: a blue stripe borg pramsuit from Next, styled for the pram with a sage knitted blanket, a teddy rattle and borg booties. Four pieces, £66.39 in total, every one linked.",
