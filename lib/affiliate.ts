@@ -38,11 +38,11 @@ const UPPROMOTE_REFS: Partial<Record<Retailer, string>> = {
 
 /** Single Sovrn Commerce links, by product id, made by hand in Gemma's Sovrn
  *  dashboard (21 Dec 2026). Sovrn reviews a new site only once one of its links
- *  is live and getting clicks, so this starts with one Next piece. Clicks
+ *  is live and getting clicks, so this starts with one Next piece (the cream Little One pramsuit sold out the same morning, so the blue stripe one took its place). Clicks
  *  before approval earn nothing, but these pieces earned nothing before either.
  *  The plain link stays in data/products.ts for the product checker. */
 const SOVRN_LINKS: Record<string, string> = {
-  "next-little-one-pramsuit": "https://sovrn.co/z7chebc",
+  "next-blue-stripe-pramsuit": "https://sovrn.co/1ego1q5",
 };
 
 /** Shops whose links earn but whose photographs must NOT show yet, because the
