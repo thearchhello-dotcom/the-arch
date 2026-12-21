@@ -55,6 +55,8 @@ export const edits: Edit[] = [
     season: "Winter 2026",
     boardImage: "/edits/dream-nursery-board-1.png",
     moreBoards: ["/edits/dream-nursery-board-2.png", "/edits/dream-nursery-board-3.png"],
+    cardImage: "/edits/dream-nursery-card.png",
+    shareImage: "/edits/dream-nursery-share.png",
     palette: ["#566E4A", "#B05C64", "#8A6842", "#F7F1E3"],
     description:
       "Three whole nurseries, each in one theme: sage gingham, blush gingham and oatmeal gingham. Cot, changer and every finishing touch, added up at today's sale prices, with a second total if you already have the cot.",
