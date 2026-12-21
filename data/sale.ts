@@ -14,12 +14,12 @@
 
 export const sale = {
   /** Gemma's "go". Set by hand on the morning, never from the date. */
-  live: false,
+  live: true,
 
   /** When the sale prices were last read off the shops' own pages, as an ISO
    *  date and time. Printed at the top of the page as "Prices correct as of".
    *  Update it every time the prices are checked again. */
-  checkedAt: "2026-12-26T09:00",
+  checkedAt: "2026-12-20T21:30",
 
   /** The page's name on the page itself. */
   title: "The January Sale Edit",

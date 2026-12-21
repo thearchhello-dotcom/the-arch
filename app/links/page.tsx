@@ -6,6 +6,7 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import { publishedEdits } from "@/data/edits";
 import { editMoney } from "@/lib/social";
+import { saleIsOpen, salePieces } from "@/lib/sale";
 
 /**
  * /links: the page every social bio points at.
@@ -31,6 +32,8 @@ const SHOW = 8;
 
 export default function LinksPage() {
   const latest = publishedEdits.slice(0, SHOW);
+  // While the sale is on, it sits at the top: it is what the posts point at.
+  const sale = saleIsOpen() ? salePieces() : [];
 
   return (
     <>
@@ -44,6 +47,21 @@ export default function LinksPage() {
               Every piece linked, every look priced up in full. Tap an edit to shop it.
             </p>
           </div>
+
+          {sale.length > 0 && (
+            <Link
+              href="/sale"
+              className="flex items-center justify-between gap-4 rounded-2xl bg-[#e5532d] text-white px-5 py-4 shadow-sm hover:bg-ink transition-colors"
+            >
+              <span className="flex flex-col">
+                <span className="font-display text-xl font-semibold leading-tight">The January Sale Edit</span>
+                <span className="text-sm opacity-90">
+                  {sale.length} pieces reduced, save up to £{Math.max(...sale.map((p) => p.save)).toFixed(2)}
+                </span>
+              </span>
+              <span aria-hidden="true" className="text-2xl">&rarr;</span>
+            </Link>
+          )}
 
           <ul className="flex flex-col gap-3.5">
             {latest.map((edit, i) => {
