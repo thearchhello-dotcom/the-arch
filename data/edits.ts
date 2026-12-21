@@ -34,10 +34,10 @@ export const edits: Edit[] = [
     slug: "top-pick-pramsuit-26",
     title: "Top Pick: The Blue Stripe Pramsuit",
     searchTitle: "Blue stripe borg pramsuit for babies, styled for the pram",
-    instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nThe whole look is £66.39, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
-    tiktok: "Ad | contains affiliate links\nThe one I'd pick for my boys 💙 Blue stripe borg pramsuit, styled for the pram. Whole look £66.39, two pieces on sale.\n\nStyled by me in Cumbria\n\n#pramsuit #babyoutfit #winterbaby #ukmum",
-    tiktokHook: "My top pick this week: £66.39 all in",
-    intro: "My top pick this week, and the one I'd choose for my boys. I've built a whole pram look around this blue stripe borg pramsuit from Next: a sage knitted blanket over the top, a little teddy rattle and borg moccasin booties.",
+    instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nAll four pieces come to £66.39, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
+    tiktok: "Ad | contains affiliate links\nThe one I'd pick for my boys 💙 Blue stripe borg pramsuit, styled for the pram. All four pieces £66.39, two on sale.\n\nStyled by me in Cumbria\n\n#pramsuit #babyoutfit #winterbaby #ukmum",
+    tiktokHook: "My top pick this week: four pieces, £66.39",
+    intro: "My top pick this week, and the one I'd choose for my boys. I've styled this blue stripe borg pramsuit from Next: a sage knitted blanket over the top, a little teddy rattle and borg moccasin booties.",
     note: "Prices checked on 21 December. The teddy rattle and the booties are sale prices, so they may go back up.",
     pieceNotes: {
       "next-blue-stripe-pramsuit": "The one I'd pick for my boys.",
@@ -52,9 +52,9 @@ export const edits: Edit[] = [
     boardImage: "/edits/top-pick-pramsuit-26-board.png",
     palette: ["#7E93A3", "#8FA383", "#F7F1E3", "#4A372A"],
     description:
-      "My top pick this week: a blue stripe borg pramsuit from Next, styled for the pram with a sage knitted blanket, a teddy rattle and borg booties. Four pieces, £66.39 all in, every one linked.",
+      "My top pick this week: a blue stripe borg pramsuit from Next, styled for the pram with a sage knitted blanket, a teddy rattle and borg booties. Four pieces, £66.39 in total, every one linked.",
     looks: [
-      { label: "Baby", noun: "pram look", productIds: ["next-blue-stripe-pramsuit", "mf-knitted-baby-blanket-sage", "mf-jollein-rattle-teddy-natural", "mp-borg-moccasin-booties"] },
+      { label: "Baby", noun: "set", productIds: ["next-blue-stripe-pramsuit", "mf-knitted-baby-blanket-sage", "mf-jollein-rattle-teddy-natural", "mp-borg-moccasin-booties"] },
     ],
   },
   {
