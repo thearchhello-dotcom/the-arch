@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import Footer from "@/components/Footer";
 import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
-import { publishedEdits } from "@/data/edits";
+import { pinnedEdit, publishedEdits } from "@/data/edits";
 import { editMoney } from "@/lib/social";
 import { saleIsOpen, salePieces } from "@/lib/sale";
 
@@ -31,9 +32,28 @@ export const metadata: Metadata = {
 const SHOW = 8;
 
 export default function LinksPage() {
-  const latest = publishedEdits.slice(0, SHOW);
-  // While the sale is on, it sits at the top: it is what the posts point at.
+  // A pinned top pick goes first, ahead of the sale and the newest edits.
+  const latest = [
+    ...(pinnedEdit ? [pinnedEdit] : []),
+    ...publishedEdits.filter((e) => e.slug !== pinnedEdit?.slug),
+  ].slice(0, SHOW);
+  // While the sale is on, it sits at the top (just under a pinned top pick).
   const sale = saleIsOpen() ? salePieces() : [];
+
+  const saleBanner = sale.length > 0 && (
+            <Link
+              href="/sale"
+              className="flex items-center justify-between gap-4 rounded-2xl bg-[#e5532d] text-white px-5 py-4 shadow-sm hover:bg-ink transition-colors"
+            >
+              <span className="flex flex-col">
+                <span className="font-display text-xl font-semibold leading-tight">The January Sale Edit</span>
+                <span className="text-sm opacity-90">
+                  {sale.length} pieces reduced, save up to £{Math.max(...sale.map((p) => p.save)).toFixed(2)}
+                </span>
+              </span>
+              <span aria-hidden="true" className="text-2xl">&rarr;</span>
+            </Link>
+  );
 
   return (
     <>
@@ -48,27 +68,16 @@ export default function LinksPage() {
             </p>
           </div>
 
-          {sale.length > 0 && (
-            <Link
-              href="/sale"
-              className="flex items-center justify-between gap-4 rounded-2xl bg-[#e5532d] text-white px-5 py-4 shadow-sm hover:bg-ink transition-colors"
-            >
-              <span className="flex flex-col">
-                <span className="font-display text-xl font-semibold leading-tight">The January Sale Edit</span>
-                <span className="text-sm opacity-90">
-                  {sale.length} pieces reduced, save up to £{Math.max(...sale.map((p) => p.save)).toFixed(2)}
-                </span>
-              </span>
-              <span aria-hidden="true" className="text-2xl">&rarr;</span>
-            </Link>
-          )}
+          {!pinnedEdit && saleBanner}
 
           <ul className="flex flex-col gap-3.5">
             {latest.map((edit, i) => {
               const money = editMoney(edit);
               const picture = edit.cardImage ?? edit.boardImage;
               return (
-                <li key={edit.slug}>
+                <Fragment key={edit.slug}>
+                {i === 1 && pinnedEdit && saleBanner && <li>{saleBanner}</li>}
+                <li>
                   <Link
                     href={`/edits/${edit.slug}`}
                     className="group flex items-center gap-4 bg-card rounded-2xl border border-line p-3 pr-4 hover:border-terracotta transition-colors"
@@ -89,9 +98,9 @@ export default function LinksPage() {
                       )}
                     </div>
                     <div className="flex flex-col gap-1 min-w-0">
-                      {i === 0 && (
+                      {(i === 0 || (pinnedEdit && i === 1)) && (
                         <span className="font-body font-bold text-[10px] tracking-[0.2em] uppercase text-terracotta">
-                          Newest
+                          {pinnedEdit && i === 0 ? "My top pick this week" : "Newest"}
                         </span>
                       )}
                       <span className="font-display text-[17px] leading-tight font-semibold text-ink group-hover:text-terracotta transition-colors text-balance">
@@ -106,6 +115,7 @@ export default function LinksPage() {
                     </span>
                   </Link>
                 </li>
+                </Fragment>
               );
             })}
           </ul>

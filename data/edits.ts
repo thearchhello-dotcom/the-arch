@@ -72,7 +72,7 @@ export const edits: Edit[] = [
     slug: "top-pick-blue-stripe-pramsuit",
     title: "Top Pick: The Blue Stripe Pramsuit",
     searchTitle: "Blue stripe borg pramsuit for babies",
-    instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nAll four pieces come to £66.39, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
+    instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nAll four pieces come to £66.39 in the smallest size, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
     tiktok: "Ad | contains affiliate links\nThe one I'd pick for my boys 💙 Blue stripe borg pramsuit, styled for the pram. All four pieces £66.39, two on sale.\n\nStyled by me in Cumbria\n\n#pramsuit #babyoutfit #winterbaby #ukmum",
     tiktokHook: "My top pick this week: four pieces, £66.39",
     intro: "My top pick this week, and the one I'd choose for my boys. I've styled this blue stripe borg pramsuit from Next: a sage knitted blanket over the top, a little teddy rattle and borg moccasin booties.",
@@ -90,7 +90,7 @@ export const edits: Edit[] = [
     boardImage: "/edits/top-pick-blue-stripe-pramsuit-board.png",
     palette: ["#7E93A3", "#8FA383", "#F7F1E3", "#4A372A"],
     description:
-      "My top pick this week: a blue stripe borg pramsuit from Next, styled for the pram with a sage knitted blanket, a teddy rattle and borg booties. Four pieces, £66.39 in total, every one linked.",
+      "My top pick this week: a blue stripe borg pramsuit from Next, styled for the pram with a sage knitted blanket, a teddy rattle and borg booties. Four pieces from £66.39 (the pramsuit is £22 to £24 by size), every one linked.",
     looks: [
       { label: "Baby", noun: "set", productIds: ["next-blue-stripe-pramsuit", "mf-knitted-baby-blanket-sage", "mf-jollein-rattle-teddy-natural", "mp-borg-moccasin-booties"] },
     ],
@@ -1236,6 +1236,14 @@ const showDrafts = process.env.NODE_ENV === "development";
 
 /** What the live site renders. Use this, not `edits`, in pages. */
 export const publishedEdits: Edit[] = edits.filter((e) => showDrafts || !e.draft);
+
+/** The edit pinned as "My top pick this week": shown first on the home page and
+ *  at the top of /links, ahead of newer edits. Set to "" to let the newest edit
+ *  lead again. Ignored if the slug is not a published edit. */
+export const pinnedEditSlug = "top-pick-blue-stripe-pramsuit";
+
+/** The pinned edit, if it is live. */
+export const pinnedEdit: Edit | undefined = publishedEdits.find((e) => e.slug === pinnedEditSlug);
 
 export function getEdit(slug: string) {
   return publishedEdits.find((e) => e.slug === slug);
