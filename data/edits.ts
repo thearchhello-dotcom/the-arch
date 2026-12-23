@@ -31,6 +31,33 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    // Top Pick No. 02, built 23 Dec 2026 as a hidden draft (Gemma's yes needed to publish).
+    // In place of the 23 Jan stroller bag Top Pick. Recheck prices and "new in" on the morning.
+    slug: "top-pick-sage-ruffle-changing-bag",
+    title: "Top Pick: The Sage Ruffle Changing Bag",
+    searchTitle: "Sage ruffle changing bag and pram set",
+    draft: true,
+    instagram: "Ad | contains affiliate links\n\nNew in at Mabel & Fox, and I'd have this one for the pram. A sage ruffle changing bag (£44.16), with the matching wrap blanket (£34.98) and a striped thermal bag for bottles and snacks (£18.28). The three together come to £97.42, which also gets you over Mabel & Fox's £75 free delivery.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items or furniture).\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#changingbag #pramaccessories #newbaby #ukmum #thearchedits",
+    intro: "New in at Mabel & Fox, and I'd have this one for the pram. I've put the sage ruffle changing bag with the matching wrap blanket and a striped thermal bag for bottles and snacks.",
+    note: "Prices checked on 23 December.",
+    offer: "5% off all three pieces with code THEARCH at Mabel & Fox. On orders over £30, one use per customer, not on sale items or furniture.",
+    pieceNotes: {
+      "mf-wm-ruffle-changing-bag-moss": "The one I'd have for the pram.",
+      "mf-wm-wrap-blanket-moss": "I matched it to the bag, same sage print.",
+      "mf-wm-thermal-bag-praline-matcha": "I picked the striped one to go with the sage.",
+    },
+    plannedFor: "Week of 4 January",
+    section: "outfits",
+    season: "Winter 2027",
+    boardImage: "/edits/top-pick-sage-ruffle-changing-bag-board.png",
+    palette: ["#A3AC9A", "#8FA784", "#F6F0E4", "#4A3328"],
+    description:
+      "My top pick: a sage ruffle changing bag, new in at Mabel & Fox, styled for the pram with the matching wrap blanket and a striped thermal bag. Three pieces for £97.42, every one linked.",
+    looks: [
+      { label: "Baby", noun: "set", productIds: ["mf-wm-ruffle-changing-bag-moss", "mf-wm-wrap-blanket-moss", "mf-wm-thermal-bag-praline-matcha"] },
+    ],
+  },
+  {
     slug: "dream-nursery",
     title: "The Dream Nursery",
     searchTitle: "Whole nursery room ideas in the sale",
