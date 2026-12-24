@@ -45,6 +45,7 @@ export const hubs: Hub[] = [
     intro:
       "Everything I've styled for babies, from pramsuits to first Christmas outfits and gifts. Each look is put together from high street shops, with every piece linked and the whole thing priced up.",
     editSlugs: [
+      "grow-into-it",
       "top-pick-blue-stripe-pramsuit",
       "little-christmas-wardrobe",
       "babys-first-christmas",
@@ -66,6 +67,7 @@ export const hubs: Hub[] = [
     intro:
       "Outfits for toddlers and older kids, put together the way I dress my two boys: one fun piece, worn with things they'll wear again. Every piece is linked and every look has its total.",
     editSlugs: [
+      "grow-into-it",
       "christmas-gifts",
       "christmas-at-hm",
       "christmas-arch-berry-christmas",

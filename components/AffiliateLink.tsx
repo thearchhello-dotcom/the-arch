@@ -33,13 +33,14 @@ export default function AffiliateLink({
   const label = children ?? `View at ${retailer}`;
 
   if (!href) {
+    const inert = children ?? "Link coming soon";
     return (
       <span
         className={`block font-display text-sm font-semibold rounded-pill bg-taupe/25 text-ink-faint text-center py-2.5 cursor-not-allowed ${className}`}
         title="Affiliate link not connected yet"
         aria-disabled="true"
       >
-        {label}
+        {inert}
       </span>
     );
   }
