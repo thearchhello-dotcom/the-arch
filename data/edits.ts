@@ -31,6 +31,40 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "grow-into-it",
+    title: "Grow Into It",
+    searchTitle: "Next sale kids' clothes to buy a size up",
+    draft: true,
+    instagram: "Ad | contains affiliate links\n\nThe Next sale is open, and this is what I do every year: I buy ahead, a size up, so next winter, next summer and next Christmas are sorted before they come round.\n\nThree boards, boys, baby and girls, 13 pieces each with a Top Pick:\nBoys: 13 pieces from \u00a3128.50 (was \u00a3288)\nBaby: 13 pieces from \u00a396.50 (was \u00a3202)\nGirls: 13 pieces from \u00a3143 (was \u00a3280)\n\nPrices are for the smallest size, so bigger sizes cost a little more, and some are multipacks. Sale stock goes fast.\n\nSend this to a mum who's shopping the sale.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#nextsale #sizeup #kidsfashionuk #babyclothesuk #ukmum",
+    tiktok: "Ad | contains affiliate links\nMy Next sale picks, bought a size up. Boys from \u00a3128.50, baby from \u00a396.50, girls from \u00a3143, 13 pieces each. Every piece linked on my site, link in my Instagram bio.\n\nStyled by me in Cumbria\n\n#nextsale #sizeup #kidsfashionuk #ukmum",
+    tiktokHook: "My Next sale picks, bought a size up",
+    pins: [
+      { label: "Boys", title: "Next sale picks for boys, a size up: 13 pieces from £128.50", description: "Ad: My Next sale picks for boys, bought a size up for next winter, summer and Christmas. 13 pieces from £128.50 (was £288) in the smallest sizes, every piece linked.", tags: "next sale, boys clothes, kids sale, size up, toddler boy outfits" },
+      { label: "Baby", title: "Next sale picks for baby, a size up: 13 pieces from £96.50", description: "Ad: My Next sale picks for baby, bought a size up for next summer, autumn and Christmas. 13 pieces from £96.50 (was £202) in the smallest sizes, every piece linked.", tags: "next sale, baby clothes, baby sale, size up, baby outfits" },
+      { label: "Girls", title: "Next sale picks for girls, a size up: 13 pieces from £143", description: "Ad: My Next sale picks for girls, bought a size up for next winter, summer and autumn. 13 pieces from £143 (was £280) in the smallest sizes, every piece linked.", tags: "next sale, girls clothes, kids sale, size up, toddler girl outfits" },
+    ],
+    intro: "Every year in the Next sale I buy ahead. Summer bits, next Christmas and next Halloween, all a size up so they fit when the time comes. These are my picks for boys, baby and girls, with a Top Pick on each board.",
+    note: "Prices checked on 24 December, for the smallest size. Most Next pieces cost a little more in bigger sizes, some are multipacks, and sale stock sells out fast. Shopping the sales for the nursery too? My Dream Nursery and the Silver Cross sale picks are on the sale page.",
+    pieceNotes: {
+      "next-g59840": "My Top Pick for the boys.",
+      "next-k82052": "My Top Pick for baby.",
+      "next-w60662": "My Top Pick for the girls.",
+    },
+    plannedFor: "Now: Next sale, Christmas Eve",
+    section: "outfits",
+    season: "Winter 2026",
+    boardImage: "/edits/grow-into-it-board-1.png",
+    moreBoards: ["/edits/grow-into-it-board-2.png", "/edits/grow-into-it-board-3.png"],
+    palette: ["#284A80", "#466C48", "#B03C64", "#F7F1E5"],
+    description:
+      "My Next sale picks, bought a size up: three boards for boys, baby and girls, 13 pieces each with a Top Pick. Boys from £128.50, baby from £96.50, girls from £143, smallest-size sale prices, every piece linked.",
+    looks: [
+      { label: "Boys", noun: "board", productIds: ["next-g59840", "next-y98859", "next-g68440", "next-w19823", "next-w07396", "next-g59252", "next-w92750", "next-y07456", "next-v28932", "next-g37297", "next-y39746", "next-v68547", "next-g34062"] },
+      { label: "Baby", noun: "board", productIds: ["next-k82052", "next-w54549", "next-d78619", "next-y00931", "next-y88470", "next-y36496", "next-w08626", "next-y38703", "next-e28711", "next-v83801", "next-g80314", "next-g36560", "next-g27973"] },
+      { label: "Girls", noun: "board", productIds: ["next-w60662", "next-v45106", "next-g60770", "next-w13299", "next-w76291", "next-h39003", "next-g67397", "next-w31379", "next-q74834", "next-g44060", "next-v91212", "next-v59058", "next-g22767"] },
+    ],
+  },
+  {
     slug: "dream-nursery",
     title: "The Dream Nursery",
     searchTitle: "Whole nursery room ideas in the sale",
