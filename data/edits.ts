@@ -173,7 +173,10 @@ export const edits: Edit[] = [
     // Prices as Gemma sent them on 9 Dec 2026. Five CuddleCo pieces are reduced (was prices on the
     // pieces); recheck them. The Zuri House crochet bag and the Little Dutch quilted basket say "from"
     // on the board but show one price here, which Gemma accepted.
+    // 26 Dec 2026: all 29 rechecked on Scandiborn. Five more reduced; pink curry basket sold out, so it is off board 1.
     published: "2026-12-09",
+    updated: "2026-12-26",
+    note: "Prices checked on 26 December. Some pieces are in Scandiborn's sale, which could end without notice, so check the price on their page. The Nobodinoz pink curry stripes basket was sold out when I checked.",
     section: "nursery",
     season: "Winter 2026",
     boardImage: "/edits/storage-edit-26-board-1.png",
