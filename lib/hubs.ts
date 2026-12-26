@@ -34,7 +34,7 @@ export const hubs: Hub[] = [
       "Nursery ideas from The Arch: whole rooms in one theme, from the cot to the garland, with the exact total for each room. Plus storage and the baby kit we used with our two boys.",
     intro:
       "When I was setting up our nursery I could only ever find the cot on its own, never the whole room. So that's what I put together here: the furniture and everything that goes with it, in one theme, with the total for the lot.",
-    editSlugs: ["toy-storage", "dream-nursery", "storage-edit", "tried-and-loved"],
+    editSlugs: ["big-toy-storage", "toy-storage", "dream-nursery", "storage-edit", "tried-and-loved"],
   },
   {
     slug: "baby",
