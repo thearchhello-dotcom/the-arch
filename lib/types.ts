@@ -10,6 +10,7 @@ export type Retailer =
   | "adidas"
   | "Argos"
   | "Debenhams"
+  | "Dunelm"
   | "F&F"
   | "George"
   | "H&M"

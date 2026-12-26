@@ -31,6 +31,46 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "toy-storage",
+    title: "The Big After-Christmas Clean Up",
+    searchTitle: "Toy storage ideas for after Christmas",
+    draft: true,
+    plannedFor: "January 2027, once Gemma picks the day",
+    // Prices read on 26 Dec 2026. Eight of the fifteen are sale prices: recheck on launch day.
+    instagram: "Ad | contains affiliate links\n\nI'm sat looking at all the new toys thinking, where on earth are these going?\n\nSo I went looking for storage I'd be happy to leave out, and added it all up:\n\nThe house box corner, five finds, £81.88\nUp off the floor, five finds, £106.77\nThe blue corner, five finds, £87.80\n\nThe rope house box is £15, was £30. It got me first.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items).\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#toystorage #playroomideas #kidsroomdecor #ukmum #thearchedits",
+    tiktok: "Ad | contains affiliate links\nWhere on earth are all these toys going? Three corners of storage, all added up: £81.88, £106.77 and £87.80. Every piece is on my site, link in my Instagram bio.\n\nStyled by me in Cumbria\n\n#toystorage #playroomideas #ukmum #kidsroom",
+    tiktokHook: "Where on earth are all these toys going?",
+    pins: [
+      { label: "The house box corner", title: "Toy storage ideas: five finds, £81.88 all in", description: "Ad: A rope house storage box, gingham and teddy baskets, lemon print boxes and little suitcases for the toys. Five finds, £81.88 for the lot. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "toy storage, toy storage ideas, playroom storage, kids room, storage baskets" },
+      { label: "Up off the floor", title: "Wall storage for a kids' room: £106.77 all in", description: "Ad: A rattan wall shelf, dino wall storage, hanging pockets, a woven caddy and green crates to get the toys off the floor. Five finds, £106.77 for the lot. Every piece priced and linked.", tags: "kids wall storage, rattan shelf, playroom ideas, kids room, toy storage" },
+      { label: "The blue corner", title: "Blue gingham toy storage: five finds, £87.80", description: "Ad: A personalised gingham toy basket, gingham caddy, quilted basket, fox suitcases and yellow crates. Five finds, £87.80 for the lot. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "blue kids room, gingham storage, toy basket, playroom storage, toy storage" },
+    ],
+    intro: "Christmas night, I was sat looking at all the new toys thinking, where on earth are these going? So I went looking for storage I'd be happy to leave out in the room. It's three little corners, five finds in each, and every corner is added up.",
+    note: "Prices checked on 26 December. Eight of the fifteen are sale prices, so they may go back up. I started with the rope house box, then found everything else to go with it.",
+    pieceNotes: {
+      "dunelm-rope-house-box": "The one that started all this. I'd put the teddies in it.",
+      "sb-ld-suitcases-safari": "I'd use these for all the tiny bits.",
+      "mf-rattan-wall-shelf": "I picked this for the books.",
+      "sb-ld-basket-denim-small": "This is the price for the small one.",
+      "mf-personalised-ruffle-basket-blue": "I'd have Toys on it, like the picture. We live in hope.",
+    },
+    offer: "5% off the full price Mabel & Fox pieces (the gingham baskets, lemon boxes and blue caddy) with code THEARCH. On orders over £30, one use per customer, not on sale items.",
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/toy-storage-board-1.png",
+    moreBoards: ["/edits/toy-storage-board-2.png", "/edits/toy-storage-board-3.png"],
+    cardImage: "/edits/toy-storage-card.png",
+    shareImage: "/edits/toy-storage-share.png",
+    palette: ["#6F8A62", "#A9604A", "#4F7390", "#FBF6E9"],
+    description:
+      "Toy storage in three corners, five finds in each: the house box corner £81.88, up off the floor £106.77 and the blue corner £87.80. Every piece linked and added up.",
+    looks: [
+      { label: "The house box corner", noun: "corner", productIds: ["dunelm-rope-house-box", "mf-ruffle-basket-olive", "mf-teddy-storage-basket-milk", "mf-ks-storage-boxes-lemon", "sb-ld-suitcases-safari"] },
+      { label: "Up off the floor", noun: "set", productIds: ["mf-rattan-wall-shelf", "mf-pg-wall-storage-dino", "sb-ld-organiser-soft-beige", "mf-woven-caddy", "sb-lw-small-crates-ivy"] },
+      { label: "The blue corner", noun: "corner", productIds: ["mf-personalised-ruffle-basket-blue", "sb-ld-basket-denim-small", "sb-ld-suitcases-forest", "sb-lw-small-crates-lemon", "mf-nappy-caddy-blue-gingham"] },
+    ],
+  },
+  {
     slug: "grow-into-it",
     title: "Grow Into It",
     searchTitle: "Next sale kids' clothes to buy a size up",
@@ -178,7 +218,7 @@ export const edits: Edit[] = [
     slug: "babys-first-christmas",
     title: "Baby's First Christmas: Part Two",
     searchTitle: "Baby's first Christmas gifts by budget",
-    instagram: "Baby's First Christmas: Part Two 🎄\n\nMore gift ideas, this time sorted by budget: 23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £125.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nMost are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
+    instagram: "Baby's First Christmas: Part Two 🎄\n\nMore gift ideas, this time sorted by budget: 23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £139.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nMost are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
     note: "Most pieces are in Scandiborn's Black Friday sale at the moment. The sale prices could end without notice, so check the price on Scandiborn's page. The Little Dutch Farm Musical TV is out of stock at Scandiborn at the moment, but it says it is expected soon. The Little Dutch Multi-activity Baby Walker, Fairy Garden is out of stock too. If you click through, Scandiborn's page may let you sign up to be told when each one is back.",
     // Sixteen pieces carry sale flags from Gemma's price list of 1 Dec 2026 (see data/products.ts).
     // Black Friday offers can end without notice: when one does, go back to the full price.
@@ -353,7 +393,7 @@ export const edits: Edit[] = [
     pieceNotes: {
       "sb-activity-cube-safari": "Every side of this one has something to turn, slide or spot, and I love the soft safari colours.",
       "sb-rocking-horse-mila": "That pink stripe is so pretty. A cotton canvas rocking horse with a soft saddle and a little cotton tail.",
-      "sb-cuddleco-ball-pit-tuscany": "A soft ball pit in a blush shade, balls included, and it's on offer at the moment. It ships directly from the brand, so it may arrive separately.",
+      "sb-cuddleco-ball-pit-tuscany": "A soft ball pit in a blush shade, balls included. It ships directly from the brand, so it may arrive separately.",
       "my1y-blue-pull-along-train": "A wooden train with a name on it, which makes it feel extra special. The maker lists it from 12 months.",
       "mp-guess-how-much-winter": "The winter edition of Guess How Much I Love You, and a sweet one to pop in a stocking.",
       "mp-taf-newborn-gift-box": "A gift box with 12 newborn toys inside, wrapped and ready to give.",
@@ -361,7 +401,7 @@ export const edits: Edit[] = [
       "sb-spiral-tower-pink": "Pink, sage and mustard together is so pretty. Three balls roll down the tiers. Recommended age from 10 months.",
       "sb-multi-activity-walker-farm": "A wooden walker with a little farm scene on the front, in soft sage and wood tones. Recommended age from 12 months, and an adult needs to assemble it."
     },
-    note: "Age guidance varies from piece to piece, so check each maker's recommended age on the shop's page before you buy. The pull-along dog is listed by Mabel & Fox for ages 3 and over. The ball pit and the train are on offer at the moment, so the prices may change, and the ball pit ships directly from the brand, so it may arrive separately. The train comes personalised with a name.",
+    note: "Age guidance varies from piece to piece, so check each maker's recommended age on the shop's page before you buy. The pull-along dog is listed by Mabel & Fox for ages 3 and over. The train is on offer at the moment, so the price may change, and the ball pit ships directly from the brand, so it may arrive separately. The train comes personalised with a name.",
     section: "gifts",
     season: "Christmas 2026",
     published: "2026-11-03",
