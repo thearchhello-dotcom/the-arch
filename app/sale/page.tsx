@@ -9,6 +9,7 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import DisclosureNote from "@/components/DisclosureNote";
 import SaleGrid from "@/components/SaleGrid";
+import AffiliateLink from "@/components/AffiliateLink";
 import { Doodle, DoodleUnderline } from "@/components/Doodles";
 import { sale } from "@/data/sale";
 import { SOURCE, checkedLabel, cheaperLooks, saleIsOpen, salePieces, type CheaperLook } from "@/lib/sale";
@@ -113,6 +114,9 @@ export default function SalePage() {
   const cheapest = Math.min(...pieces.map((p) => p.now));
   const shops = new Set(pieces.map((p) => p.retailer)).size;
   const checked = checkedLabel();
+  // Gemma's Silver Cross board, with its pieces linked beside it. Shows only
+  // while Silver Cross pieces are reduced; the board's prices must match them.
+  const silverCross = pieces.filter((p) => p.retailer === "Silver Cross").sort((a, b) => b.save - a.save);
 
   return (
     <>
@@ -167,6 +171,47 @@ export default function SalePage() {
       <section className="px-5 pt-2 pb-10 sm:px-8 md:px-14">
         <DisclosureNote className="max-w-3xl" noun="page" />
       </section>
+
+      {silverCross.length > 0 && (
+        <section id="silver-cross" className="scroll-mt-24 px-5 pb-14 sm:px-8 md:px-14">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink mb-1.5">The Silver Cross sale</h2>
+          <p className="text-ink-soft mb-6">I used the Pop myself. Here&apos;s what&apos;s reduced, every piece linked.</p>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr] items-start max-w-6xl">
+            <Image
+              src="/sale/silver-cross-sale-board.png"
+              alt="Silver Cross sale board: Reef 2 Ultimate Baby Bundle £1,295 (was £1,995), Nia with carrycot £470, Clic 2 bundle £295, Slumber travel cot £135, Haven bouncer £99, Buffet highchair £99, plus Lunar crib £135 and Pop 2 £145"
+              width={1200}
+              height={1800}
+              sizes="(max-width: 1024px) 100vw, 420px"
+              className="w-full max-w-[420px] h-auto rounded-[24px]"
+            />
+            <ul className="flex flex-col gap-3">
+              {silverCross.map((p) => (
+                <li key={p.id} className="bg-card rounded-[20px] p-3 sm:p-4 flex items-start sm:items-center gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
+                  {p.image && (
+                    <span className="w-20 h-20 shrink-0 rounded-[14px] overflow-hidden bg-white flex items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-full h-full object-contain" />
+                    </span>
+                  )}
+                  <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+                    <span className="font-display text-base sm:text-lg font-semibold text-ink leading-tight">{p.name}</span>
+                    <span className="flex items-baseline gap-2 flex-wrap">
+                      <span className="font-display text-lg font-semibold text-[#c2401f]">{money(p.now)}</span>
+                      <span className="text-sm text-ink-faint line-through">
+                        <span className="sr-only">was </span>
+                        {money(p.was)}
+                      </span>
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-pill bg-[#e5532d] text-white">Save {money(p.save)}</span>
+                    </span>
+                  </div>
+                  <AffiliateLink href={p.href} retailer={p.retailer} productId={p.id} source={SOURCE} className="w-full sm:w-auto shrink-0 justify-center text-[13px] sm:text-sm" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {featured.length > 0 && (
         <section className="px-5 pb-14 sm:px-8 md:px-14">
