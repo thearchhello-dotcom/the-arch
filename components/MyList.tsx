@@ -50,7 +50,7 @@ export default function MyList() {
       <div className="max-w-2xl print:hidden">
         <h1 className="font-display text-3xl font-semibold text-ink">Your list is ready</h1>
         <p className="mt-2 leading-relaxed text-ink-soft">
-          Add a name if you like, then print it or save it. What you type stays on this page. It
+          Add a name if you like, then download it or print it. What you type stays on this page. It
           isn&apos;t sent to me or saved.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -68,7 +68,7 @@ export default function MyList() {
           onClick={() => window.print()}
           className="mt-5 rounded-pill bg-ink px-7 py-3 font-display font-semibold text-cream"
         >
-          Print or save my list
+          Download or print my list
         </button>
       </div>
 

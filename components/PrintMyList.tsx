@@ -23,10 +23,10 @@ export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; 
 
   return (
     <div className="mt-6 rounded-[22px] bg-card p-5 sm:p-6">
-      <h3 className="font-display text-xl font-semibold text-ink">Print it with your name on</h3>
+      <h3 className="font-display text-xl font-semibold text-ink">Free printable: your own list</h3>
       <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">
-        Your picks, your prices, your total, and a space for who&apos;s buying what. Pop your email in
-        and it&apos;s yours, free. I&apos;ll also let you know when there&apos;s a new edit, and you can
+        Download the list you&apos;ve just made, with your prices, your total and a space
+        for who&apos;s buying what. Pop your email in and it&apos;s yours. I&apos;ll also let you know when there&apos;s a new edit, and you can
         leave whenever you like.
       </p>
       {SEND_ALREADY_GOT && wroteIn && status !== "done" && (
@@ -38,7 +38,7 @@ export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; 
       {status === "done" ? (
         <p role="status" className="mt-4 text-[15px] font-semibold text-ink">
           Check your inbox and tap the button to confirm. Open it on this phone or computer and your
-          list will be there, ready to print. If the email hasn&apos;t come, look in junk.
+          list will be there, ready to download or print. If the email hasn&apos;t come, look in junk.
         </p>
       ) : (
         <form onSubmit={submit} className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -59,7 +59,7 @@ export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; 
             disabled={status === "sending"}
             className="rounded-pill bg-ink px-6 py-3 font-display text-[15px] font-semibold text-cream disabled:opacity-60"
           >
-            {status === "sending" ? "Sending…" : "Get my list"}
+            {status === "sending" ? "Sending…" : "Get my free printable"}
           </button>
         </form>
       )}
