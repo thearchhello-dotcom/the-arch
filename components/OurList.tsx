@@ -164,7 +164,7 @@ export default function OurList({
         <p className="mt-2 text-ink-soft leading-relaxed">
           {sent
             ? "Someone has sent you their list. Tap a piece to buy it from the shop, then let them know which one you've got, because this page can't tell."
-            : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got it, or don't want it? Take it off, then send the rest to whoever keeps asking what to buy.`}
+            : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got it, or don't want it? Take it off, then send the rest to family, or anyone buying a gift for the baby.`}
         </p>
         {/* A sent list opens here, below the page's own note on links, so the
             note has to come with it: it must be seen before the first link. */}
