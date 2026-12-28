@@ -4,13 +4,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { edits } from "@/data/edits";
 import { journalPosts } from "@/data/journal";
-import { costOf, getProduct } from "@/data/products";
+import { getProduct } from "@/data/products";
 import { pinCopy, pinCopyForLook, pinCopyForPiece } from "@/lib/pinCopy";
 import CopyButton from "@/components/CopyButton";
 import { adCaption, adPin } from "@/lib/disclosure";
 import { canShowImage } from "@/lib/affiliate";
 import { site } from "@/lib/site";
-import { socialUrl, type Social } from "@/lib/social";
+import { editTotals, socialUrl, type Social } from "@/lib/social";
 
 /**
  * Your own back room. Every edit, with its three ready-made social images one
@@ -106,9 +106,7 @@ export default function StudioPage() {
           // costOf is the same rule the edit page uses: an outfit adds up (sale prices
           // included), a shortlist is its cheapest piece. Adding every piece of a
           // shortlist together gave a figure nobody would ever pay.
-          const totals = edit.looks
-            .map((l) => costOf(l).from)
-            .filter((t) => t > 0);
+          const totals = editTotals(edit);
           const low = totals.length ? Math.min(...totals) : 0;
 
           return (

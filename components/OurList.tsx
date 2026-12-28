@@ -44,6 +44,8 @@ export interface ListRow extends ListPiece {
   /** What is being chosen, "The wash bag". Only with `others`. */
   choice?: string;
   others?: ListPiece[];
+  /** An extra: starts off the list, and out of the total, until it is added. */
+  optional?: boolean;
 }
 
 const optionsOf = (row: ListRow): ListPiece[] => [row, ...(row.others ?? [])];
@@ -69,7 +71,7 @@ export default function OurList({
 }) {
   // Which rows are ticked, and which option each holds when it isn't the first.
   // Both go by the row's own key, so unticking a row remembers what was picked.
-  const [ticked, setTicked] = useState<string[]>(() => pieces.map((p) => p.key));
+  const [ticked, setTicked] = useState<string[]>(() => pieces.filter((p) => !p.optional).map((p) => p.key));
   const [picks, setPicks] = useState<Record<string, string>>({});
   // What they already have, in their own words. Only asked where the list can be
   // printed, and only sent on if they sign up (PrintMyList.tsx).
@@ -114,6 +116,7 @@ export default function OurList({
   const count = `${mine.length} piece${mine.length === 1 ? "" : "s"}`;
   const shown = sent ? rows : pieces;
   const groups = [...new Set(shown.map((p) => p.group))];
+  const firstExtra = pieces.find((p) => p.optional)?.group;
 
   const listHash = `#list=${mine.map((p) => p.key).join(".")}`;
   const message = `Here's what we still need from ${title}: ${count}, ${money} all in.`;
@@ -124,7 +127,8 @@ export default function OurList({
     setPicks(picked);
     const { pathname, search } = window.location;
     const keys = pieces.filter((p) => on.includes(p.key)).map((p) => chosen(p, picked).key);
-    const untouched = pieces.every((p, i) => p.key === keys[i]);
+    const start = pieces.filter((p) => !p.optional);
+    const untouched = start.length === keys.length && start.every((p, i) => p.key === keys[i]);
     window.history.replaceState(null, "", pathname + search + (untouched ? "" : `#my=${keys.join(".")}`));
   }
 
@@ -193,6 +197,12 @@ export default function OurList({
 
         {groups.map((group) => (
           <div key={group} className="mt-5">
+            {!sent && group === firstExtra && (
+              <p className="mt-8 mb-4 text-[15px] leading-relaxed text-ink">
+                <strong className="font-semibold">Extras.</strong> You might not need these, so they&apos;re not in the
+                total until you add them.
+              </p>
+            )}
             <h3 className="font-body font-bold text-xs tracking-widest uppercase text-ink-soft">{group}</h3>
             <ul className="mt-2 rounded-[20px] bg-card divide-y divide-line">
               {shown.filter((p) => p.group === group).map((row) => {
@@ -214,7 +224,7 @@ export default function OurList({
                     )}
                     <span className="min-w-0 flex-1">
                       {choosing && <span className="block text-xs font-bold text-ink-soft">{row.choice}</span>}
-                      <span className={`block text-[15px] leading-snug font-semibold ${on ? "text-ink" : "text-ink-soft line-through"}`}>
+                      <span className={`block text-[15px] leading-snug font-semibold ${on ? "text-ink" : row.optional ? "text-ink-soft" : "text-ink-soft line-through"}`}>
                         {p.name}
                       </span>
                       <span className="block mt-0.5 text-sm text-ink-soft">
@@ -292,11 +302,11 @@ export default function OurList({
                         onClick={() => toggle(row.key)}
                         className="mt-1 ml-9 py-2 text-sm font-semibold text-ink-soft underline underline-offset-4 hover:text-terracotta"
                       >
-                        {on ? "Take this off my list" : "Put it back"}
+                        {on ? "Take this off my list" : row.optional ? "Add to my list" : "Put it back"}
                         <span className="sr-only">: {row.choice}</span>
                       </button>
                     )}
-                    {!sent && extras && !on && (
+                    {!sent && extras && !on && !row.optional && (
                       <label className="mt-1 mb-1 block pl-9 text-sm text-ink-soft">
                         Already got one? What did you go for?
                         <input
@@ -332,7 +342,7 @@ export default function OurList({
               type="button"
               onClick={() => {
                 setSent(false);
-                save(pieces.map((p) => p.key), {});
+                save(pieces.filter((p) => !p.optional).map((p) => p.key), {});
               }}
               className={`mt-4 ${quiet}`}
             >
@@ -370,7 +380,7 @@ export default function OurList({
               title,
               date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
               rows: mine.map(({ group, name, retailer, price, sized }) => ({ group, name, retailer, price, sized })),
-              off: pieces.filter((p) => !ticked.includes(p.key) && !got[p.key]?.trim()).map((p) => p.choice ?? p.name),
+              off: pieces.filter((p) => !p.optional && !ticked.includes(p.key) && !got[p.key]?.trim()).map((p) => p.choice ?? p.name),
               got: pieces
                 .filter((p) => !ticked.includes(p.key) && got[p.key]?.trim())
                 .map((p) => ({ thing: p.choice ?? p.name, what: got[p.key].trim() })),

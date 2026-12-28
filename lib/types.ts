@@ -103,6 +103,10 @@ export interface EditLook {
 
   productIds: string[];
 
+  /** Extras a parent may or may not want (feeding things, a baby chair). Left out
+   *  of the edit's headline total, and start off the list on "Make it your list". */
+  optional?: boolean;
+
   /** A second total under the main one, for the same look with some pieces
    *  left out: "The room dressed, without the furniture" for a parent who
    *  already has a cot. Worked out from the products, so it stays exact. */
@@ -212,6 +216,10 @@ export interface Edit {
    *  list starts on and the look's total counts; the rest are what could take
    *  its place, and belong in no look. Only the one picked counts in the list. */
   choices?: { name: string; ids: string[] }[];
+  /** The headline price is every look added up ("£511.86 all in"), not the least
+   *  any one look costs. For an edit that is one basket split into sections.
+   *  Looks marked `optional` stay out of it. */
+  wholeTotal?: boolean;
   /** With `ourList`: lets people print their list with a name on, for joining the
    *  email list. These are the bits to tick off that the edit doesn't sell. */
   printExtras?: string[];

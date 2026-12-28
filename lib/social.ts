@@ -17,6 +17,12 @@ export * from "@/lib/socialLinks";
  *  - Nothing priced at all: undefined, and the title goes without.
  */
 export function editMoney(edit: Edit): string | undefined {
+  if (edit.wholeTotal) {
+    const costs = edit.looks.filter((l) => !l.optional).map(costOf);
+    const from = costs.reduce((s, c) => s + c.from, 0);
+    const sized = costs.some((c) => c.to !== c.from);
+    return from > 0 ? `${sized ? "from " : ""}£${from.toFixed(2)} all in` : undefined;
+  }
   const looks = edit.looks.filter((l) => !l.hideTotal);
   const costs = looks.map(costOf).filter((c) => c.from > 0);
   const fmt = (n: number) => `£${n.toFixed(2)}`;
@@ -35,6 +41,14 @@ export function editMoney(edit: Edit): string | undefined {
     return `${sized ? "from " : ""}${fmt(costs[0].from)} all in`;
   }
   return `from ${fmt(Math.min(...costs.map((c) => c.from)))}`;
+}
+
+/** What each separate buy in an edit costs at the least: one figure per look, or
+ *  a single figure for an edit that is one basket. */
+export function editTotals(edit: Edit): number[] {
+  const per = (looks: Edit["looks"]) => looks.map((l) => costOf(l).from).filter((t) => t > 0);
+  if (!edit.wholeTotal) return per(edit.looks);
+  return [per(edit.looks.filter((l) => !l.optional)).reduce((s, n) => s + n, 0)].filter((t) => t > 0);
 }
 
 /** "pieces from £3.95" becomes "Pieces from £3.95", for a line on its own. */

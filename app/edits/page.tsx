@@ -7,8 +7,9 @@ import Footer from "@/components/Footer";
 import Newsletter from "@/components/Newsletter";
 import EditFilters, { type EditSummary } from "@/components/EditFilters";
 import { publishedEdits } from "@/data/edits";
-import { costOf, getProduct } from "@/data/products";
+import { getProduct } from "@/data/products";
 import type { Edit } from "@/lib/types";
+import { editTotals } from "@/lib/social";
 import { JsonLd, collectionPage } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
@@ -22,7 +23,9 @@ export const metadata: Metadata = {
 function summarise(edit: Edit): EditSummary {
   // An outfit's figure is its total; a shortlist's is its cheapest option.
   // Both answer "what's the least this costs me", which is what the bands ask.
-  const totals = edit.looks.map((look) => costOf(look).from).filter((t) => t > 0);
+  const totals = editTotals(edit);
+  // Extras are not in the price on the card, so they are not in the count.
+  const main = edit.looks.filter((l) => !(edit.wholeTotal && l.optional));
 
   return {
     slug: edit.slug,
@@ -68,8 +71,8 @@ function summarise(edit: Edit): EditSummary {
     plannedFor: edit.plannedFor,
     low: totals.length ? Math.min(...totals) : 0,
     high: totals.length ? Math.max(...totals) : 0,
-    looks: edit.looks.length,
-    pieces: edit.looks.reduce((n, l) => n + l.productIds.length, 0),
+    looks: main.length,
+    pieces: main.reduce((n, l) => n + l.productIds.length, 0),
   };
 }
 

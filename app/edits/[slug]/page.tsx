@@ -144,6 +144,11 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
     ).values(),
   ];
 
+  // What the headline price covers: the extras are not in it.
+  const counted = edit.wholeTotal
+    ? new Set(edit.looks.filter((l) => !l.optional).flatMap((l) => l.productIds)).size
+    : pieces.length;
+
   const modified = edit.updated ?? edit.published;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -321,7 +326,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 href={`#${lookId(firstLook)}`}
                 className="font-display font-semibold text-[15px] px-6 py-2.5 rounded-pill bg-ink text-cream transition-transform hover:-translate-y-0.5"
               >
-                Shop the {pieces.length} pieces &darr;
+                Shop the {counted} pieces &darr;
               </a>
             )}
             {edit.ourList && (
@@ -651,6 +656,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
             });
             return {
               ...forList(p),
+              optional: edit.looks.find((l) => l.productIds.includes(p.id))?.optional,
               choice: choice?.name,
               others: choice?.ids
                 .slice(1)
