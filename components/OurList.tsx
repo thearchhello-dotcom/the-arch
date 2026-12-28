@@ -125,9 +125,8 @@ export default function OurList({
     save(ticked.includes(key) ? ticked.filter((k) => k !== key) : [...ticked, key], picks);
   }
 
-  /** Picking one means they want one, so it ticks the row as well. */
   function pick(row: ListRow, key: string) {
-    save(ticked.includes(row.key) ? ticked : [...ticked, row.key], { ...picks, [row.key]: key });
+    save(ticked, { ...picks, [row.key]: key });
   }
 
   const track = (method: string) =>
@@ -136,7 +135,7 @@ export default function OurList({
   async function copy() {
     track("copy_link");
     try {
-      await navigator.clipboard.writeText(`${message} ${linkFor(false)}`);
+      await navigator.clipboard.writeText(`${message}\n\n${linkFor(false)}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -165,7 +164,7 @@ export default function OurList({
         <p className="mt-2 text-ink-soft leading-relaxed">
           {sent
             ? "Someone has sent you their list. Tap a piece to buy it from the shop, then let them know which one you've got, because this page can't tell."
-            : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got some of it? Untick those, then send the rest to whoever keeps asking what to buy.`}
+            : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got it, or don't want it? Take it off, then send the rest to whoever keeps asking what to buy.`}
         </p>
         {/* A sent list opens here, below the page's own note on links, so the
             note has to come with it: it must be seen before the first link. */}
@@ -220,7 +219,7 @@ export default function OurList({
                           {details}
                         </label>
                       )}
-                      {(sent || choosing) && (
+                      {(sent || (choosing && on)) && (
                         <AffiliateLink
                           href={p.href}
                           retailer={p.retailer}
@@ -232,7 +231,8 @@ export default function OurList({
                         </AffiliateLink>
                       )}
                     </div>
-                    {choosing && (
+                    {/* Off the list means off the screen too: only the way back stays. */}
+                    {choosing && on && (
                       <fieldset className="mt-3 pl-9">
                         <legend className="sr-only">{row.choice}: pick one</legend>
                         <div className={`grid gap-2 ${options.length % 3 === 0 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`}>
@@ -264,6 +264,16 @@ export default function OurList({
                           ))}
                         </div>
                       </fieldset>
+                    )}
+                    {choosing && (
+                      <button
+                        type="button"
+                        onClick={() => toggle(row.key)}
+                        className="mt-1 ml-9 py-2 text-sm font-semibold text-ink-soft underline underline-offset-4 hover:text-terracotta"
+                      >
+                        {on ? "Take this off my list" : "Put it back"}
+                        <span className="sr-only">: {row.choice}</span>
+                      </button>
                     )}
                   </li>
                 );
@@ -300,7 +310,7 @@ export default function OurList({
           mine.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`${message} ${linkFor(true)}`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`${message}\n\n${linkFor(true)}`)}`}
                 target="_blank"
                 rel="noopener"
                 onClick={() => track("whatsapp")}
