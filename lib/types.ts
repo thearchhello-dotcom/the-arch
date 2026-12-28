@@ -211,6 +211,9 @@ export interface Edit {
    *  list starts on and the look's total counts; the rest are what could take
    *  its place, and belong in no look. Only the one picked counts in the list. */
   choices?: { name: string; ids: string[] }[];
+  /** With `ourList`: lets people print their list with a name on, for joining the
+   *  email list. These are the bits to tick off that the edit doesn't sell. */
+  printExtras?: string[];
 
   /** A discount or offer worth saying right under the title, such as a code from
    *  the shop. Shown in a highlighted strip. Say the rules plainly, never "up to"

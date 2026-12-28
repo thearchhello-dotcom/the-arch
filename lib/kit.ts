@@ -1,0 +1,35 @@
+import { site } from "@/lib/site";
+
+/**
+ * Sends an address to Kit, which emails the person to confirm it.
+ * `alreadyGot` is what they wrote in on a list to print. It goes in the custom
+ * field "already_got", which has to exist in Kit first (Subscribers, any
+ * subscriber, add a new field called "Already got") or Kit drops it.
+ * "elsewhere" means Kit has taken over the page for a quick are-you-human check.
+ */
+export async function joinList(email: string, alreadyGot = ""): Promise<"done" | "elsewhere" | "error"> {
+  const body = new FormData();
+  // Kit's form expects the field to be called email_address.
+  body.set("email_address", email);
+  if (alreadyGot) body.set("fields[already_got]", alreadyGot);
+  try {
+    const res = await fetch(site.newsletterEndpoint, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body,
+    });
+    if (!res.ok) return "error";
+    // Kit answers 200 even when it refuses an address, so read the verdict.
+    const result = await res.json();
+    if (result.status === "failed") return "error";
+    // "quarantined" means Kit wants a quick are-you-human check before it sends
+    // the confirmation email. Its own script shows that page; we send them to it.
+    if (result.status === "quarantined" && typeof result.url === "string") {
+      window.location.assign(result.url);
+      return "elsewhere";
+    }
+    return "done";
+  } catch {
+    return "error";
+  }
+}

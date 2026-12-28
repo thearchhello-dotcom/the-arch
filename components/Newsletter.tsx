@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { joinList } from "@/lib/kit";
 import { site } from "@/lib/site";
 
 /**
@@ -19,32 +20,11 @@ export default function Newsletter() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    // Kit's form expects the field to be called email_address.
-    const body = new FormData();
-    body.set("email_address", String(new FormData(form).get("email") ?? ""));
-
     setStatus("sending");
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body,
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      // Kit answers 200 even when it refuses an address, so read the verdict.
-      const result = await res.json();
-      if (result.status === "failed") throw new Error("rejected");
-      // "quarantined" means Kit wants a quick are-you-human check before it sends
-      // the confirmation email. Its own script shows that page; we send them to it.
-      if (result.status === "quarantined" && typeof result.url === "string") {
-        window.location.assign(result.url);
-        return;
-      }
-      setStatus("done");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
+    const result = await joinList(String(new FormData(form).get("email") ?? ""));
+    if (result === "elsewhere") return;
+    setStatus(result);
+    if (result === "done") form.reset();
   }
 
   return (

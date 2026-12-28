@@ -40,6 +40,7 @@ export const edits: Edit[] = [
     draft: true,
     plannedFor: "6 January 2027",
     ourList: true,
+    printExtras: ["nappies", "cotton wool or wipes", "barrier cream", "car seat and pram", "bottles and steriliser", "breast pads"],
     choices: [
       { name: "The basket", ids: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-sage-quilted-moses-basket", "mf-ne-seedling-print-moses-basket"] },
       { name: "The stand", ids: ["mp-ne-rocking-moses-basket-stand-white", "mp-ne-rocking-moses-basket-stand-mocha", "mp-ne-rocking-moses-basket-stand-cashmere"] },
