@@ -15,6 +15,8 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import EditNote from "@/components/EditNote";
 import ShareButtons from "@/components/ShareButtons";
+import OurList from "@/components/OurList";
+import { listKey } from "@/lib/listKey";
 import StickyShopBar from "@/components/StickyShopBar";
 import { deliveryCheckedAt, freeDelivery } from "@/lib/delivery";
 import { getEdit, publishedEdits } from "@/data/edits";
@@ -321,6 +323,11 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 Shop the {pieces.length} pieces &darr;
               </a>
             )}
+            {edit.ourList && (
+              <a href="#our-list" className="font-display font-semibold text-[15px] text-ink underline underline-offset-4 hover:text-terracotta">
+                Make it your list
+              </a>
+            )}
           </div>
         )}
         <p className="text-ink-soft leading-relaxed">{edit.description}</p>
@@ -619,6 +626,26 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           </section>
         );
       })}
+
+      {edit.ourList && (
+        <OurList
+          title={edit.title}
+          url={url}
+          slug={edit.slug}
+          offer={edit.offer}
+          pieces={pieces.map((p) => ({
+            key: listKey(p.id),
+            id: p.id,
+            name: p.name,
+            retailer: p.retailer,
+            price: priceOf(p),
+            sized: Boolean(p.priceTo && p.priceTo > priceOf(p)),
+            group: edit.looks.find((l) => l.productIds.includes(p.id))?.label ?? "",
+            href: affiliateHref(p, `list-${edit.slug}`),
+            image: site.showProductImages && canShowImage(p.retailer) ? p.imageUrl : undefined,
+          }))}
+        />
+      )}
 
       {boardSection("lg:hidden pt-6")}
 

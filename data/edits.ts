@@ -53,6 +53,7 @@ export const edits: Edit[] = [
     offer: "5% off the Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
     draft: true,
     plannedFor: "6 January 2027",
+    ourList: true,
     section: "nursery",
     season: "Winter 2026",
     boardImage: "/edits/hospital-bag-board-1.png",
