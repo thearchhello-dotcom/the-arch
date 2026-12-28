@@ -235,7 +235,7 @@ export default function OurList({
                     {choosing && (
                       <fieldset className="mt-3 pl-9">
                         <legend className="sr-only">{row.choice}: pick one</legend>
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className={`grid gap-2 ${options.length % 3 === 0 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`}>
                           {options.map((o) => (
                             <label key={o.key} className="cursor-pointer">
                               <input

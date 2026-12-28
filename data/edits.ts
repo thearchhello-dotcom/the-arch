@@ -41,7 +41,7 @@ export const edits: Edit[] = [
       { label: "For mum", title: "Hospital bag checklist for mum: £150.26 all in", description: "Ad: What I would pack for mum, added up: a gingham maternity suitcase with matching wash bag and snack bag, a star nursing nightie, nursing bras and lip balm. Plus a tick list of the bits you already have at home. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "hospital bag checklist, hospital bag for mum, maternity bag, mum to be, labour bag" },
       { label: "For baby", title: "Baby hospital bag checklist: £116.33 all in", description: "Ad: What I would pack for baby, added up: elephant print sleepsuits, a knitted cardigan, pom pom hat, gingham muslin swaddle, white blanket and milestone cards. Plus a tick list of the everyday bits. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "baby hospital bag, hospital bag checklist, newborn essentials, coming home outfit, newborn clothes" },
     ],
-    intro: "I started with the suitcase. It's gingham with a frill, and there's a wash bag, a snack bag and a muslin to match, so everything else followed from there. One bag for mum, one lot for baby, and each has its own total so you can shop just the half you need. Not everyone wants green gingham, so most things come with a choice of three. Pick yours in the list and the total changes with you. The tick list on each board is for the bits you'll pick up at the supermarket or already have. Your own midwife or hospital may have a list too, so check that first.",
+    intro: "I started with the suitcase. It's gingham with a frill, and there's a wash bag, a snack bag and a muslin to match, so everything else followed from there. One bag for mum, one lot for baby, and each has its own total so you can shop just the half you need. Not everyone wants green gingham, so most things come with a choice. Pick yours in the list and the total changes with you. The tick list on each board is for the bits you'll pick up at the supermarket or already have. Your own midwife or hospital may have a list too, so check that first.",
     note: "Prices checked on 28 December. Tiny sizes sell out quickly, so check yours is there before you order. I'd pack the sleepsuits in two sizes if I could, because you never know.",
     pieceNotes: {
       "mf-hb-maternity-suitcase-matcha": "The piece I started with. Everything else is matched to it.",
@@ -62,7 +62,7 @@ export const edits: Edit[] = [
       { name: "The hat", ids: ["mp-hb-pom-pom-hat-oatmeal", "mp-hb-white-hat-mitts", "mp-hb-pom-pom-hat-pink"] },
       { name: "The cardigan", ids: ["mp-hb-white-cable-cardigan", "mp-hb-oatmeal-cardigan", "mp-hb-flower-cardigan"] },
       { name: "The muslin", ids: ["mf-hb-muslin-swaddle-matcha", "mf-hb-teddy-muslins-2pk", "mf-hb-swaddle-pink-flowers"] },
-      { name: "The blanket", ids: ["mf-hb-knitted-blanket-white", "mf-hb-knitted-blanket-caramel", "mf-hb-knitted-blanket-lilac"] },
+      { name: "The blanket", ids: ["mf-hb-knitted-blanket-white", "mp-hb-blanket-berry-frill", "mp-hb-blanket-mustard-moon", "mp-hb-blanket-safari-sage"] },
       { name: "For the first year", ids: ["sb-hb-milestone-cards-bunny", "sb-hb-first-year-book-bunny", "mf-hb-storybook-cards"] },
     ],
     section: "nursery",
@@ -73,7 +73,7 @@ export const edits: Edit[] = [
     shareImage: "/edits/hospital-bag-share.png",
     palette: ["#546A68", "#E2E8E5", "#DE8468", "#F7F1E3"],
     description:
-      "What I'd pack for the hospital, for mum and for baby, in soft green gingham and white knits. Twelve pieces, £266.59 for everything, with three choices for most of it and a tick list for the bits you already have.",
+      "What I'd pack for the hospital, for mum and for baby, in soft green gingham and white knits. Twelve pieces, £266.59 for everything, with a choice for most of it and a tick list for the bits you already have.",
     looks: [
       { label: "For mum", noun: "bag", productIds: ["mf-hb-maternity-suitcase-matcha", "mf-hb-toiletry-bag-matcha", "mf-hb-thermal-bag-matcha", "mp-hb-star-nursing-nightgown", "mp-hb-lace-nursing-bra-2pk", "mp-hb-lip-service-balm"] },
       { label: "For baby", noun: "bag", productIds: ["mp-hb-elephant-sleepsuits-3pk", "mp-hb-pom-pom-hat-oatmeal", "mf-hb-muslin-swaddle-matcha", "mp-hb-white-cable-cardigan", "mf-hb-knitted-blanket-white", "sb-hb-milestone-cards-bunny"] },
