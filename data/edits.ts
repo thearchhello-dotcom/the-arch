@@ -61,7 +61,7 @@ export const edits: Edit[] = [
       { name: "The sleepsuits", ids: ["mp-hb-elephant-sleepsuits-3pk", "mp-hb-duck-set-5pc", "mp-hb-worth-the-wait-set-5pc"] },
       { name: "The hat", ids: ["mp-hb-pom-pom-hat-oatmeal", "mp-hb-white-hat-mitts", "mp-hb-pom-pom-hat-pink"] },
       { name: "The cardigan", ids: ["mp-hb-white-cable-cardigan", "mp-hb-oatmeal-cardigan", "mp-hb-flower-cardigan"] },
-      { name: "The muslin", ids: ["mf-hb-muslin-swaddle-matcha", "mf-hb-teddy-muslins-2pk", "mf-hb-swaddle-pink-flowers", "mf-hb-moon-washcloths-3pk"] },
+      { name: "The muslin", ids: ["mf-hb-muslin-swaddle-matcha", "mf-hb-moon-washcloths-3pk", "mf-hb-rainbow-muslins-3pk", "mf-hb-flower-muslins-3pk"] },
       { name: "The blanket", ids: ["mf-hb-knitted-blanket-white", "mp-hb-blanket-berry-frill", "mp-hb-blanket-mustard-moon", "mp-hb-blanket-safari-sage"] },
       { name: "For the first year", ids: ["sb-hb-milestone-cards-bunny", "sb-hb-first-year-book-bunny", "mf-hb-storybook-cards"] },
     ],
