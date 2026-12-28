@@ -34,8 +34,8 @@ export type Hub = {
   noun?: string;
   /** Sits in the main menu beside Edits, rather than with the categories. */
   mainMenu?: boolean;
-  /** Cards show the total for the whole edit, not its cheapest look. */
-  wholeListTotal?: boolean;
+  /** Cards show the first board (the list itself) rather than the edit's card image. */
+  boardCards?: boolean;
 };
 
 const allHubs: Hub[] = [
@@ -52,7 +52,7 @@ const allHubs: Hub[] = [
     editSlugs: ["newborn-essentials", "hospital-bag"],
     noun: "checklist",
     mainMenu: true,
-    wholeListTotal: true,
+    boardCards: true,
   },
   {
     slug: "nursery",
