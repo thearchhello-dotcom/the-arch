@@ -1,3 +1,4 @@
+import { SEND_ALREADY_GOT } from "@/lib/kit";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -48,13 +49,16 @@ export default function PrivacyPage() {
         <p>
           If you ask to print your own list, your picks are kept in your browser on that phone or
           computer so the list is there when you open the email. Any name or date you type on it stays
-          on the page and isn&apos;t sent to me. Clearing your browser&apos;s data removes the list.
+          on the page and isn&apos;t sent to me.{" "}
+          {!SEND_ALREADY_GOT && <>Nor is anything you write in as already got. </>} Clearing your browser&apos;s data removes the list.
         </p>
-        <p>
-          If you write in something you&apos;ve already got, that is sent with your email address and
-          stored with Kit, so I can see what parents are choosing and plan the next edit. It&apos;s
-          optional, and you can email me to have it deleted.
-        </p>
+        {SEND_ALREADY_GOT && (
+          <p>
+            If you write in something you&apos;ve already got, that is sent with your email address and
+            stored with Kit, so I can see what parents are choosing and plan the next edit. It&apos;s
+            optional, and you can email me to have it deleted.
+          </p>
+        )}
         <h3>Hosting and server logs</h3>
         <p>
           Like every website, the host records basic technical information when a page is served

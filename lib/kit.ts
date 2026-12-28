@@ -1,6 +1,14 @@
 import { site } from "@/lib/site";
 
 /**
+ * Off until Gemma has checked the data protection side (asked 28 December 2026).
+ * While it is off, what people write in as "already got" prints on their own
+ * list and goes nowhere else. Turning it on sends it to Kit with their email and
+ * brings back the note by the sign-up button and the privacy page paragraph.
+ */
+export const SEND_ALREADY_GOT = false;
+
+/**
  * Sends an address to Kit, which emails the person to confirm it.
  * `alreadyGot` is what they wrote in on a list to print. It goes in the custom
  * field "already_got", which has to exist in Kit first (Subscribers, any
@@ -11,7 +19,7 @@ export async function joinList(email: string, alreadyGot = ""): Promise<"done" |
   const body = new FormData();
   // Kit's form expects the field to be called email_address.
   body.set("email_address", email);
-  if (alreadyGot) body.set("fields[already_got]", alreadyGot);
+  if (SEND_ALREADY_GOT && alreadyGot) body.set("fields[already_got]", alreadyGot);
   try {
     const res = await fetch(site.newsletterEndpoint, {
       method: "POST",

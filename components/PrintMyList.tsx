@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { joinList } from "@/lib/kit";
+import { joinList, SEND_ALREADY_GOT } from "@/lib/kit";
 import { saveList, type SavedList } from "@/lib/myList";
 import { site } from "@/lib/site";
 
@@ -29,7 +29,7 @@ export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; 
         and it&apos;s yours, free. I&apos;ll also let you know when there&apos;s a new edit, and you can
         leave whenever you like.
       </p>
-      {wroteIn && status !== "done" && (
+      {SEND_ALREADY_GOT && wroteIn && status !== "done" && (
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           What you&apos;ve written in as already got comes to me with your email. It helps me choose what
           to put in the next edit. Rather not? Clear the box first.
