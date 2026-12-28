@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import AffiliateLink from "@/components/AffiliateLink";
 import DisclosureNote from "@/components/DisclosureNote";
+import { freeDelivery } from "@/lib/delivery";
 import { socialUrl } from "@/lib/socialLinks";
 
 /**
@@ -20,6 +21,11 @@ import { socialUrl } from "@/lib/socialLinks";
  *
  * Where the edit offers a choice (three wash bags, say), the row shows them all
  * and holds one. Only the one picked counts in the total or goes in the link.
+ *
+ * One shop at a time: the shop buttons show only what that shop sells, with its
+ * own total and how far off free delivery it is. Where the piece picked comes
+ * from somewhere else, that shop's version stands in for it. It is only a look:
+ * the full list keeps its own picks unless they press "Swap these in".
  *
  * It cannot know what has been bought, and says so on a list that was sent.
  */
@@ -68,6 +74,7 @@ export default function OurList({
   const [ticked, setTicked] = useState<string[]>(() => pieces.map((p) => p.key));
   const [picks, setPicks] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [shop, setShop] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [canShare, setCanShare] = useState(false);
   const box = useRef<HTMLElement>(null);
@@ -91,6 +98,7 @@ export default function OurList({
       if (m[1] === "list" && on.length === 0) return;
       setTicked(on);
       setPicks(picked);
+      setShop(null);
       setSent(m[1] === "list");
       if (m[1] === "list") requestAnimationFrame(() => box.current?.scrollIntoView());
     };
@@ -100,16 +108,33 @@ export default function OurList({
   }, [pieces]);
 
   const chosen = (row: ListRow, from = picks) => optionsOf(row).find((o) => o.key === from[row.key]) ?? row;
-  const rows = pieces.filter((p) => ticked.includes(p.key));
-  const mine = rows.map((row) => chosen(row));
+  // What a row could be right now: one piece on a sent list, every option on
+  // their own, and only the options that shop sells while looking at one shop.
+  const could = (row: ListRow) => (sent ? [chosen(row)] : optionsOf(row));
+  const inView = (row: ListRow) => could(row).filter((o) => !shop || o.retailer === shop);
+  const current = (row: ListRow) => {
+    const p = chosen(row);
+    return shop && p.retailer !== shop ? (inView(row)[0] ?? p) : p;
+  };
+  const onList = pieces.filter((p) => ticked.includes(p.key));
+  const visible = pieces.filter((row) => inView(row).length > 0);
+  const rows = visible.filter((p) => ticked.includes(p.key));
+  const mine = rows.map(current);
+  const shops = [...new Set(pieces.flatMap((row) => could(row).map((o) => o.retailer)))]
+    .map((name) => ({ name, count: onList.filter((row) => could(row).some((o) => o.retailer === name)).length }))
+    .filter((s) => s.count > 0 || s.name === shop)
+    .sort((a, b) => b.count - a.count);
+  const elsewhere = onList.length - rows.length;
+  const swaps = rows.some((row) => current(row).key !== chosen(row).key);
   const total = mine.reduce((s, p) => s + p.price, 0);
+  const delivery = shop ? freeDelivery[shop] : undefined;
   const money = `${mine.some((p) => p.sized) ? "from " : ""}${pounds(total)}`;
   const count = `${mine.length} piece${mine.length === 1 ? "" : "s"}`;
-  const shown = sent ? rows : pieces;
+  const shown = sent ? rows : visible;
   const groups = [...new Set(shown.map((p) => p.group))];
 
   const listHash = `#list=${mine.map((p) => p.key).join(".")}`;
-  const message = `Here's what we still need from ${title}: ${count}, ${money} all in.`;
+  const message = `Here's what we still need from ${title}: ${count}${shop ? ` at ${shop}` : ""}, ${money} all in.`;
   const linkFor = (whatsapp: boolean) => (whatsapp ? socialUrl(url, "whatsapp", "list") : url) + listHash;
 
   function save(on: string[], picked: Record<string, string>) {
@@ -170,18 +195,40 @@ export default function OurList({
             note has to come with it: it must be seen before the first link. */}
         {sent && <DisclosureNote compact className="mt-3" />}
 
+        {shops.length > 1 && (
+          <div className="mt-5">
+            <p className="text-sm text-ink-soft">See one shop at a time, to save on delivery.</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[{ name: null, count: onList.length }, ...shops].map((s) => (
+                <button
+                  key={s.name ?? "all"}
+                  type="button"
+                  aria-pressed={shop === s.name}
+                  onClick={() => setShop(s.name)}
+                  className={`rounded-pill border px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    shop === s.name ? "border-ink bg-ink text-cream" : "border-line bg-card text-ink hover:border-terracotta"
+                  }`}
+                >
+                  {s.name ?? "All shops"} <span className="font-normal opacity-75">{s.count}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {groups.map((group) => (
           <div key={group} className="mt-5">
             <h3 className="font-body font-bold text-xs tracking-widest uppercase text-ink-soft">{group}</h3>
             <ul className="mt-2 rounded-[20px] bg-card divide-y divide-line">
               {shown.filter((p) => p.group === group).map((row) => {
                 const on = ticked.includes(row.key);
-                const p = chosen(row);
-                const options = optionsOf(row);
-                const choosing = !sent && options.length > 1;
+                const p = current(row);
+                const options = inView(row);
+                const choosing = !sent && optionsOf(row).length > 1;
+                const tiles = choosing && options.length > 1;
                 const details = (
                   <>
-                    {p.image && !choosing && (
+                    {p.image && !tiles && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={p.image}
@@ -198,7 +245,8 @@ export default function OurList({
                       </span>
                       <span className="block mt-0.5 text-sm text-ink-soft">
                         {p.sized ? "from " : ""}
-                        {pounds(p.price)} &middot; {p.retailer}
+                        {pounds(p.price)}
+                        {!shop && <> &middot; {p.retailer}</>}
                       </span>
                     </span>
                   </>
@@ -219,7 +267,7 @@ export default function OurList({
                           {details}
                         </label>
                       )}
-                      {(sent || (choosing && on)) && (
+                      {(sent || (on && (choosing || shop))) && (
                         <AffiliateLink
                           href={p.href}
                           retailer={p.retailer}
@@ -232,7 +280,7 @@ export default function OurList({
                       )}
                     </div>
                     {/* Off the list means off the screen too: only the way back stays. */}
-                    {choosing && on && (
+                    {tiles && on && (
                       <fieldset className="mt-3 pl-9">
                         <legend className="sr-only">{row.choice}: pick one</legend>
                         <div className={`grid gap-2 ${options.length % 3 === 0 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`}>
@@ -285,12 +333,41 @@ export default function OurList({
         <div aria-live="polite" className="mt-5 bg-ink text-card rounded-[22px] px-6 py-4 flex items-center justify-between gap-3">
           <span className="flex flex-col">
             <span className="font-body font-bold text-[11px] tracking-widest uppercase opacity-70">
-              {mine.length === 0 ? "All done" : sent ? "The whole list" : "Still to get"}
+              {mine.length === 0 ? "All done" : shop ? `At ${shop}` : sent ? "The whole list" : "Still to get"}
             </span>
             <span className="text-sm opacity-80">{mine.length === 0 ? "You've got the lot" : count}</span>
           </span>
           <span className="font-display text-3xl font-semibold">{money}</span>
         </div>
+        {shop && (
+          <div className="mt-3 text-sm leading-relaxed text-ink">
+            {delivery && mine.length > 0 && (
+              <p>
+                {total >= delivery.over
+                  ? `That's enough for free delivery, which starts at £${delivery.over}`
+                  : `${pounds(delivery.over - total)} more gets free delivery, which starts at £${delivery.over}`}
+                {delivery.note ? ` (${delivery.note}).` : "."}
+              </p>
+            )}
+            {elsewhere > 0 && (
+              <p>
+                {elsewhere === 1 ? "1 thing" : `${elsewhere} things`} on the list {elsewhere === 1 ? "isn't" : "aren't"} at {shop}.
+              </p>
+            )}
+            {!sent && swaps && (
+              <button
+                type="button"
+                onClick={() => {
+                  save(ticked, { ...picks, ...Object.fromEntries(rows.map((row) => [row.key, current(row).key])) });
+                  setShop(null);
+                }}
+                className={`mt-3 ${quiet}`}
+              >
+                Swap these into my full list
+              </button>
+            )}
+          </div>
+        )}
 
         {sent ? (
           <>
@@ -299,6 +376,7 @@ export default function OurList({
               type="button"
               onClick={() => {
                 setSent(false);
+                setShop(null);
                 save(pieces.map((p) => p.key), {});
               }}
               className={`mt-4 ${quiet}`}
