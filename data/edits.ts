@@ -40,6 +40,9 @@ export const edits: Edit[] = [
     draft: true,
     plannedFor: "6 January 2027",
     ourList: true,
+    pieceNotes: {
+      "mp-ne-angelcare-bath-support-grey": "This is the one I used with my boys.",
+    },
     printExtras: ["nappies", "cotton wool or wipes", "barrier cream", "car seat and pram", "bottles and steriliser", "breast pads"],
     choices: [
       { name: "The basket", ids: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-sage-quilted-moses-basket", "mf-ne-seedling-print-moses-basket"] },
@@ -55,7 +58,7 @@ export const edits: Edit[] = [
       { name: "The changing mat", ids: ["mf-ne-baby-changing-mat-mr-goose", "mf-ne-baby-changing-mat-sage-gingham", "mf-ne-cushion-changing-mat-sweet-pea"] },
       { name: "The nappy caddy", ids: ["mf-ne-gingham-nappy-caddy-beige", "sb-ne-nappy-caddy-little-farm", "tb-ne-nappy-caddy-little-flowers"] },
       { name: "The muslins", ids: ["mp-ne-large-muslin-squares-duckling", "sb-ne-muslin-squares-forest-treasures-and-sage", "sb-ne-muslin-squares-pure-blossom"] },
-      { name: "The baby bath", ids: ["mp-ne-shnuggle-baby-bath-cookies-and-cream", "tb-ne-nati-baby-bath-sage", "tb-ne-nati-baby-bath-shell-pink"] },
+      { name: "The baby bath or support", ids: ["mp-ne-angelcare-bath-support-grey", "tb-ne-nati-baby-bath-sage", "tb-ne-nati-baby-bath-shell-pink", "mp-ne-shnuggle-baby-bath-cookies-and-cream"] },
       { name: "The hooded towel", ids: ["mp-ne-hooded-towel-bear", "mp-ne-hooded-towel-dinosaur", "mp-ne-hooded-towel-seedling", "mp-ne-hooded-towel-duck", "mp-ne-hooded-towel-pink-bunny"] },
       { name: "The washing bits", ids: ["mf-ne-washcloths-almond", "mf-ne-bath-mitt-riverbank", "tb-ne-mouse-wash-mitt"] },
       { name: "The changing bag", ids: ["mp-ne-luxe-minimalist-backpack-russett", "mp-ne-changing-backpack-forest-green", "mf-ne-changing-bag-cherry-flowers"] },
@@ -68,13 +71,13 @@ export const edits: Edit[] = [
     moreBoards: ["/edits/newborn-essentials-board-2.png", "/edits/newborn-essentials-board-3.png", "/edits/newborn-essentials-board-4.png", "/edits/newborn-essentials-board-5.png", "/edits/newborn-essentials-board-6.png", "/edits/newborn-essentials-board-7.png", "/edits/newborn-essentials-board-8.png", "/edits/newborn-essentials-board-9.png", "/edits/newborn-essentials-board-10.png", "/edits/newborn-essentials-board-11.png"],
     palette: ["#546A68", "#E2E8E5", "#DE8468", "#F7F1E3"],
     description:
-      "A tick list of everything to start out with, and three choices for nearly all of it. Twenty pieces, £514.62 for the lot in soft neutrals.",
+      "A tick list of everything to start out with, and three choices for nearly all of it. Twenty pieces, £514.66 for the lot in soft neutrals.",
     looks: [
       { label: "Sleep", noun: "set", productIds: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-rocking-moses-basket-stand-white", "mp-ne-moses-basket-mattress", "mp-ne-moses-basket-fitted-sheets-cream"] },
       { label: "First clothes", noun: "set", productIds: ["mp-ne-elephant-print-sleepsuits", "mp-ne-white-long-sleeved-bodysuits", "ff-ne-bear-roll-top-socks"] },
       { label: "Cosy bits", noun: "set", productIds: ["tt-ne-grobag-swaddle-bag-oatmeal-star", "mp-ne-v-hush-lite-sound-machine", "mf-ne-knitted-blanket-rainbow-bobble", "mf-ne-dummies-moonlight-cream"] },
       { label: "Changing", noun: "set", productIds: ["mf-ne-baby-changing-mat-mr-goose", "mf-ne-gingham-nappy-caddy-beige", "mp-ne-large-muslin-squares-duckling"] },
-      { label: "Bath", noun: "set", productIds: ["mp-ne-shnuggle-baby-bath-cookies-and-cream", "mp-ne-hooded-towel-bear", "mf-ne-washcloths-almond"] },
+      { label: "Bath", noun: "set", productIds: ["mp-ne-angelcare-bath-support-grey", "mp-ne-hooded-towel-bear", "mf-ne-washcloths-almond"] },
       { label: "Going out", noun: "set", productIds: ["mp-ne-luxe-minimalist-backpack-russett", "mf-ne-travel-changing-mat-goose", "mf-ne-goose-cuddle-cloth"] },
     ],
   },
