@@ -58,7 +58,7 @@ export const edits: Edit[] = [
       { name: "The changing mat", ids: ["mf-ne-baby-changing-mat-mr-goose", "mf-ne-baby-changing-mat-sage-gingham", "mf-ne-cushion-changing-mat-sweet-pea"] },
       { name: "The nappy caddy", ids: ["mf-ne-gingham-nappy-caddy-beige", "sb-ne-nappy-caddy-little-farm", "tb-ne-nappy-caddy-little-flowers"] },
       { name: "The muslins", ids: ["mp-ne-large-muslin-squares-duckling", "sb-ne-muslin-squares-forest-treasures-and-sage", "sb-ne-muslin-squares-pure-blossom"] },
-      { name: "The baby bath or support", ids: ["mp-ne-angelcare-bath-support-grey", "tb-ne-nati-baby-bath-sage", "tb-ne-nati-baby-bath-shell-pink", "mp-ne-shnuggle-baby-bath-cookies-and-cream"] },
+      { name: "The baby bath or support", ids: ["mp-ne-angelcare-bath-support-grey", "tb-ne-nati-baby-bath-sage", "mp-ne-shnuggle-newborn-baby-bath-taupe", "tb-ne-nati-baby-bath-shell-pink", "mp-ne-shnuggle-baby-bath-cookies-and-cream"] },
       { name: "The hooded towel", ids: ["mp-ne-hooded-towel-bear", "mp-ne-hooded-towel-dinosaur", "mp-ne-hooded-towel-seedling", "mp-ne-hooded-towel-duck", "mp-ne-hooded-towel-pink-bunny"] },
       { name: "The washing bits", ids: ["mf-ne-washcloths-almond", "mf-ne-bath-mitt-riverbank", "tb-ne-mouse-wash-mitt"] },
       { name: "The changing bag", ids: ["mp-ne-luxe-minimalist-backpack-russett", "mp-ne-changing-backpack-forest-green", "mf-ne-changing-bag-cherry-flowers"] },
