@@ -206,6 +206,11 @@ export interface Edit {
    *  the total follows, send the rest to family. For edits people buy as a set
    *  over time (hospital bag, newborn, nursery), not for a single outfit. */
   ourList?: boolean;
+  /** With `ourList`: things that come with a choice. `name` is what is being
+   *  chosen ("The wash bag"). The first id is the piece in the look, which the
+   *  list starts on and the look's total counts; the rest are what could take
+   *  its place, and belong in no look. Only the one picked counts in the list. */
+  choices?: { name: string; ids: string[] }[];
 
   /** A discount or offer worth saying right under the title, such as a code from
    *  the shop. Shown in a highlighted strip. Say the rules plainly, never "up to"

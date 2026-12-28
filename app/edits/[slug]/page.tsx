@@ -24,6 +24,7 @@ import { site } from "@/lib/site";
 import { pinCopy } from "@/lib/pinCopy";
 import { capitalise, editMoney, editShareTitle } from "@/lib/social";
 import { costOf, getProduct, priceOf } from "@/data/products";
+import type { Product } from "@/lib/types";
 
 /** "Baby Girl" becomes "baby-girl": the address of that look on the page. */
 function lookId(label: string): string {
@@ -633,17 +634,30 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           url={url}
           slug={edit.slug}
           offer={edit.offer}
-          pieces={pieces.map((p) => ({
-            key: listKey(p.id),
-            id: p.id,
-            name: p.name,
-            retailer: p.retailer,
-            price: priceOf(p),
-            sized: Boolean(p.priceTo && p.priceTo > priceOf(p)),
-            group: edit.looks.find((l) => l.productIds.includes(p.id))?.label ?? "",
-            href: affiliateHref(p, `list-${edit.slug}`),
-            image: site.showProductImages && canShowImage(p.retailer) ? p.imageUrl : undefined,
-          }))}
+          pieces={pieces.map((p) => {
+            const choice = edit.choices?.find((c) => c.ids[0] === p.id);
+            const group = edit.looks.find((l) => l.productIds.includes(p.id))?.label ?? "";
+            const forList = (x: Product) => ({
+              key: listKey(x.id),
+              id: x.id,
+              name: x.name,
+              retailer: x.retailer,
+              price: priceOf(x),
+              sized: Boolean(x.priceTo && x.priceTo > priceOf(x)),
+              group,
+              href: affiliateHref(x, `list-${edit.slug}`),
+              image: site.showProductImages && canShowImage(x.retailer) ? x.imageUrl : undefined,
+            });
+            return {
+              ...forList(p),
+              choice: choice?.name,
+              others: choice?.ids
+                .slice(1)
+                .map(getProduct)
+                .filter((x): x is Product => Boolean(x))
+                .map(forList),
+            };
+          })}
         />
       )}
 
