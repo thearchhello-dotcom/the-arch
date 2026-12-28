@@ -41,6 +41,7 @@ export const edits: Edit[] = [
     plannedFor: "6 January 2027",
     ourList: true,
     pieceNotes: {
+      "mp-ne-bear-print-sleepsuit": "I like the ones with feet in at first.",
       "mp-ne-angelcare-bath-support-grey": "This is the one I used with my boys.",
       "mp-ne-aquascale-digital-baby-bath-white": "The thermometer and the scales are built in.",
     },
@@ -49,7 +50,7 @@ export const edits: Edit[] = [
       { name: "The basket", ids: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-sage-quilted-moses-basket", "mf-ne-seedling-print-moses-basket"] },
       { name: "The stand", ids: ["mp-ne-rocking-moses-basket-stand-white", "mp-ne-rocking-moses-basket-stand-mocha", "mp-ne-rocking-moses-basket-stand-cashmere"] },
       { name: "The spare sheets", ids: ["mp-ne-moses-basket-fitted-sheets-cream", "mp-ne-moses-basket-sheets-leaf-print", "mp-ne-moses-basket-sheets-truffle"] },
-      { name: "The sleepsuits", ids: ["mp-ne-elephant-print-sleepsuits", "mp-ne-clover-print-all-in-one", "mp-ne-watercolour-daisy-sleepsuit"] },
+      { name: "The sleepsuits", ids: ["mp-ne-bear-print-sleepsuit", "mp-ne-clover-print-all-in-one", "mp-ne-embroidered-flower-sleepsuit", "mp-ne-acorn-print-zip-sleepsuit", "mp-ne-elephant-print-sleepsuits", "mp-ne-watercolour-daisy-sleepsuit"] },
       { name: "The vests", ids: ["mp-ne-white-long-sleeved-bodysuits", "mp-ne-white-sleeveless-bodysuits", "mp-ne-white-short-sleeved-bodysuits"] },
       { name: "The socks", ids: ["ff-ne-bear-roll-top-socks", "ff-ne-white-ribbed-roll-top-socks", "nx-ne-white-lace-baby-socks"] },
       { name: "The swaddle bag", ids: ["tt-ne-grobag-swaddle-bag-oatmeal-star", "tt-ne-grobag-swaddle-bag-woodland", "tt-ne-grobag-swaddle-bag-blush"] },
@@ -72,10 +73,10 @@ export const edits: Edit[] = [
     moreBoards: ["/edits/newborn-essentials-board-2.png", "/edits/newborn-essentials-board-3.png", "/edits/newborn-essentials-board-4.png", "/edits/newborn-essentials-board-5.png", "/edits/newborn-essentials-board-6.png", "/edits/newborn-essentials-board-7.png", "/edits/newborn-essentials-board-8.png", "/edits/newborn-essentials-board-9.png", "/edits/newborn-essentials-board-10.png", "/edits/newborn-essentials-board-11.png"],
     palette: ["#546A68", "#E2E8E5", "#DE8468", "#F7F1E3"],
     description:
-      "A tick list of everything to start out with, and three choices for nearly all of it. Twenty pieces, £514.66 for the lot in soft neutrals.",
+      "A tick list of everything to start out with, and three choices for nearly all of it. Twenty pieces, £511.86 for the lot in soft neutrals.",
     looks: [
       { label: "Sleep", noun: "set", productIds: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-rocking-moses-basket-stand-white", "mp-ne-moses-basket-mattress", "mp-ne-moses-basket-fitted-sheets-cream"] },
-      { label: "First clothes", noun: "set", productIds: ["mp-ne-elephant-print-sleepsuits", "mp-ne-white-long-sleeved-bodysuits", "ff-ne-bear-roll-top-socks"] },
+      { label: "First clothes", noun: "set", productIds: ["mp-ne-bear-print-sleepsuit", "mp-ne-white-long-sleeved-bodysuits", "ff-ne-bear-roll-top-socks"] },
       { label: "Cosy bits", noun: "set", productIds: ["tt-ne-grobag-swaddle-bag-oatmeal-star", "mp-ne-v-hush-lite-sound-machine", "mf-ne-knitted-blanket-rainbow-bobble", "mf-ne-dummies-moonlight-cream"] },
       { label: "Changing", noun: "set", productIds: ["mf-ne-baby-changing-mat-mr-goose", "mf-ne-gingham-nappy-caddy-beige", "mp-ne-large-muslin-squares-duckling"] },
       { label: "Bath", noun: "set", productIds: ["mp-ne-angelcare-bath-support-grey", "mp-ne-hooded-towel-bear", "mf-ne-washcloths-almond"] },
