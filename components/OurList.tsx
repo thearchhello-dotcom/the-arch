@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import AffiliateLink from "@/components/AffiliateLink";
 import DisclosureNote from "@/components/DisclosureNote";
+import PrintMyList from "@/components/PrintMyList";
 import { socialUrl } from "@/lib/socialLinks";
 
 /**
@@ -55,6 +56,7 @@ export default function OurList({
   url,
   slug,
   offer,
+  extras,
 }: {
   pieces: ListRow[];
   title: string;
@@ -62,11 +64,16 @@ export default function OurList({
   url: string;
   slug: string;
   offer?: string;
+  /** Set on edits whose list can be printed with a name on (PrintMyList.tsx). */
+  extras?: string[];
 }) {
   // Which rows are ticked, and which option each holds when it isn't the first.
   // Both go by the row's own key, so unticking a row remembers what was picked.
   const [ticked, setTicked] = useState<string[]>(() => pieces.map((p) => p.key));
   const [picks, setPicks] = useState<Record<string, string>>({});
+  // What they already have, in their own words. Only asked where the list can be
+  // printed, and only sent on if they sign up (PrintMyList.tsx).
+  const [got, setGot] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   const [canShare, setCanShare] = useState(false);
@@ -121,12 +128,26 @@ export default function OurList({
     window.history.replaceState(null, "", pathname + search + (untouched ? "" : `#my=${keys.join(".")}`));
   }
 
+  // Which pieces parents pick and take off, counted only for people who accepted
+  // analytics cookies. Never what they typed.
+  function countIt(event: string, row: ListRow, product: string) {
+    try {
+      if (localStorage.getItem("ta-cookie-consent") !== "accepted") return;
+    } catch {
+      return;
+    }
+    window.gtag?.("event", event, { item_id: slug, list_thing: row.choice ?? row.name, product_id: product });
+  }
+
   function toggle(key: string) {
+    const row = pieces.find((p) => p.key === key);
+    if (row && ticked.includes(key)) countIt("list_take_off", row, chosen(row).id);
     save(ticked.includes(key) ? ticked.filter((k) => k !== key) : [...ticked, key], picks);
   }
 
   function pick(row: ListRow, key: string) {
     save(ticked, { ...picks, [row.key]: key });
+    countIt("list_pick", row, optionsOf(row).find((o) => o.key === key)?.id ?? row.id);
   }
 
   const track = (method: string) =>
@@ -275,6 +296,18 @@ export default function OurList({
                         <span className="sr-only">: {row.choice}</span>
                       </button>
                     )}
+                    {!sent && extras && !on && (
+                      <label className="mt-1 mb-1 block pl-9 text-sm text-ink-soft">
+                        Already got one? What did you go for?
+                        <input
+                          value={got[row.key] ?? ""}
+                          maxLength={40}
+                          onChange={(e) => setGot({ ...got, [row.key]: e.target.value })}
+                          placeholder="Brand or shop, if you like"
+                          className="mt-1.5 w-full rounded-pill border border-line bg-cream px-4 py-2.5 text-base text-ink placeholder:text-ink-faint focus:border-terracotta focus:outline-none"
+                        />
+                      </label>
+                    )}
                   </li>
                 );
               })}
@@ -329,6 +362,21 @@ export default function OurList({
               )}
             </div>
           )
+        )}
+        {!sent && extras && mine.length > 0 && (
+          <PrintMyList
+            wroteIn={pieces.some((p) => !ticked.includes(p.key) && got[p.key]?.trim())}
+            list={() => ({
+              title,
+              date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
+              rows: mine.map(({ group, name, retailer, price, sized }) => ({ group, name, retailer, price, sized })),
+              off: pieces.filter((p) => !ticked.includes(p.key) && !got[p.key]?.trim()).map((p) => p.choice ?? p.name),
+              got: pieces
+                .filter((p) => !ticked.includes(p.key) && got[p.key]?.trim())
+                .map((p) => ({ thing: p.choice ?? p.name, what: got[p.key].trim() })),
+              extras,
+            })}
+          />
         )}
       </div>
     </section>

@@ -634,6 +634,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           url={url}
           slug={edit.slug}
           offer={edit.offer}
+          extras={edit.printExtras}
           pieces={pieces.map((p) => {
             const choice = edit.choices?.find((c) => c.ids[0] === p.id);
             const group = edit.looks.find((l) => l.productIds.includes(p.id))?.label ?? "";
