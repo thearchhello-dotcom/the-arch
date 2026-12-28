@@ -9,15 +9,16 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import { Doodle, DoodleUnderline } from "@/components/Doodles";
 import { publishedEdits } from "@/data/edits";
-import { getProduct } from "@/data/products";
+import { costOf, getProduct } from "@/data/products";
 import { codeLineForPieces } from "@/lib/discounts";
 import { getHub, hubs } from "@/lib/hubs";
 import { popFor } from "@/lib/pops";
 import { capitalise, editMoney } from "@/lib/social";
+import type { Edit } from "@/lib/types";
 import { JsonLd, collectionPage } from "@/lib/structuredData";
 
 /**
- * A category page (/nursery, /baby, /toddler, /christmas, /halloween): every
+ * A category page (/nursery, /baby, /toddler, /christmas, /halloween, /checklists): every
  * published edit on that subject, newest first. The pages and their wording
  * live in lib/hubs.ts.
  */
@@ -38,6 +39,14 @@ export async function generateMetadata({ params }: { params: Promise<{ hub: stri
     alternates: { canonical: `/${hub.slug}` },
     openGraph: { title: hub.searchTitle, description: hub.description, type: "website", url: `/${hub.slug}` },
   };
+}
+
+/** "£266.59 for the lot": every section of a checklist added together. */
+function listMoney(edit: Edit): string {
+  const costs = edit.looks.map(costOf);
+  const from = costs.reduce((n, c) => n + c.from, 0);
+  const to = costs.reduce((n, c) => n + c.to, 0);
+  return `${to > from ? "from " : ""}£${from.toFixed(2)} for the lot`;
 }
 
 export default async function HubPage({ params }: { params: Promise<{ hub: string }> }) {
@@ -66,7 +75,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
 
       <section className="over-pattern px-5 pt-12 pb-8 sm:px-8 sm:pt-20 sm:pb-10 md:px-14 flex flex-col gap-5 max-w-2xl">
         <span className="font-body font-bold text-xs tracking-widest uppercase text-terracotta flex items-center gap-2">
-          {edits.length} {edits.length === 1 ? "edit" : "edits"}
+          {edits.length} {hub.noun ?? "edit"}{edits.length === 1 ? "" : "s"}
           <Doodle kind="star" colour="gold" size={18} rotate={12} filled />
         </span>
         <h1 className="font-display text-[30px] sm:text-4xl md:text-[44px] font-semibold leading-tight text-ink">
@@ -80,8 +89,11 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
       <section className="px-5 pb-16 sm:px-8 sm:pb-20 md:px-14">
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl">
           {edits.map((edit, i) => {
-            const money = editMoney(edit);
-            const image = edit.cardImage ?? edit.boardImage;
+            // A checklist is bought as a whole, so its card gives the total for
+            // everything on it, not the cheapest section, and shows the list
+            // board itself.
+            const money = hub.wholeListTotal ? listMoney(edit) : editMoney(edit);
+            const image = hub.wholeListTotal ? edit.boardImage : (edit.cardImage ?? edit.boardImage);
             return (
               <Link
                 key={edit.slug}

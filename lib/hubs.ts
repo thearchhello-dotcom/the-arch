@@ -1,5 +1,8 @@
+import { publishedEdits } from "@/data/edits";
+
 /**
- * The category pages: /nursery, /baby, /toddler, /christmas, /halloween.
+ * The category pages: /nursery, /baby, /toddler, /christmas, /halloween, and
+ * /checklists.
  *
  * Added 21 December 2026 so Google has a real page for the broad searches
  * ("nursery ideas", "baby outfits", "Christmas outfits for kids"). The shop's
@@ -9,6 +12,10 @@
  * Each page lists the published edits named here, newest first (the order of
  * data/edits.ts, not the order below). When a new edit goes live, add its slug
  * to every page it belongs on. A draft or unknown slug is simply skipped.
+ *
+ * A page opens by itself when the first edit named on it goes live. Until then
+ * it is a 404 and nothing links to it. That is how /checklists waits for its
+ * first list without anyone having to switch it on.
  *
  * The intros are in Gemma's voice and say only what she did, never claims
  * about products. Keep each page's searchTitle distinct from every edit's.
@@ -23,9 +30,30 @@ export type Hub = {
   description: string;
   intro: string;
   editSlugs: string[];
+  /** What the page counts, when it isn't "edit". */
+  noun?: string;
+  /** Sits in the main menu beside Edits, rather than with the categories. */
+  mainMenu?: boolean;
+  /** Cards show the total for the whole edit, not its cheapest look. */
+  wholeListTotal?: boolean;
 };
 
-export const hubs: Hub[] = [
+const allHubs: Hub[] = [
+  {
+    // The tick list edits. Each one is still an ordinary edit at /edits/<slug>
+    // and shows on /edits too: this page only gathers them up.
+    slug: "checklists",
+    name: "Checklists",
+    searchTitle: "Baby and kids' checklists, every piece priced",
+    description:
+      "Tick lists for the big moments with little ones. Pick the pieces you like, take off what you already have and see the exact total. Every piece linked.",
+    intro:
+      "These are the lists I'd want handed to me. Everything on them is linked and added up. Pick the one you like of each, take off anything you've already got, and send the rest to whoever keeps asking what to buy.",
+    editSlugs: ["newborn-essentials", "hospital-bag"],
+    noun: "checklist",
+    mainMenu: true,
+    wholeListTotal: true,
+  },
   {
     slug: "nursery",
     name: "Nursery",
@@ -121,6 +149,11 @@ export const hubs: Hub[] = [
     editSlugs: ["halloween-costumes", "halloween-at-next", "little-pumpkins", "baby-halloween", "after-dark"],
   },
 ];
+
+/** The pages with at least one live edit on them. Use this, not `allHubs`. */
+export const hubs: Hub[] = allHubs.filter((h) =>
+  publishedEdits.some((e) => !e.draft && h.editSlugs.includes(e.slug))
+);
 
 export function getHub(slug: string): Hub | undefined {
   return hubs.find((h) => h.slug === slug);
