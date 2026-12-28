@@ -15,6 +15,8 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import EditNote from "@/components/EditNote";
 import ShareButtons from "@/components/ShareButtons";
+import OurList from "@/components/OurList";
+import { listKey } from "@/lib/listKey";
 import StickyShopBar from "@/components/StickyShopBar";
 import { deliveryCheckedAt, freeDelivery } from "@/lib/delivery";
 import { getEdit, publishedEdits } from "@/data/edits";
@@ -22,6 +24,7 @@ import { site } from "@/lib/site";
 import { pinCopy } from "@/lib/pinCopy";
 import { capitalise, editMoney, editShareTitle } from "@/lib/social";
 import { costOf, getProduct, priceOf } from "@/data/products";
+import type { Product } from "@/lib/types";
 
 /** "Baby Girl" becomes "baby-girl": the address of that look on the page. */
 function lookId(label: string): string {
@@ -319,6 +322,11 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 className="font-display font-semibold text-[15px] px-6 py-2.5 rounded-pill bg-ink text-cream transition-transform hover:-translate-y-0.5"
               >
                 Shop the {pieces.length} pieces &darr;
+              </a>
+            )}
+            {edit.ourList && (
+              <a href="#our-list" className="font-display font-semibold text-[15px] text-ink underline underline-offset-4 hover:text-terracotta">
+                Make it your list
               </a>
             )}
           </div>
@@ -619,6 +627,39 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           </section>
         );
       })}
+
+      {edit.ourList && (
+        <OurList
+          title={edit.title}
+          url={url}
+          slug={edit.slug}
+          offer={edit.offer}
+          pieces={pieces.map((p) => {
+            const choice = edit.choices?.find((c) => c.ids[0] === p.id);
+            const group = edit.looks.find((l) => l.productIds.includes(p.id))?.label ?? "";
+            const forList = (x: Product) => ({
+              key: listKey(x.id),
+              id: x.id,
+              name: x.name,
+              retailer: x.retailer,
+              price: priceOf(x),
+              sized: Boolean(x.priceTo && x.priceTo > priceOf(x)),
+              group,
+              href: affiliateHref(x, `list-${edit.slug}`),
+              image: site.showProductImages && canShowImage(x.retailer) ? x.imageUrl : undefined,
+            });
+            return {
+              ...forList(p),
+              choice: choice?.name,
+              others: choice?.ids
+                .slice(1)
+                .map(getProduct)
+                .filter((x): x is Product => Boolean(x))
+                .map(forList),
+            };
+          })}
+        />
+      )}
 
       {boardSection("lg:hidden pt-6")}
 
