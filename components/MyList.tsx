@@ -72,7 +72,7 @@ export default function MyList() {
         </button>
       </div>
 
-      <article className="mt-8 bg-white p-5 text-[#4a372a] shadow-sm sm:p-8 print:m-0 print:p-0 print:shadow-none">
+      <article className="mt-8 bg-white p-5 text-[#4a372a] shadow-sm sm:p-8 print:m-0 print:p-[0.6mm] print:shadow-none">
         <p className="font-display text-sm font-semibold">the <span className="text-coral">&middot;</span> arch</p>
         <h2 className="mt-1 font-display text-3xl font-semibold leading-tight text-[#526966] break-words">
           {who ? `${who}${/s$/i.test(who) ? "’" : "’s"} list` : "Our list"}
