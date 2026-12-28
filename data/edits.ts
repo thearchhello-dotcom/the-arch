@@ -52,7 +52,7 @@ export const edits: Edit[] = [
     },
     offer: "5% off the Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
     draft: true,
-    plannedFor: "6 January 2027",
+    plannedFor: "15 January 2027",
     ourList: true,
     choices: [
       { name: "The big bag", ids: ["mf-hb-maternity-suitcase-matcha", "mf-hb-maternity-suitcase-moka", "mf-hb-camila-bag-roseberry"] },
