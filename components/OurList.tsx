@@ -23,6 +23,9 @@ import { socialUrl } from "@/lib/socialLinks";
  * Where the edit offers a choice (three wash bags, say), the row shows them all
  * and holds one. Only the one picked counts in the total or goes in the link.
  *
+ * If none of those suit, "Find me something else" brings out a few more, chosen and
+ * priced in advance like everything else. It never searches the shops.
+ *
  * One shop at a time: the shop buttons show only what that shop sells, with its
  * own total and how far off free delivery it is. Where the piece picked comes
  * from somewhere else, that shop's version stands in for it. It is only a look:
@@ -50,6 +53,8 @@ export interface ListRow extends ListPiece {
   /** What is being chosen, "The wash bag". Only with `others`. */
   choice?: string;
   others?: ListPiece[];
+  /** Picked in advance for "Find me something else": out of sight until asked for. */
+  more?: ListPiece[];
   /** An extra: starts off the list, and out of the total, until it is added. */
   optional?: boolean;
 }
@@ -61,7 +66,10 @@ export interface ListSoFar {
   shops: { name: string; count: number; money: string }[];
 }
 
-const optionsOf = (row: ListRow): ListPiece[] => [row, ...(row.others ?? [])];
+/** Everything a row could hold, including what hasn't been asked for yet, so that a
+ *  sent list always finds its piece. */
+const optionsOf = (row: ListRow): ListPiece[] => [row, ...(row.others ?? []), ...(row.more ?? [])];
+const MORE_AT_A_TIME = 3;
 
 const pounds = (n: number) => `£${n.toFixed(2)}`;
 
@@ -98,6 +106,8 @@ export default function OurList({
   // What they already have, in their own words. Only asked where the list can be
   // printed, and only sent on if they sign up (PrintMyList.tsx).
   const [got, setGot] = useState<Record<string, string>>({});
+  // The keys of the extra options they have asked to see.
+  const [found, setFound] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
   const [shop, setShop] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -123,6 +133,7 @@ export default function OurList({
       if (m[1] === "list" && on.length === 0) return;
       setTicked(on);
       setPicks(picked);
+      setFound((f) => [...f, ...Object.values(picked)]);
       setShop(null);
       setSent(m[1] === "list");
       if (m[1] === "list") requestAnimationFrame(() => box.current?.scrollIntoView());
@@ -135,7 +146,10 @@ export default function OurList({
   const chosen = (row: ListRow, from = picks) => optionsOf(row).find((o) => o.key === from[row.key]) ?? row;
   // What a row could be right now: one piece on a sent list, every option on
   // their own, and only the options that shop sells while looking at one shop.
-  const could = (row: ListRow) => (sent ? [chosen(row)] : optionsOf(row));
+  const hidden = (row: ListRow) =>
+    (row.more ?? []).filter((o) => !found.includes(o.key) && o.key !== chosen(row).key && (!shop || o.retailer === shop));
+  const could = (row: ListRow) =>
+    sent ? [chosen(row)] : optionsOf(row).filter((o) => !row.more?.includes(o) || found.includes(o.key) || o.key === chosen(row).key);
   const inView = (row: ListRow) => could(row).filter((o) => !shop || o.retailer === shop);
   const current = (row: ListRow) => {
     const p = chosen(row);
@@ -204,6 +218,11 @@ export default function OurList({
   function pick(row: ListRow, key: string) {
     save(ticked, { ...picks, [row.key]: key });
     countIt("list_pick", row, optionsOf(row).find((o) => o.key === key)?.id ?? row.id);
+  }
+
+  function findMore(row: ListRow) {
+    setFound([...found, ...hidden(row).slice(0, MORE_AT_A_TIME).map((o) => o.key)]);
+    countIt("list_find_more", row, chosen(row).id);
   }
 
   const track = (method: string) =>
@@ -378,6 +397,22 @@ export default function OurList({
                           ))}
                         </div>
                       </fieldset>
+                    )}
+                    {choosing && on && row.more && (
+                      <div aria-live="polite" className="mt-2.5 pl-9">
+                        {hidden(row).length > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => findMore(row)}
+                            className="w-full rounded-pill border border-line bg-cream px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-terracotta hover:text-terracotta"
+                          >
+                            Find me something else
+                            <span className="sr-only">: {row.choice}</span>
+                          </button>
+                        ) : (
+                          !shop && <p className="text-sm text-ink-soft">That&apos;s all I&apos;ve found for this one so far.</p>
+                        )}
+                      </div>
                     )}
                     {choosing && (
                       <button

@@ -215,7 +215,13 @@ export interface Edit {
    *  chosen ("The wash bag"). The first id is the piece in the look, which the
    *  list starts on and the look's total counts; the rest are what could take
    *  its place, and belong in no look. Only the one picked counts in the list. */
-  choices?: { name: string; ids: string[] }[];
+  choices?: {
+    name: string;
+    ids: string[];
+    /** Extra pieces behind "Find me something else", shown three at a time and only
+     *  when asked for. Not on the boards or in any total until somebody picks one. */
+    more?: string[];
+  }[];
   /** The headline price is every look added up ("£511.86 all in"), not the least
    *  any one look costs. For an edit that is one basket split into sections.
    *  Looks marked `optional` stay out of it. */
