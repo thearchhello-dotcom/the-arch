@@ -54,7 +54,6 @@ export const listMakers: ListMaker[] = [
     button: "Make my newborn list",
     intro: "Five quick questions, then I'll put your list together and add it all up.",
     budgets: [200, 350, 500],
-    draft: true,
     things: [
       { id: "mp-ne-white-cable-knit-moses-basket", name: "Moses basket", tones: "nsp" },
       { id: "mp-ne-moses-basket-mattress", name: "Moses basket mattress", tones: "a" },
