@@ -35,10 +35,9 @@ export const edits: Edit[] = [
     title: "Newborn Essentials",
     searchTitle: "Newborn essentials checklist",
     intro: "This is the list I'd want handed to me: a shopping tick list for your little one's arrival, all added up. Pick the one you like of each, take off anything you've got or don't want, and send the rest to whoever keeps asking what to buy.",
-    note: "Prices checked on 28 December. Some are sale prices, so they may go back up.",
+    note: "Prices checked on 29 December. Some are sale prices, so they may go back up.",
     offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
-    draft: true,
-    plannedFor: "6 January 2027",
+    published: "2026-12-29",
     ourList: true,
     wholeTotal: true,
     pieceNotes: {
