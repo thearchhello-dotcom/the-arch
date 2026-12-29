@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { joinList, SEND_ALREADY_GOT } from "@/lib/kit";
 import { saveList, type SavedList } from "@/lib/myList";
@@ -36,10 +37,18 @@ export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; 
         </p>
       )}
       {status === "done" ? (
-        <p role="status" className="mt-4 text-[15px] font-semibold text-ink">
-          Check your inbox and tap the button to confirm. Open it on this phone or computer and your
-          list will be there, ready to download or print. If the email hasn&apos;t come, look in junk.
-        </p>
+        <div role="status" className="mt-4">
+          <Link
+            href="/my-list"
+            className="inline-block rounded-pill bg-ink px-6 py-3 font-display text-[15px] font-semibold text-cream"
+          >
+            Open my printable
+          </Link>
+          <p className="mt-3 text-[15px] leading-relaxed text-ink">
+            I&apos;ve sent you an email too. Tap the button in it so I can let you know when there&apos;s a new
+            edit. If it hasn&apos;t come, look in junk.
+          </p>
+        </div>
       ) : (
         <form onSubmit={submit} className="mt-4 flex flex-col gap-3 sm:flex-row">
           <label htmlFor="print-list-email" className="sr-only">
