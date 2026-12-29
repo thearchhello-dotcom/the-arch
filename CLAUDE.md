@@ -119,6 +119,11 @@ caption style below, and the affiliate note stays above the first link.
 - Category pages /nursery, /baby, /toddler, /christmas and /halloween are listed
   in `lib/hubs.ts`. When a new edit goes live, add its slug to every category
   page it belongs on. The home page tiles, phone menu and footer link to them.
+- /checklists works the same way, for the tick list edits, and has its own link
+  in the main menu. Every new tick list adds its slug there as well as to its
+  category pages. It stays an ordinary edit, so it shows on /edits too. The page
+  and its links appear by themselves when the first list on it goes live.
+  Give a tick list edit `wholeTotal: true` so its card shows the full total.
 - Never make near duplicate pages that swap one word ("christmas outfit for
   toddler girl" / "...baby boy"). One strong page instead.
 - Every edit page links to four others in a rotating ring. Keep it that way;
