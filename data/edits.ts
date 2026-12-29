@@ -47,10 +47,10 @@ export const edits: Edit[] = [
     },
     printExtras: ["nappies", "cotton wool or wipes", "barrier cream", "car seat and pram", "nursing bras and breast pads"],
     choices: [
-      { name: "The basket", ids: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-sage-quilted-moses-basket", "mf-ne-seedling-print-moses-basket"] },
+      { name: "The basket", ids: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-sage-quilted-moses-basket", "mf-ne-seedling-print-moses-basket"], more: ["mf-ne-moses-basket-duckling"] },
       { name: "The stand", ids: ["mp-ne-rocking-moses-basket-stand-white", "mp-ne-rocking-moses-basket-stand-mocha", "mp-ne-rocking-moses-basket-stand-cashmere"] },
       { name: "The spare sheets", ids: ["mp-ne-moses-basket-fitted-sheets-cream", "mp-ne-moses-basket-sheets-leaf-print", "mp-ne-moses-basket-sheets-truffle"] },
-      { name: "The sleepsuits", ids: ["mp-ne-bear-print-sleepsuit", "mp-ne-clover-print-all-in-one", "mp-ne-embroidered-flower-sleepsuit", "mp-ne-acorn-print-zip-sleepsuit", "mp-ne-elephant-print-sleepsuits", "mp-ne-watercolour-daisy-sleepsuit"] },
+      { name: "The sleepsuits", ids: ["mp-ne-bear-print-sleepsuit", "mp-ne-clover-print-all-in-one", "mp-ne-embroidered-flower-sleepsuit", "mp-ne-acorn-print-zip-sleepsuit", "mp-ne-elephant-print-sleepsuits", "mp-ne-watercolour-daisy-sleepsuit"], more: ["mp-ne-celebration-print-zip-sleepsuit", "mp-ne-hello-world-duck-sleepsuit", "mp-ne-rodeo-zip-sleepsuit"] },
       { name: "The vests", ids: ["mp-ne-white-long-sleeved-bodysuits", "mp-ne-white-sleeveless-bodysuits", "mp-ne-white-short-sleeved-bodysuits"] },
       { name: "The socks", ids: ["ff-ne-bear-roll-top-socks", "ff-ne-white-ribbed-roll-top-socks", "nx-ne-white-lace-baby-socks"] },
       { name: "The swaddle bag", ids: ["tt-ne-grobag-swaddle-bag-oatmeal-star", "tt-ne-grobag-swaddle-bag-woodland", "tt-ne-grobag-swaddle-bag-blush"] },
