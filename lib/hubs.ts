@@ -62,7 +62,7 @@ const allHubs: Hub[] = [
       "Nursery ideas from The Arch: whole rooms in one theme, from the cot to the garland, with the exact total for each room. Plus storage and the baby kit we used with our two boys.",
     intro:
       "When I was setting up our nursery I could only ever find the cot on its own, never the whole room. So that's what I put together here: the furniture and everything that goes with it, in one theme, with the total for the lot.",
-    editSlugs: ["big-toy-storage", "toy-storage", "dream-nursery", "storage-edit", "tried-and-loved"],
+    editSlugs: ["newborn-essentials", "big-toy-storage", "toy-storage", "dream-nursery", "storage-edit", "tried-and-loved"],
   },
   {
     slug: "baby",
@@ -73,6 +73,7 @@ const allHubs: Hub[] = [
     intro:
       "Everything I've styled for babies, from pramsuits to first Christmas outfits and gifts. Each look is put together from high street shops, with every piece linked and the whole thing priced up.",
     editSlugs: [
+      "newborn-essentials",
       "grow-into-it",
       "top-pick-blue-stripe-pramsuit",
       "little-christmas-wardrobe",
