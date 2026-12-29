@@ -16,7 +16,7 @@ export const site = {
    *  domain registrar hold it in your account, not on the page. */
   /** The "Gifts" link in the menu is a Christmas thing. Switch it off (false) in the new
    *  year; the /gifts page itself can stay. Set by hand, never from the date. */
-  showGiftsLink: true,
+  showGiftsLink: false,
 
   owner: "Gemma",
   location: "Cumbria, UK",
