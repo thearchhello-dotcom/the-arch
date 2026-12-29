@@ -142,7 +142,7 @@ export default function MyList() {
           )}
           {list.off.length > 0 && (
             <section className={`rounded-2xl border border-[#526966] px-4 py-2.5 ${list.got.length && list.extras.length ? "col-span-2" : ""}`}>
-              <h3 className="font-display text-sm font-semibold text-[#526966]">Not needed</h3>
+              <h3 className="font-display text-sm font-semibold text-[#526966]">{list.offTitle ?? "Not needed"}</h3>
               <p className="mt-1 leading-snug">{list.off.join(", ")}</p>
             </section>
           )}

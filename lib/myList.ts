@@ -11,6 +11,8 @@ export interface SavedList {
   /** The day it was made, because prices move. */
   date: string;
   rows: { group: string; name: string; retailer: string; price: number; sized: boolean }[];
+  /** The heading over `off`, when it isn't "Not needed". */
+  offTitle?: string;
   /** What they took off without saying they have one. */
   off: string[];
   /** What they took off and wrote in: "The baby bath", "Shnuggle". */

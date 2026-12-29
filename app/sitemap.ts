@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { publishedEdits } from "@/data/edits";
+import { shownListMakers } from "@/data/listMakers";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
 import { saleIsOpen } from "@/lib/sale";
@@ -36,6 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${site.domain}${path}`,
   }));
 
+  const makers: MetadataRoute.Sitemap = shownListMakers
+    .filter((m) => !m.draft)
+    .map((m) => ({ url: `${site.domain}/list-maker/${m.slug}` }));
+
   const edits: MetadataRoute.Sitemap = publishedEdits.map((edit) => {
     const d = edit.updated ?? edit.published;
     return {
@@ -61,5 +66,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
-  return [...hubs, ...edits, ...journal, ...pages];
+  return [...hubs, ...edits, ...journal, ...pages, ...makers];
 }

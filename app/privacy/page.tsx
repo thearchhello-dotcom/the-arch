@@ -52,6 +52,11 @@ export default function PrivacyPage() {
           on the page and isn&apos;t sent to me.{" "}
           {!SEND_ALREADY_GOT && <>Nor is anything you write in as already got. </>} Clearing your browser&apos;s data removes the list.
         </p>
+        <p>
+          If you use a list maker, your answers stay in your browser and aren&apos;t sent to me. The
+          month your baby is due is only kept if you ask to print your list, with the list, on your
+          own phone or computer.
+        </p>
         {SEND_ALREADY_GOT && (
           <p>
             If you write in something you&apos;ve already got, that is sent with your email address and

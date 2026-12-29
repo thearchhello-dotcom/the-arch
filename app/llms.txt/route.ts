@@ -1,3 +1,4 @@
+import { shownListMakers } from "@/data/listMakers";
 import { publishedEdits } from "@/data/edits";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
@@ -29,6 +30,7 @@ export function GET() {
     `- [All edits](${site.domain}/edits): every edit, with search and filters by age and budget`,
     `- [Shop](${site.domain}/shop): every piece featured in an edit`,
     ...(posts.length ? [`- [Journal](${site.domain}/journal): gift guides and styling notes`] : []),
+    ...shownListMakers.filter((m) => !m.draft).map((m) => `- [${m.searchTitle}](${site.domain}/list-maker/${m.slug}): ${m.description}`),
     `- [About](${site.domain}/about): who is behind ${site.name}`,
     `- [How we choose](${site.domain}/how-we-choose): how pieces are picked`,
     `- [Affiliate disclosure](${site.domain}/disclosure)`,

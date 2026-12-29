@@ -28,10 +28,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find((await params).slug);
   if (!found) return {};
-  const { maker } = found;
+  const { maker, edit } = found;
+  const image = edit.shareImage ?? edit.boardImage;
+  const share = { title: maker.searchTitle, description: maker.description, ...(image ? { images: [image] } : {}) };
   return {
-    title: maker.heading,
-    description: maker.intro,
+    title: maker.searchTitle,
+    description: maker.description,
+    openGraph: { ...share, type: "website", url: `/list-maker/${maker.slug}`, siteName: site.name, locale: "en_GB" },
+    twitter: { ...share, card: "summary_large_image" },
     alternates: { canonical: `/list-maker/${maker.slug}` },
     ...(maker.draft ? { robots: { index: false, follow: false } } : {}),
   };

@@ -26,6 +26,9 @@ export interface ListMaker {
   /** Used in "Here's what we still need from ..." and on the printed list. */
   title: string;
   heading: string;
+  /** For search results, about 45 characters, and different from the edit's own. */
+  searchTitle: string;
+  description: string;
   /** On the links to it: "Make my newborn list". */
   button: string;
   intro: string;
@@ -45,6 +48,9 @@ export const listMakers: ListMaker[] = [
     edit: "newborn-essentials",
     title: "The Newborn List",
     heading: "Your newborn shopping list",
+    searchTitle: "Newborn shopping list maker, all priced up",
+    description:
+      "Answer five quick questions and get your own newborn shopping list, picked to your colours and budget and all added up. Swap pieces, take off what you've got and send it to family.",
     button: "Make my newborn list",
     intro: "Five quick questions, then I'll put your list together and add it all up.",
     budgets: [200, 350, 500],

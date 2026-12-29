@@ -339,7 +339,7 @@ export default function OurList({
                           retailer={p.retailer}
                           productId={p.id}
                           source={`list-${slug}`}
-                          className="shrink-0 px-5"
+                          className={`shrink-0 ${top ? "px-4" : "px-5"}`}
                         >
                           Shop<span className="sr-only"> {p.name} at {p.retailer}</span>
                         </AffiliateLink>
@@ -493,6 +493,8 @@ export default function OurList({
             list={() => ({
               title,
               due,
+              // A list maker leaves things off to fit a budget, which is not the same.
+              offTitle: top ? "Not on this list" : undefined,
               date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
               // The whole list, whichever shop is being looked at.
               rows: onList.map((row) => chosen(row)).map(({ group, name, retailer, price, sized }) => ({ group, name, retailer, price, sized })),
