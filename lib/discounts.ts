@@ -38,8 +38,10 @@ export const CODES: Partial<Record<Retailer, ShopCode>> = {
  * an old code back once it ends.
  *
  * These are from the Offers list in Gemma's Awin account (her screenshots, 29
- * December 2026). Nobody has placed an order with them, so the page tells
- * readers to check the total drops before they pay.
+ * December 2026). She tried them in a basket on the ClickGo stroller that night:
+ * these two worked, DLYUK20 didn't, so it stays off. Only a code that has worked
+ * goes on. One piece isn't every piece, so the page still says to check the
+ * total drops.
  *
  * `ends` is the exact moment in UTC; the code leaves the page by itself then.
  * `until` is the last full day, or the time, in words.
@@ -69,13 +71,6 @@ export const OFFERS: Partial<Record<Retailer, ShopOffer[]>> = {
       ],
       until: "4.59pm on 30 September 2027",
       ends: "2027-09-30T15:59:00Z",
-    },
-    {
-      code: "DLYUK20",
-      saving: "20% off",
-      rules: ["For their weekly deal, so it may not come off every piece"],
-      until: "30 August 2027",
-      ends: "2027-08-31T02:58:00Z",
     },
   ],
 };
