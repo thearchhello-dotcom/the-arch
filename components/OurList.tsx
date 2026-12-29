@@ -421,7 +421,6 @@ export default function OurList({
                 setSent(false);
                 save(pieces.filter((p) => !p.optional).map((p) => p.key), {});
                 setShop(null);
-                save(pieces.map((p) => p.key), {});
               }}
               className={`mt-4 ${quiet}`}
             >
