@@ -50,7 +50,8 @@ export default function Newsletter() {
           </p>
         ) : status === "done" ? (
           <p className="text-sm font-semibold text-ink">
-            Thank you &mdash; check your inbox for an email to confirm. If it is not there, look in junk.
+            Thank you. If you&apos;re new, check your inbox for an email to confirm, and look in junk if it
+            is not there. Already on the list? You&apos;re all set.
           </p>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md">

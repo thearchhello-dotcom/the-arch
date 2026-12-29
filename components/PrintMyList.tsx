@@ -45,8 +45,8 @@ export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; 
             Open my printable
           </Link>
           <p className="mt-3 text-[15px] leading-relaxed text-ink">
-            I&apos;ve sent you an email too. Tap the button in it so I can let you know when there&apos;s a new
-            edit. If it hasn&apos;t come, look in junk.
+            Already on my email list? That&apos;s you done. If you&apos;re new, I&apos;ve sent you an email too: tap
+            the button in it so I can let you know when there&apos;s a new edit. If it hasn&apos;t come, look in junk.
           </p>
         </div>
       ) : (
