@@ -80,9 +80,9 @@ export const edits: Edit[] = [
     ],
     section: "nursery",
     season: "Winter 2026",
-    boardImage: "/edits/newborn-essentials-board-1.png",
+    boardImage: "/edits/newborn-essentials-card.png",
     shareImage: "/edits/newborn-essentials-share.png",
-    moreBoards: ["/edits/newborn-essentials-board-2.png", "/edits/newborn-essentials-board-3.png", "/edits/newborn-essentials-board-4.png", "/edits/newborn-essentials-board-5.png", "/edits/newborn-essentials-board-6.png", "/edits/newborn-essentials-board-7.png", "/edits/newborn-essentials-board-8.png", "/edits/newborn-essentials-board-9.png", "/edits/newborn-essentials-board-10.png", "/edits/newborn-essentials-board-11.png"],
+    moreBoards: ["/edits/newborn-essentials-board-2.png", "/edits/newborn-essentials-board-3.png", "/edits/newborn-essentials-board-4.png", "/edits/newborn-essentials-board-5.png", "/edits/newborn-essentials-board-6.png", "/edits/newborn-essentials-board-7.png", "/edits/newborn-essentials-board-8.png", "/edits/newborn-essentials-board-9.png", "/edits/newborn-essentials-board-10.png", "/edits/newborn-essentials-board-11.png", "/edits/newborn-essentials-board-1.png"],
     palette: ["#546A68", "#E2E8E5", "#DE8468", "#F7F1E3"],
     description:
       "A tick list of everything to start out with, and three choices for nearly all of it. Twenty pieces, £511.86 for the lot in soft neutrals.",
