@@ -33,11 +33,12 @@ export const edits: Edit[] = [
   {
     slug: "newborn-essentials",
     title: "Newborn Essentials",
-    searchTitle: "Newborn essentials checklist",
-    intro: "This is the list I'd want handed to me: a shopping tick list for your little one's arrival, all added up. Pick the one you like of each, take off anything you've got or don't want, and send the rest to whoever keeps asking what to buy.",
+    searchTitle: "Newborn essentials checklist UK, with prices",
+    intro: "This is the list I'd want handed to me: a shopping tick list for your little one's arrival, all added up. Pick the one you like of each, take off anything you've got or don't want, and send the rest to whoever keeps asking what to buy. On 29 December the 20 pieces came to £488.89 in blush pink, £511.86 in soft neutrals or £668.67 in sage green. Want to spend less? The list maker builds one to fit a budget of £200, £350 or £500.",
     note: "Prices checked on 29 December. Some are sale prices, so they may go back up.",
     offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
     published: "2026-12-29",
+    updated: "2026-12-29",
     ourList: true,
     wholeTotal: true,
     pieceNotes: {
@@ -84,7 +85,7 @@ export const edits: Edit[] = [
     moreBoards: ["/edits/newborn-essentials-board-2.png", "/edits/newborn-essentials-board-3.png", "/edits/newborn-essentials-board-4.png", "/edits/newborn-essentials-board-5.png", "/edits/newborn-essentials-board-6.png", "/edits/newborn-essentials-board-7.png", "/edits/newborn-essentials-board-8.png", "/edits/newborn-essentials-board-9.png", "/edits/newborn-essentials-board-10.png", "/edits/newborn-essentials-board-11.png", "/edits/newborn-essentials-board-1.png"],
     palette: ["#546A68", "#E2E8E5", "#DE8468", "#F7F1E3"],
     description:
-      "A shopping tick list of everything you need for your little one's arrival. Twenty pieces, £511.86 for the lot in soft neutrals.",
+      "A shopping tick list of everything you need for your little one's arrival, with every price: sleep, first clothes, changing, bath, going out and feeding. Pick your own and the total follows.",
     cardImage: "/edits/newborn-essentials-card.png",
     instagram: "Ad | contains affiliate links\n\nA shopping tick list of everything you need for your little one's arrival. It's in the order I'd panic about it, and it's all added up.\n\nThe 20 pieces, all in:\n\nSoft neutrals, £511.86\nSage green, £668.67\nBlush pink, £488.89\n\nPick the ones you like, take off what you've already got, and send the rest to whoever keeps asking what to buy.\n\nFeeding, the handy bits, a baby chair and the next to me are on there too, if you want them.\n\nCode THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornessentials #newbornchecklist #mumtobe #babyshower #ukmum",
     tiktok: "Ad | contains affiliate links\nA shopping tick list for your little one's arrival, all added up. 20 pieces from £488.89. Pick the ones you like, then get your own list as a free printable when you join my email list.\nCode THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.\n\nStyled by me in Cumbria\n\n#newbornessentials #newbornchecklist #mumtobe #babyshower #ukmum",

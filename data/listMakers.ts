@@ -32,6 +32,9 @@ export interface ListMaker {
   /** On the links to it: "Make my newborn list". */
   button: string;
   intro: string;
+  /** A plain paragraph under the intro saying how it works, so search engines
+   *  have words to read on a page that is mostly built in the browser. */
+  howItWorks?: string;
   budgets: number[];
   /** In the order they matter: when a budget won't stretch, things are left off
    *  from the bottom of this list up. Not shown to anyone. */
@@ -48,9 +51,11 @@ export const listMakers: ListMaker[] = [
     edit: "newborn-essentials",
     title: "The Newborn List",
     heading: "Your newborn shopping list",
-    searchTitle: "Newborn shopping list maker, all priced up",
+    searchTitle: "Newborn shopping list to fit your budget",
     description:
-      "Answer five quick questions and get your own newborn shopping list, picked to your colours and budget and all added up. Swap pieces, take off what you've got and send it to family.",
+      "A free newborn shopping list maker. Answer five quick questions, choose up to £200, £350 or £500, and see your list all added up, in your colours and without what you've already got.",
+    howItWorks:
+      "How it works: five quick questions (when baby's due, your colours, your budget, what you've already got, and fewer shops or a mix), then your list, all added up. Swap pieces, take things off, press Find me something else for more choices, and send it to family. Your answers aren't sent to me.",
     button: "Make my newborn list",
     intro: "Five quick questions, then I'll put your list together and add it all up.",
     budgets: [200, 350, 500],

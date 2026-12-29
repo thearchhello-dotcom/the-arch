@@ -55,6 +55,7 @@ export default async function ListMakerPage({ params }: Props) {
       <section className="over-pattern flex max-w-2xl flex-col gap-3 px-5 pt-8 pb-2 sm:px-8 sm:pt-14 md:px-14">
         <h1 className="font-display text-[30px] font-semibold leading-tight text-ink sm:text-4xl">{maker.heading}</h1>
         <p className="leading-relaxed text-ink-soft">{maker.intro}</p>
+        {maker.howItWorks && <p className="text-sm leading-relaxed text-ink-soft">{maker.howItWorks}</p>}
         <DisclosureNote compact />
       </section>
       <ListMaker

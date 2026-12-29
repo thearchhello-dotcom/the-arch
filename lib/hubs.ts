@@ -44,7 +44,7 @@ const allHubs: Hub[] = [
     // and shows on /edits too: this page only gathers them up.
     slug: "checklists",
     name: "Checklists",
-    searchTitle: "Baby and kids' checklists, every piece priced",
+    searchTitle: "Printable baby checklists UK, every piece priced",
     description:
       "Tick lists for the big moments with little ones. Pick the pieces you like, take off what you already have and see the exact total. Every piece linked.",
     intro:
