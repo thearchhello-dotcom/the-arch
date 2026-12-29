@@ -124,6 +124,8 @@ caption style below, and the affiliate note stays above the first link.
   category pages. It stays an ordinary edit, so it shows on /edits too. The page
   and its links appear by themselves when the first list on it goes live.
   Give a tick list edit `wholeTotal: true` so its card shows the full total.
+- The home page has one list maker section (`components/ListMakerBand.tsx`). Each live list
+  maker adds its own button there by itself; never add a second section.
 - List makers (/list-maker/<slug>, `data/listMakers.ts`) ask a few questions and fill in
   a parent's own list from an edit's pieces. If that edit's pieces or choices change,
   change `things` and `tones` there to match. Answers are never sent or counted.
