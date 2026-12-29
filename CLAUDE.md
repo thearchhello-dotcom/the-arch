@@ -129,6 +129,9 @@ caption style below, and the affiliate note stays above the first link.
 - List makers (/list-maker/<slug>, `data/listMakers.ts`) ask a few questions and fill in
   a parent's own list from an edit's pieces. If that edit's pieces or choices change,
   change `things` and `tones` there to match. Answers are never sent or counted.
+- "Find me something else" on a tick list brings out extra pieces, three at a time. They
+  are `more` on a choice in `data/edits.ts`: ordinary products, picked and priced by hand
+  in advance, so they need the same price and stock checks as the rest.
 - Never make near duplicate pages that swap one word ("christmas outfit for
   toddler girl" / "...baby boy"). One strong page instead.
 - Every edit page links to four others in a rotating ring. Keep it that way;

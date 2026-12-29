@@ -5,10 +5,6 @@ import { listKey } from "@/lib/listKey";
 import { site } from "@/lib/site";
 import type { Edit, Product } from "@/lib/types";
 
-/** "Find me something else" is waiting for Gemma's yes, so for now it only shows in
- *  `npm run dev` and on Vercel previews. */
-const SHOW_MORE = process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview";
-
 /** An edit's pieces as rows for "Make it your list" (components/OurList.tsx).
  *  `source` names the page on every tracked link, "list-newborn-essentials". */
 export function listRows(edit: Edit, source: string): ListRow[] {
@@ -42,12 +38,10 @@ export function listRows(edit: Edit, source: string): ListRow[] {
             .map(getProduct)
             .filter((x): x is Product => Boolean(x))
             .map(forList),
-          more: SHOW_MORE
-            ? choice?.more
-                ?.map(getProduct)
-                .filter((x): x is Product => Boolean(x))
-                .map(forList)
-            : undefined,
+          more: choice?.more
+            ?.map(getProduct)
+            .filter((x): x is Product => Boolean(x))
+            .map(forList),
         },
       ];
     });
