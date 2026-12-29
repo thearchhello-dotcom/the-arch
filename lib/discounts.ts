@@ -32,54 +32,6 @@ export const CODES: Partial<Record<Retailer, ShopCode>> = {
   },
 };
 
-/**
- * Codes with an end date, shown on /codes only. They are kept apart from CODES
- * on purpose: CODES also prints on edits, pins and captions, which can't take
- * an old code back once it ends.
- *
- * These are from the Offers list in Gemma's Awin account (her screenshots, 29
- * December 2026). She tried them in a basket on the ClickGo stroller that night:
- * these two worked, DLYUK20 didn't, so it stays off. Only a code that has worked
- * goes on. One piece isn't every piece, so the page still says to check the
- * total drops.
- *
- * `ends` is the exact moment in UTC; the code leaves the page by itself then.
- * `until` is the last full day, or the time, in words.
- */
-export type ShopOffer = {
-  code: string;
-  saving: string;
-  rules: string[];
-  until: string;
-  ends: string;
-};
-
-export const OFFERS: Partial<Record<Retailer, ShopOffer[]>> = {
-  Momcozy: [
-    {
-      code: "AFCS25",
-      saving: "25% off",
-      rules: ["Not on gift cards", "Not on their Worry-Free Purchase add-on"],
-      until: "3.59pm on 6 January 2027",
-      ends: "2027-01-06T15:59:00Z",
-    },
-    {
-      code: "DLYUK30",
-      saving: "30% off four pieces",
-      rules: [
-        "Only on the ClickGo stroller, the CocoSway swing, the wearable breast pump bra and the one-piece Maternova belly band",
-      ],
-      until: "4.59pm on 30 September 2027",
-      ends: "2027-09-30T15:59:00Z",
-    },
-  ],
-};
-
-/** A shop's codes that haven't ended yet. */
-export function currentOffers(shop: Retailer, now: Date): ShopOffer[] {
-  return (OFFERS[shop] ?? []).filter((o) => now < new Date(o.ends));
-}
-
 /** The line to print for this piece, or undefined when no code applies. */
 export function codeLineFor(product: Product): string | undefined {
   const c = CODES[product.retailer];

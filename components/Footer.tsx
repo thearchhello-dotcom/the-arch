@@ -11,6 +11,7 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
     links: [
       { href: "/shop", label: "Shop" },
       { href: "/edits", label: "All edits" },
+      { href: "/codes", label: "Discount codes" },
       ...hubs.map((h) => ({ href: `/${h.slug}`, label: h.name })),
       ...(publishedPosts.length ? [{ href: "/journal", label: "The Journal" }] : []),
       { href: `/edits/${publishedEdits[0]?.slug ?? ""}`, label: "Latest edit" },

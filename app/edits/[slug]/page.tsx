@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import GarmentIcon from "@/components/GarmentIcon";
 import DisclosureNote from "@/components/DisclosureNote";
 import AffiliateLink from "@/components/AffiliateLink";
+import PieceCode from "@/components/PieceCode";
 import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import EditNote from "@/components/EditNote";
@@ -514,6 +515,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                       </span>
                     )}
                   </span>
+                  <PieceCode retailer={item.retailer} productId={item.id} />
                   <AffiliateLink
                     href={affiliateHref(item, `edit-${edit.slug}`)}
                     retailer={item.retailer}

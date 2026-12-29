@@ -57,6 +57,13 @@ priced item, a sale) is said out loud rather than smoothed over.
   listing broken, moved, sold-out and price-changed pieces. It never edits
   anything: prices are corrected by hand, because the totals must be exact.
 
+## Discount codes (/codes)
+
+- `lib/discounts.ts` holds codes with no end date (THEARCH), which also print on pins and
+  captions. `lib/offers.ts` holds codes that end: they show on /codes and beside the pieces
+  they cover, and go by themselves. Only codes a shop issued to The Arch, and only once
+  Gemma has seen them work in a basket. Totals never include a code.
+
 ## The Journal (/journal)
 
 Gift guides, and any other kind of post Gemma thinks of. Posts live in

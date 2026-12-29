@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import AffiliateLink from "@/components/AffiliateLink";
+import PieceCode from "@/components/PieceCode";
 import DisclosureNote from "@/components/DisclosureNote";
 import PrintMyList from "@/components/PrintMyList";
 import { freeDelivery } from "@/lib/delivery";
@@ -331,6 +332,7 @@ export default function OurList({
                         {pounds(p.price)}
                         {!shop && <> &middot; {p.retailer}</>}
                       </span>
+                      {on && <PieceCode retailer={p.retailer} productId={p.id} />}
                     </span>
                   </>
                 );

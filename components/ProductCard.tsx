@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Product } from "@/lib/types";
 import GarmentIcon from "./GarmentIcon";
 import AffiliateLink from "./AffiliateLink";
+import PieceCode from "./PieceCode";
 
 export default function ProductCard({
   product,
@@ -66,6 +67,7 @@ export default function ProductCard({
             </span>
           )}
         </span>
+        <PieceCode retailer={product.retailer} productId={product.id} />
       </div>
       {seenIn.length > 0 && (
         <p className="text-xs text-ink-faint leading-snug">

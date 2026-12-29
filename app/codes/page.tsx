@@ -10,7 +10,8 @@ import DisclosureNote from "@/components/DisclosureNote";
 import { publishedEdits } from "@/data/edits";
 import { getProduct } from "@/data/products";
 import { affiliateHref } from "@/lib/affiliate";
-import { CODES, currentOffers } from "@/lib/discounts";
+import { CODES } from "@/lib/discounts";
+import { currentOffers, offerForPiece } from "@/lib/offers";
 import { deliveryCheckedAt, freeDelivery } from "@/lib/delivery";
 import { JsonLd, collectionPage } from "@/lib/structuredData";
 import type { Retailer } from "@/lib/types";
@@ -25,10 +26,7 @@ import type { Retailer } from "@/lib/types";
  *
  * Built on each visit, not once at deploy, so a code with an end date goes the
  * moment it ends.
- *
- * Kept out of search and the sitemap until `codesLive` is true (Gemma's go).
  */
-const codesLive = false;
 
 const TITLE = "Mabel & Fox and Momcozy discount codes";
 const DESCRIPTION =
@@ -38,7 +36,6 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | The Arch` },
   description: DESCRIPTION,
   alternates: { canonical: "/codes" },
-  robots: codesLive ? undefined : { index: false, follow: false },
   openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },
 };
 
@@ -73,9 +70,14 @@ function ShopButton({ shop }: { shop: Retailer }) {
   );
 }
 
-function EditList({ shop, lead }: { shop: Retailer; lead: string }) {
+type Piece = NonNullable<ReturnType<typeof getProduct>>;
+
+function EditList({ lead, covers }: { lead: string; covers: (p: Piece) => boolean }) {
+  // The pieces in the looks, and on a tick list the ones people can swap in.
   const list = publishedEdits.filter((e) =>
-    e.looks.flatMap((l) => l.productIds.map(getProduct)).some((p) => p?.retailer === shop && !p.onSale)
+    [...e.looks.flatMap((l) => l.productIds), ...(e.choices ?? []).flatMap((c) => c.ids)]
+      .map(getProduct)
+      .some((p) => p && covers(p))
   );
   if (list.length === 0) return null;
   return (
@@ -94,7 +96,8 @@ function EditList({ shop, lead }: { shop: Retailer; lead: string }) {
 
 export default async function CodesPage() {
   await connection();
-  const momcozy = currentOffers("Momcozy", new Date());
+  const now = new Date();
+  const momcozy = currentOffers("Momcozy", now);
   const shops = Object.entries(CODES) as [Retailer, NonNullable<(typeof CODES)[Retailer]>][];
 
   return (
@@ -120,7 +123,7 @@ export default async function CodesPage() {
             <p>Confirmed by {shop} on {c.confirmed}. Type it in at the checkout.</p>
             <ShopButton shop={shop} />
             <EditList
-              shop={shop}
+              covers={(p) => p.retailer === shop && !p.onSale}
               lead={`The edits with full-price ${shop} pieces, where the code can go towards your basket:`}
             />
           </div>
@@ -146,7 +149,10 @@ export default async function CodesPage() {
               theirs takes more off, use that one.
             </p>
             <ShopButton shop="Momcozy" />
-            <EditList shop="Momcozy" lead="The edits with Momcozy pieces in them:" />
+            <EditList
+              covers={(p) => Boolean(offerForPiece(p.retailer, p.id, now))}
+              lead="The edits with Momcozy pieces a code covers:"
+            />
           </div>
         )}
 
