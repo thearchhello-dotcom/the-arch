@@ -6,9 +6,11 @@ import Header from "@/components/Header";
 import PatternBand from "@/components/PatternBand";
 import Footer from "@/components/Footer";
 import Newsletter from "@/components/Newsletter";
+import ListMakerLink from "@/components/ListMakerLink";
 import PaletteArt from "@/components/PaletteArt";
 import { Doodle, DoodleUnderline } from "@/components/Doodles";
 import { publishedEdits } from "@/data/edits";
+import { shownListMakers } from "@/data/listMakers";
 import { getProduct } from "@/data/products";
 import { codeLineForPieces } from "@/lib/discounts";
 import { getHub, hubs } from "@/lib/hubs";
@@ -75,6 +77,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
         <DoodleUnderline colour="gold" width={170} className="-mt-3" />
         <p className="text-lg leading-relaxed text-ink-soft">{hub.intro}</p>
         {codeLine && <p className="text-sm font-semibold text-ink">{codeLine}</p>}
+        {hub.slug === "checklists" && shownListMakers.map((m) => <ListMakerLink key={m.slug} maker={m} />)}
       </section>
 
       <section className="px-5 pb-16 sm:px-8 sm:pb-20 md:px-14">

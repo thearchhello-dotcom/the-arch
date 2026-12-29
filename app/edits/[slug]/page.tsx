@@ -15,11 +15,13 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import EditNote from "@/components/EditNote";
 import ShareButtons from "@/components/ShareButtons";
+import ListMakerLink from "@/components/ListMakerLink";
 import OurList from "@/components/OurList";
 import { listRows } from "@/lib/listRows";
 import StickyShopBar from "@/components/StickyShopBar";
 import { deliveryCheckedAt, freeDelivery } from "@/lib/delivery";
 import { getEdit, publishedEdits } from "@/data/edits";
+import { shownListMakers } from "@/data/listMakers";
 import { site } from "@/lib/site";
 import { pinCopy } from "@/lib/pinCopy";
 import { capitalise, editMoney, editShareTitle } from "@/lib/social";
@@ -336,6 +338,9 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
             )}
           </div>
         )}
+        {shownListMakers.filter((m) => m.edit === edit.slug).map((m) => (
+          <ListMakerLink key={m.slug} maker={m} />
+        ))}
         <p className="text-ink-soft leading-relaxed">{edit.description}</p>
         {edit.intro && <p className="text-ink-soft leading-relaxed">{edit.intro}</p>}
         {edit.offer && (

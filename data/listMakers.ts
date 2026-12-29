@@ -26,6 +26,8 @@ export interface ListMaker {
   /** Used in "Here's what we still need from ..." and on the printed list. */
   title: string;
   heading: string;
+  /** On the links to it: "Make my newborn list". */
+  button: string;
   intro: string;
   budgets: number[];
   /** In the order they matter: when a budget won't stretch, things are left off
@@ -43,6 +45,7 @@ export const listMakers: ListMaker[] = [
     edit: "newborn-essentials",
     title: "The Newborn List",
     heading: "Your newborn shopping list",
+    button: "Make my newborn list",
     intro: "Five quick questions, then I'll put your list together and add it all up.",
     budgets: [200, 350, 500],
     draft: true,

@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import Footer from "@/components/Footer";
+import ListMakerLink from "@/components/ListMakerLink";
 import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import { pinnedEdit, publishedEdits } from "@/data/edits";
+import { shownListMakers } from "@/data/listMakers";
 import { editMoney } from "@/lib/social";
 import { saleIsOpen, salePieces } from "@/lib/sale";
 
@@ -67,6 +69,8 @@ export default function LinksPage() {
               Every piece linked, every look priced up in full. Tap an edit to shop it.
             </p>
           </div>
+
+          {shownListMakers.map((m) => <ListMakerLink key={m.slug} maker={m} />)}
 
           {!pinnedEdit && saleBanner}
 
