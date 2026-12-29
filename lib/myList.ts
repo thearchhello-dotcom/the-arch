@@ -6,6 +6,8 @@
  */
 export interface SavedList {
   title: string;
+  /** "March", when a list maker asked. */
+  due?: string;
   /** The day it was made, because prices move. */
   date: string;
   rows: { group: string; name: string; retailer: string; price: number; sized: boolean }[];

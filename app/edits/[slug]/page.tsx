@@ -16,7 +16,7 @@ import PaletteArt from "@/components/PaletteArt";
 import EditNote from "@/components/EditNote";
 import ShareButtons from "@/components/ShareButtons";
 import OurList from "@/components/OurList";
-import { listKey } from "@/lib/listKey";
+import { listRows } from "@/lib/listRows";
 import StickyShopBar from "@/components/StickyShopBar";
 import { deliveryCheckedAt, freeDelivery } from "@/lib/delivery";
 import { getEdit, publishedEdits } from "@/data/edits";
@@ -641,31 +641,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           slug={edit.slug}
           offer={edit.offer}
           extras={edit.printExtras}
-          pieces={pieces.map((p) => {
-            const choice = edit.choices?.find((c) => c.ids[0] === p.id);
-            const group = edit.looks.find((l) => l.productIds.includes(p.id))?.label ?? "";
-            const forList = (x: Product) => ({
-              key: listKey(x.id),
-              id: x.id,
-              name: x.name,
-              retailer: x.retailer,
-              price: priceOf(x),
-              sized: Boolean(x.priceTo && x.priceTo > priceOf(x)),
-              group,
-              href: affiliateHref(x, `list-${edit.slug}`),
-              image: site.showProductImages && canShowImage(x.retailer) ? x.imageUrl : undefined,
-            });
-            return {
-              ...forList(p),
-              optional: edit.looks.find((l) => l.productIds.includes(p.id))?.optional,
-              choice: choice?.name,
-              others: choice?.ids
-                .slice(1)
-                .map(getProduct)
-                .filter((x): x is Product => Boolean(x))
-                .map(forList),
-            };
-          })}
+          pieces={listRows(edit, `list-${edit.slug}`)}
         />
       )}
 

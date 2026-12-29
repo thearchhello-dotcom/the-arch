@@ -14,7 +14,11 @@ export default function MyList() {
   const [name, setName] = useState("");
   const [due, setDue] = useState("");
 
-  useEffect(() => setList(readList()), []);
+  useEffect(() => {
+    const saved = readList();
+    setList(saved);
+    if (saved?.due) setDue(saved.due);
+  }, []);
 
   if (list === undefined) return <main className="min-h-[60vh]" />;
 

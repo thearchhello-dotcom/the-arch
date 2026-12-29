@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import AffiliateLink from "@/components/AffiliateLink";
 import DisclosureNote from "@/components/DisclosureNote";
 import PrintMyList from "@/components/PrintMyList";
@@ -54,6 +54,13 @@ export interface ListRow extends ListPiece {
   optional?: boolean;
 }
 
+/** The whole list as it stands, whichever shop is being looked at. */
+export interface ListSoFar {
+  money: string;
+  count: string;
+  shops: { name: string; count: number; money: string }[];
+}
+
 const optionsOf = (row: ListRow): ListPiece[] => [row, ...(row.others ?? [])];
 
 const pounds = (n: number) => `£${n.toFixed(2)}`;
@@ -65,6 +72,9 @@ export default function OurList({
   slug,
   offer,
   extras,
+  top,
+  due,
+  onStartAgain,
 }: {
   pieces: ListRow[];
   title: string;
@@ -74,6 +84,12 @@ export default function OurList({
   offer?: string;
   /** Set on edits whose list can be printed with a name on (PrintMyList.tsx). */
   extras?: string[];
+  /** Replaces the heading on somebody's own list (ListMaker.tsx). */
+  top?: (list: ListSoFar) => ReactNode;
+  /** When baby is due, to start the printed list off with. */
+  due?: string;
+  /** What "Make a list of your own" does on a sent list, when not a fresh list here. */
+  onStartAgain?: () => void;
 }) {
   // Which rows are ticked, and which option each holds when it isn't the first.
   // Both go by the row's own key, so unticking a row remembers what was picked.
@@ -139,6 +155,17 @@ export default function OurList({
   const delivery = shop ? freeDelivery[shop] : undefined;
   const money = `${mine.some((p) => p.sized) ? "from " : ""}${pounds(total)}`;
   const count = `${mine.length} piece${mine.length === 1 ? "" : "s"}`;
+  const whole = onList.map((row) => chosen(row));
+  const adds = (list: ListPiece[]) =>
+    `${list.some((p) => p.sized) ? "from " : ""}${pounds(list.reduce((s, p) => s + p.price, 0))}`;
+  const soFar: ListSoFar = {
+    money: adds(whole),
+    count: `${whole.length} piece${whole.length === 1 ? "" : "s"}`,
+    shops: [...new Set(whole.map((p) => p.retailer))]
+      .map((name) => ({ name, list: whole.filter((p) => p.retailer === name) }))
+      .sort((a, b) => b.list.length - a.list.length)
+      .map(({ name, list }) => ({ name, count: list.length, money: adds(list) })),
+  };
   const shown = sent ? rows : visible;
   const groups = [...new Set(shown.map((p) => p.group))];
   const firstExtra = shown.find((p) => p.optional)?.group;
@@ -208,14 +235,20 @@ export default function OurList({
   return (
     <section id="our-list" ref={box} className="scroll-mt-24 px-5 pt-6 pb-10 sm:px-8 md:px-14">
       <div className="max-w-2xl rounded-[28px] bg-pop-sun/45 p-5 sm:p-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
-          {sent ? "Here's what they still need" : "Make it your list"}
-        </h2>
-        <p className="mt-2 text-ink-soft leading-relaxed">
-          {sent
-            ? "Someone has sent you their list. Tap a piece to buy it from the shop, then let them know which one you've got, because this page can't tell."
-            : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got it, or don't want it? Take it off, then send the rest to family, or anyone buying a gift for the baby.`}
-        </p>
+        {top && !sent ? (
+          top(soFar)
+        ) : (
+          <>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+              {sent ? "Here's what they still need" : "Make it your list"}
+            </h2>
+            <p className="mt-2 text-ink-soft leading-relaxed">
+              {sent
+                ? "Someone has sent you their list. Tap a piece to buy it from the shop, then let them know which one you've got, because this page can't tell."
+                : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got it, or don't want it? Take it off, then send the rest to family, or anyone buying a gift for the baby.`}
+            </p>
+          </>
+        )}
         {/* A sent list opens here, below the page's own note on links, so the
             note has to come with it: it must be seen before the first link. */}
         {sent && <DisclosureNote compact className="mt-3" />}
@@ -298,7 +331,9 @@ export default function OurList({
                           {details}
                         </label>
                       )}
-                      {(sent || (on && (choosing || shop))) && (
+                      {/* On an edit, a piece without a choice has its button on the tile
+                          above. A list maker has no tiles, so every row gets one. */}
+                      {(sent || (on && (choosing || shop || top))) && (
                         <AffiliateLink
                           href={p.href}
                           retailer={p.retailer}
@@ -419,9 +454,9 @@ export default function OurList({
               type="button"
               onClick={() => {
                 setSent(false);
-                save(pieces.filter((p) => !p.optional).map((p) => p.key), {});
                 setShop(null);
-                save(pieces.map((p) => p.key), {});
+                save(pieces.filter((p) => !p.optional).map((p) => p.key), {});
+                onStartAgain?.();
               }}
               className={`mt-4 ${quiet}`}
             >
@@ -457,6 +492,7 @@ export default function OurList({
             wroteIn={pieces.some((p) => !ticked.includes(p.key) && got[p.key]?.trim())}
             list={() => ({
               title,
+              due,
               date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
               // The whole list, whichever shop is being looked at.
               rows: onList.map((row) => chosen(row)).map(({ group, name, retailer, price, sized }) => ({ group, name, retailer, price, sized })),
