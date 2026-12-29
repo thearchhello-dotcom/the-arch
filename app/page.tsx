@@ -7,6 +7,8 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import RainbowRule from "@/components/RainbowRule";
 import Marquee from "@/components/Marquee";
+import ListMakerBand from "@/components/ListMakerBand";
+import { shownListMakers } from "@/data/listMakers";
 import { pinnedEdit, publishedEdits } from "@/data/edits";
 import { costOf } from "@/data/products";
 import { site } from "@/lib/site";
@@ -128,6 +130,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ListMakerBand makers={shownListMakers} />
 
       {/* THE DARK BAND.
           The single biggest thing wrong with this site was that it was cream
