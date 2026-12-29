@@ -10,10 +10,24 @@ import { priceOf } from "@/data/products";
  * spend £30, one use per customer, no sale or dropship items (email from Jess
  * Davis, 16 Oct 2026).
  */
-const CODES: Partial<Record<Retailer, { code: string; minSpend: number; line: string }>> = {
+export type ShopCode = {
+  code: string;
+  minSpend: number;
+  line: string;
+  /** For the /codes page: the saving, and the rules in full. */
+  saving: string;
+  rules: string[];
+  /** When the shop confirmed the code, as said on /codes. */
+  confirmed: string;
+};
+
+export const CODES: Partial<Record<Retailer, ShopCode>> = {
   "Mabel & Fox": {
     code: "THEARCH",
     minSpend: 30,
+    saving: "5% off",
+    rules: ["Orders over £30", "One use per customer", "Not on sale items", "Not on furniture"],
+    confirmed: "16 October 2026",
     line: "Use code THEARCH for 5% off at Mabel & Fox. Orders over £30, one use per customer, not on sale items.",
   },
 };
