@@ -21,6 +21,13 @@ export const dynamic = "force-static";
 
 const formerlyDated: string[] = formerlyDatedSlugs;
 
+// Only pages published on or after this date go in the feed. Pinterest pins
+// every item it finds when the feed is first connected, so without this it
+// would pin every old edit at once, Christmas ones included. Older pages are
+// pinned by hand through Buffer, at the right time of year. Leave this date
+// alone once the feed is connected.
+const FEED_FROM = "2026-12-29";
+
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -59,7 +66,7 @@ export function GET() {
         category: p.kind,
       })),
   ]
-    .filter((i) => i.date)
+    .filter((i) => i.date && i.date >= FEED_FROM)
     .sort((a, b) => (b.date! > a.date! ? 1 : b.date! < a.date! ? -1 : 0));
 
   const newest = items[0]?.date;
