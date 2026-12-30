@@ -17,7 +17,7 @@ import { newbornCost } from "@/lib/newbornCost";
  * year in the title. LIVE stays false until Gemma has seen it: while false the
  * page is kept out of search and the sitemap.
  */
-const LIVE = false;
+const LIVE = true;
 
 const YEAR = 2027;
 const TITLE = `What a newborn really costs in ${YEAR}`;
