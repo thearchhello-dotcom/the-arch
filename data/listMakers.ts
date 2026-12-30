@@ -118,7 +118,7 @@ export const listMakers: ListMaker[] = [
     draft: true,
     title: "The Hospital Bag List",
     heading: "Your hospital bag shopping list",
-    searchTitle: "Hospital bag list maker for mum and baby",
+    searchTitle: "Hospital bag shopping list to fit your budget",
     description:
       "A free hospital bag list maker. Say if you're packing for mum, baby or both, choose your colours and a budget, and see your list all added up, without what you've already got.",
     howItWorks:
