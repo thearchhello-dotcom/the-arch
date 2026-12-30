@@ -81,6 +81,9 @@ export default function OurList({
   slug,
   offer,
   extras,
+  ask,
+  printNote,
+  forChild,
   top,
   due,
   onStartAgain,
@@ -93,6 +96,11 @@ export default function OurList({
   offer?: string;
   /** Set on edits whose list can be printed with a name on (PrintMyList.tsx). */
   extras?: string[];
+  /** Questions for the printed list, and a line about what else is on it. */
+  ask?: string[];
+  printNote?: string;
+  /** The list is for a child, not a baby on the way. */
+  forChild?: boolean;
   /** Replaces the heading on somebody's own list (ListMaker.tsx). */
   top?: (list: ListSoFar) => ReactNode;
   /** When baby is due, to start the printed list off with. */
@@ -265,7 +273,7 @@ export default function OurList({
             <p className="mt-2 text-ink-soft leading-relaxed">
               {sent
                 ? "Someone has sent you their list. Tap a piece to buy it from the shop, then let them know which one you've got, because this page can't tell."
-                : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got it, or don't want it? Take it off, then send the rest to family, or anyone buying a gift for the baby.`}
+                : `${pieces.some((p) => p.others?.length) ? "Pick the one you like where there's a choice. " : ""}Already got it, or don't want it? Take it off, then ${extras ? "print what's left for free or " : ""}send ${extras ? "it" : "the rest"} to ${forChild ? "whoever's helping you shop" : "family, or anyone buying a gift for the baby"}.`}
             </p>
           </>
         )}
@@ -526,6 +534,7 @@ export default function OurList({
         )}
         {!sent && extras && onList.length > 0 && (
           <PrintMyList
+            note={printNote}
             wroteIn={pieces.some((p) => !ticked.includes(p.key) && got[p.key]?.trim())}
             list={() => ({
               title,
@@ -540,6 +549,8 @@ export default function OurList({
                 .filter((p) => !ticked.includes(p.key) && got[p.key]?.trim())
                 .map((p) => ({ thing: p.choice ?? p.name, what: got[p.key].trim() })),
               extras,
+              ask,
+              forChild,
             })}
           />
         )}

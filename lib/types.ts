@@ -232,6 +232,16 @@ export interface Edit {
   /** With `ourList`: lets people print their list with a name on, for joining the
    *  email list. These are the bits to tick off that the edit doesn't sell. */
   printExtras?: string[];
+  /** Questions printed under those, to ask before the first day ("Is there a uniform?"). */
+  printAsk?: string[];
+  /** One sentence for the sign-up box saying what else is on the printed list. */
+  printNote?: string;
+  /** The list is for a child, not a baby on the way: changes the wording around it. */
+  listForChild?: boolean;
+  /** With `ourList`: the list's own sections, for an edit whose looks are alternatives
+   *  (three bags to pick from), where ticking off every look would add up all three.
+   *  Left out, the list follows the looks. */
+  listSections?: { label: string; productIds: string[]; optional?: boolean }[];
 
   /** A discount or offer worth saying right under the title, such as a code from
    *  the shop. Shown in a highlighted strip. Say the rules plainly, never "up to"

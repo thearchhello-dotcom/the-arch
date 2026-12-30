@@ -337,6 +337,11 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 Make it your list
               </a>
             )}
+            {edit.ourList && edit.printExtras && (
+              <a href="#free-printable" className="font-display font-semibold text-[15px] text-ink underline underline-offset-4 hover:text-terracotta">
+                Get the free printable
+              </a>
+            )}
           </div>
         )}
         {shownListMakers.filter((m) => m.edit === edit.slug).map((m) => (
@@ -648,6 +653,9 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           slug={edit.slug}
           offer={edit.offer}
           extras={edit.printExtras}
+          ask={edit.printAsk}
+          printNote={edit.printNote}
+          forChild={edit.listForChild}
           pieces={listRows(edit, `list-${edit.slug}`)}
         />
       )}

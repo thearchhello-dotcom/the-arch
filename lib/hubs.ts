@@ -48,7 +48,7 @@ const allHubs: Hub[] = [
     description:
       "Tick lists for the big moments with little ones. Pick the pieces you like, take off what you already have and see the exact total. Every piece linked.",
     intro:
-      "These are the lists I'd want handed to me. Everything on them is linked and added up. Pick the one you like of each, take off anything you've already got, and send the rest to whoever keeps asking what to buy.",
+      "These are the lists I'd want handed to me. Everything on them is linked and added up. Pick the one you like of each, take off anything you've already got, then get the free printable of your own list or send it to whoever keeps asking what to buy.",
     editSlugs: ["starting-nursery", "newborn-essentials", "hospital-bag"],
     noun: "checklist",
     mainMenu: true,

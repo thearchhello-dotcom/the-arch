@@ -50,7 +50,7 @@ export default function CookieBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie choices"
-      className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 sm:px-6 sm:pb-6"
+      className="print:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 sm:px-6 sm:pb-6"
     >
       <div className="mx-auto max-w-3xl bg-card border border-line rounded-[22px] shadow-xl shadow-ink/10 p-5 sm:p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <p className="text-sm leading-relaxed text-ink-soft flex-1">
