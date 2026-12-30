@@ -30,6 +30,8 @@ export type Hub = {
   description: string;
   intro: string;
   editSlugs: string[];
+  /** Always first, in this order. Everything else follows, newest first. */
+  topSlugs?: string[];
   /** What the page counts, when it isn't "edit". */
   noun?: string;
   /** Sits in the main menu beside Edits, rather than with the categories. */
@@ -50,6 +52,9 @@ const allHubs: Hub[] = [
     intro:
       "These are the lists I'd want handed to me. Everything on them is linked and added up. Pick the one you like of each, take off anything you've already got, then get the free printable of your own list or send it to whoever keeps asking what to buy.",
     editSlugs: ["starting-nursery", "newborn-essentials", "hospital-bag"],
+    // The big ones stay at the top, whatever is newer. nursery-essentials isn't
+    // live yet: when it is, add it to editSlugs too.
+    topSlugs: ["newborn-essentials", "nursery-essentials"],
     noun: "checklist",
     mainMenu: true,
     boardCards: true,
