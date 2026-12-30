@@ -535,6 +535,7 @@ export default function OurList({
         {!sent && extras && onList.length > 0 && (
           <PrintMyList
             note={printNote}
+            forChild={forChild}
             wroteIn={pieces.some((p) => !ticked.includes(p.key) && got[p.key]?.trim())}
             list={() => ({
               title,

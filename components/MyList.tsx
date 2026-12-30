@@ -99,13 +99,13 @@ export default function MyList() {
               <th className="p-1.5 font-semibold">Still to get</th>
               <th className="p-1.5 font-semibold">Shop</th>
               <th className="p-1.5 font-semibold">Price</th>
-              <th className="w-[22%] p-1.5 font-semibold">Who&apos;s buying it</th>
+              {!list.forChild && <th className="w-[22%] p-1.5 font-semibold">Who&apos;s buying it</th>}
             </tr>
           </thead>
           {groups.map((g) => (
             <tbody key={g}>
               <tr className="bg-[#f7f1e3]">
-                <th colSpan={4} className="border border-[#d8cbb9] px-1.5 py-0.5 font-display text-xs font-semibold text-[#526966]">{g}</th>
+                <th colSpan={list.forChild ? 3 : 4} className="border border-[#d8cbb9] px-1.5 py-0.5 font-display text-xs font-semibold text-[#526966]">{g}</th>
               </tr>
               {list.rows.filter((r) => r.group === g).map((r) => (
                 <tr key={r.name} className="break-inside-avoid">
@@ -114,7 +114,7 @@ export default function MyList() {
                   </td>
                   <td className="border border-[#d8cbb9] px-1.5 py-1">{r.retailer}</td>
                   <td className="border border-[#d8cbb9] px-1.5 py-1 whitespace-nowrap">{r.sized && "from "}£{r.price.toFixed(2)}</td>
-                  <td className="border border-[#d8cbb9]" />
+                  {!list.forChild && <td className="border border-[#d8cbb9]" />}
                 </tr>
               ))}
             </tbody>
