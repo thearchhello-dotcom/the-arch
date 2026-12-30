@@ -49,6 +49,12 @@ export const products: Product[] = [
   { id: "mf-sn-wet-bag-blush-2-pack", name: "Wet Bags, Blush, 2 Pack", brand: "Mushie", category: "Nursery", retailer: "Mabel & Fox", price: 15.99, type: "nursery", affiliateUrl: "https://www.mabelandfox.com/products/mushie-water-resistant-wet-bag-blush-2-pack", imageUrl: "https://cdn.shopify.com/s/files/1/1582/6239/files/mushie-water-resistant-wet-bag-blush-2-pack-wet-bag-mushie-34240547979491.webp" },
   { id: "nx-sn-fox-hat-and-gloves", name: "Fox Character Hat and Gloves Set", category: "Baby", retailer: "Next", price: 13.00, onSale: true, salePrice: 6.50, type: "head", affiliateUrl: "https://www.next.co.uk/style/sv044767/v74368" },
   { id: "nx-sn-fox-wellies", name: "Kids' Fox Wellies, Khaki", brand: "JoJo Maman Bébé", category: "Boys", retailer: "Next", price: 12.00, type: "foot", affiliateUrl: "https://www.next.co.uk/style/st959854/294162" },
+  { id: "nx-sn-uniform-polos", name: "White Easy Fastening Polo Shirts, 2 Pack", category: "Boys", retailer: "Next", price: 6.00, priceTo: 12.00, type: "top", affiliateUrl: "https://www.next.co.uk/style/st771529/243004" },
+  { id: "nx-sn-uniform-jumper", name: "Navy Crew Neck School Jumper", category: "Boys", retailer: "Next", price: 6.00, priceTo: 11.00, type: "top", affiliateUrl: "https://www.next.co.uk/style/st185902/172656" },
+  { id: "nx-sn-uniform-trousers", name: "Grey Pull On School Trousers", category: "Boys", retailer: "Next", price: 8.00, priceTo: 16.00, type: "bottom", affiliateUrl: "https://www.next.co.uk/style/su739527/600620" },
+  { id: "nx-sn-uniform-joggers", name: "Navy Joggers, 2 Pack", category: "Boys", retailer: "Next", price: 16.00, priceTo: 26.00, type: "bottom", affiliateUrl: "https://www.next.co.uk/style/st327885/g56666" },
+  { id: "nx-sn-uniform-shoes", name: "Black Touch Fastening School Shoes", category: "Boys", retailer: "Next", price: 17.00, priceTo: 22.00, type: "foot", affiliateUrl: "https://www.next.co.uk/style/su591400/143418" },
+  { id: "nx-sn-uniform-plimsolls", name: "Black Touch Fastening Plimsolls", category: "Boys", retailer: "Next", price: 6.00, priceTo: 8.00, type: "foot", affiliateUrl: "https://www.next.co.uk/style/st104504/d52594" },
   // --- The Little Pumpkins Edit · Next · added 7 Sep ---
   // Prices are Next's LOWEST size price (they rise with size), so outfit totals
   // read as a "from" figure. affiliateUrl left blank until a network is live —
