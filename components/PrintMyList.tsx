@@ -16,7 +16,10 @@ export default function PrintMyList({ list, wroteIn, note, forChild }: { list: (
     setStatus("sending");
     const mine = list();
     saveList(mine);
-    const result = await joinList(email, mine.got.map((g) => `${g.thing}: ${g.what}`).join("; "));
+    const result = await joinList(email, {
+      list: mine.title,
+      alreadyGot: mine.got.map((g) => `${g.thing}: ${g.what}`).join("; "),
+    });
     if (result === "elsewhere") return;
     setStatus(result);
     if (result === "done") window.gtag?.("event", "sign_up", { method: "print_my_list" });
