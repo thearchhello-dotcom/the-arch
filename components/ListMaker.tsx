@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import OurList, { type ListRow, type ListSoFar } from "@/components/OurList";
 import type { ListMaker as Maker } from "@/data/listMakers";
 import { makeList, season, type Answers, type MadeList } from "@/lib/listMaker";
@@ -59,21 +59,37 @@ export default function ListMaker({
   const [got, setGot] = useState<string[]>([]);
   const [made, setMade] = useState<MadeList | null>(null);
   const [showing, setShowing] = useState(false);
+  // Which part of the list, when it comes in parts: mum's bag, baby's or both.
+  const [partName, setPartName] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
+
+  const part = maker.parts?.find((p) => p.name === partName);
+  // The same array until the answer changes, because OurList reads the address
+  // again whenever its pieces do.
+  const mine = useMemo(() => (part ? pieces.filter((p) => part.groups.includes(p.group)) : pieces), [part, pieces]);
 
   useEffect(() => {
     setThisMonth(new Date().getMonth() + 1);
     // Their own list after a refresh, or one that somebody sent them.
     const read = () => {
-      if (/^#(list|my)=/.test(window.location.hash)) setShowing(true);
+      const list = /^#(?:list|my)=(.*)$/.exec(window.location.hash);
+      if (!list) return;
+      // Baby's list alone shouldn't come back with mum's crossed out under it.
+      const keys = list[1].split(".");
+      const groups = pieces
+        .filter((row) => [row, ...(row.others ?? []), ...(row.more ?? [])].some((o) => keys.includes(o.key)))
+        .map((row) => row.group);
+      const fits = maker.parts?.filter((p) => groups.every((g) => p.groups.includes(g))) ?? [];
+      if (groups.length) setPartName(fits.sort((a, b) => a.groups.length - b.groups.length)[0]?.name ?? null);
+      setShowing(true);
     };
     read();
     setStep(0);
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, []);
+  }, [maker, pieces]);
 
   // The next question, or the list, starts where they can see it and is read out.
   useEffect(() => {
@@ -92,7 +108,7 @@ export default function ListMaker({
     setAnswers(now);
     if (step < LAST) return go(step + 1);
     const list = makeList(
-      pieces,
+      mine,
       maker,
       {
         month: now.month ?? null,
@@ -176,12 +192,12 @@ export default function ListMaker({
     return (
       <div ref={box} className="scroll-mt-20">
         <OurList
-          pieces={pieces}
+          pieces={mine}
           title={maker.title}
           url={url}
           slug={`${maker.slug}-maker`}
           offer={offer}
-          extras={extras}
+          extras={part?.extras ?? extras}
           top={top}
           due={due ?? undefined}
           onStartAgain={again}
@@ -192,13 +208,14 @@ export default function ListMaker({
 
   const months = Array.from({ length: 10 }, (_, i) => ((thisMonth - 1 + i) % 12) + 1);
   const questions = [
-    "When's baby due?",
+    maker.parts ? "Who are we packing for?" : "When's baby due?",
     "Which colours do you like?",
     "What's your rough budget?",
     "What have you already got?",
     "Fewer shops, or happy to mix?",
   ];
-  const things = pieces.flatMap((p) => maker.things.filter((t) => t.id === p.id));
+  const budgets = part?.budgets ?? maker.budgets;
+  const things = mine.flatMap((p) => maker.things.filter((t) => t.id === p.id));
 
   return (
     <section ref={box} aria-labelledby="question" className="scroll-mt-20 px-5 pt-6 pb-12 sm:px-8 md:px-14">
@@ -224,7 +241,29 @@ export default function ListMaker({
               {questions[step]}
             </h2>
 
-            {step === 0 && (
+            {step === 0 && maker.parts && (
+              <div className="mt-5 grid gap-2.5">
+                {maker.parts.map((p) => (
+                  <button
+                    key={p.name}
+                    type="button"
+                    aria-pressed={partName === p.name}
+                    onClick={() => {
+                      // Something ticked for the other bag no longer counts.
+                      if (p.name !== partName) setGot([]);
+                      setPartName(p.name);
+                      answer({ month: null });
+                    }}
+                    className={`${tap} ${picked(partName === p.name)}`}
+                  >
+                    {p.name}
+                    <span className="block font-body text-sm font-normal text-ink-soft">{p.why}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {step === 0 && !maker.parts && (
               <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {months.map((m) => (
                   <button
@@ -286,7 +325,7 @@ export default function ListMaker({
 
             {step === 2 && (
               <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                {[...maker.budgets, null].map((b) => (
+                {[...budgets, null].map((b) => (
                   <button
                     key={b ?? "none"}
                     type="button"

@@ -17,6 +17,21 @@ export interface MakerThing {
   /** One letter per option, in the edit's order. The first three options are
    *  its neutral, sage and pink boards. */
   tones: string;
+  /** Which option to start from for neutral, sage and pink, counting from 0, when
+   *  it isn't simply the first, second and third: "201". "I don't mind" always
+   *  starts from the first, which is Gemma's own pick. */
+  start?: string;
+}
+
+/** An answer to "Who are we packing for?", with only its own part of the edit. */
+export interface MakerPart {
+  name: string;
+  why: string;
+  /** Look labels in the edit. */
+  groups: string[];
+  budgets: number[];
+  /** Bits to tick off on the printed list that the edit doesn't sell. */
+  extras: string[];
 }
 
 export interface ListMaker {
@@ -36,6 +51,9 @@ export interface ListMaker {
    *  have words to read on a page that is mostly built in the browser. */
   howItWorks?: string;
   budgets: number[];
+  /** For a list that comes in parts: asked first, instead of when baby is due.
+   *  The one that holds everything goes first. */
+  parts?: MakerPart[];
   /** In the order they matter: when a budget won't stretch, things are left off
    *  from the bottom of this list up. Not shown to anyone. */
   things: MakerThing[];
@@ -44,6 +62,10 @@ export interface ListMaker {
   /** Hidden from the live site. Delete this line to publish. */
   draft?: boolean;
 }
+
+// The tick lists on the hospital bag boards.
+const forMum = ["hospital notes", "a long phone charger", "slippers and a dressing gown", "maternity pads", "nipple cream", "big comfy pants", "snacks (lots of them)"];
+const forBaby = ["nappies", "cotton wool or wipes", "vests", "socks or booties", "a few spare muslins", "the car seat"];
 
 export const listMakers: ListMaker[] = [
   {
@@ -88,6 +110,41 @@ export const listMakers: ListMaker[] = [
       mild: "mp-ne-white-short-sleeved-bodysuits",
       warm: "mp-ne-white-sleeveless-bodysuits",
     },
+  },
+  {
+    // Goes live with its edit, never before it: the pieces come from there.
+    slug: "hospital-bag",
+    edit: "hospital-bag",
+    draft: true,
+    title: "The Hospital Bag List",
+    heading: "Your hospital bag shopping list",
+    searchTitle: "Hospital bag list maker for mum and baby",
+    description:
+      "A free hospital bag list maker. Say if you're packing for mum, baby or both, choose your colours and a budget, and see your list all added up, without what you've already got.",
+    howItWorks:
+      "How it works: five quick questions (who you're packing for, your colours, your budget, what you've already got, and fewer shops or a mix), then your list, all added up. Swap pieces, take things off and send it to family. Your answers aren't sent to me. Your hospital or midwife may have a list too, so check that first.",
+    button: "Make my hospital bag list",
+    intro: "Five quick questions, then I'll put your list together and add it all up.",
+    budgets: [150, 200, 250],
+    parts: [
+      { name: "Mum and baby", why: "Both bags", groups: ["For mum", "For baby"], budgets: [150, 200, 250], extras: [...forMum, ...forBaby] },
+      { name: "Just mum", why: "Bags, nightie and bras", groups: ["For mum"], budgets: [75, 100, 125], extras: forMum },
+      { name: "Just baby", why: "Tiny clothes and soft bits", groups: ["For baby"], budgets: [50, 75, 100], extras: forBaby },
+    ],
+    things: [
+      { id: "mp-hb-elephant-sleepsuits-3pk", name: "Sleepsuits", tones: "aan", start: "201" },
+      { id: "mp-hb-star-nursing-nightgown", name: "Nursing nightie", tones: "a" },
+      { id: "mp-hb-lace-nursing-bra-2pk", name: "Nursing bras", tones: "a" },
+      { id: "mp-hb-pom-pom-hat-oatmeal", name: "Hat", tones: "nap", start: "002" },
+      { id: "mf-hb-maternity-suitcase-matcha", name: "Big bag", tones: "snp", start: "102" },
+      { id: "mf-hb-muslin-swaddle-matcha", name: "Muslin", tones: "ssnp", start: "203" },
+      { id: "mp-hb-white-cable-cardigan", name: "Cardigan", tones: "anp", start: "102" },
+      { id: "mf-hb-knitted-blanket-white", name: "Blanket", tones: "apns", start: "001" },
+      { id: "mf-hb-toiletry-bag-matcha", name: "Wash bag", tones: "snp", start: "102" },
+      { id: "mf-hb-thermal-bag-matcha", name: "Snack bag", tones: "snp", start: "102" },
+      { id: "mp-hb-lip-service-balm", name: "Lip balm", tones: "a" },
+      { id: "sb-hb-milestone-cards-bunny", name: "Milestone cards or book", tones: "aaa", start: "000" },
+    ],
   },
 ];
 

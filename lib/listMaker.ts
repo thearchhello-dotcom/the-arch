@@ -47,11 +47,12 @@ export function makeList(rows: ListRow[], maker: ListMaker, a: Answers, pays: st
     const row = rows.find((r) => r.id === t.id);
     if (!row || a.got.includes(t.id)) return [];
     const wanted = maker.seasonal?.id === t.id && a.month ? maker.seasonal[season(a.month)] : null;
+    const first = a.tone === "any" || !t.start ? BOARD[a.tone] : Number(t.start["nsp".indexOf(a.tone)]);
     const options = [row, ...(row.others ?? [])].map((piece, i) => {
       const tone = (t.tones[i] ?? "n") as Tone;
       let off: number;
       if (wanted) off = piece.id === wanted ? 0 : 3;
-      else if (i === BOARD[a.tone]) off = 0;
+      else if (i === first) off = 0;
       else if (a.tone === "any" || tone === a.tone || tone === "a") off = 0.5;
       else off = tone === "n" ? 1 : 3;
       return { piece, off, tone };
