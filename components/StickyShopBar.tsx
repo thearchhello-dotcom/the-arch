@@ -23,7 +23,11 @@ export default function StickyShopBar({
     const onScroll = () => {
       const y = window.scrollY;
       const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 900;
-      setShow(y > 520 && !nearEnd);
+      // "Make it your list" (OurList.tsx) has a total of its own, so the bar
+      // keeps out of the way while it is on screen: two totals would confuse.
+      const list = document.getElementById("our-list")?.getBoundingClientRect();
+      const onList = Boolean(list && list.top < window.innerHeight && list.bottom > 0);
+      setShow(y > 520 && !nearEnd && !onList);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

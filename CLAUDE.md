@@ -57,6 +57,13 @@ priced item, a sale) is said out loud rather than smoothed over.
   listing broken, moved, sold-out and price-changed pieces. It never edits
   anything: prices are corrected by hand, because the totals must be exact.
 
+## Discount codes (/codes)
+
+- `lib/discounts.ts` holds codes with no end date (THEARCH), which also print on pins and
+  captions. `lib/offers.ts` holds codes that end: they show on /codes and beside the pieces
+  they cover, and go by themselves. Only codes a shop issued to The Arch, and only once
+  Gemma has seen them work in a basket. Totals never include a code.
+
 ## The Journal (/journal)
 
 Gift guides, and any other kind of post Gemma thinks of. Posts live in
@@ -116,6 +123,24 @@ caption style below, and the affiliate note stays above the first link.
 - After publishing or meaningfully changing an edit, once the deploy is live:
   `node scripts/indexnow-ping.mjs /edits/<slug>` (tells Bing and others).
   In Search Console, use URL Inspection and Request Indexing on the new edit.
+- Category pages /nursery, /baby, /toddler, /christmas and /halloween are listed
+  in `lib/hubs.ts`. When a new edit goes live, add its slug to every category
+  page it belongs on. The home page tiles, phone menu and footer link to them.
+- /checklists works the same way, for the tick list edits, and has its own link
+  in the main menu. Every new tick list adds its slug there as well as to its
+  category pages. It stays an ordinary edit, so it shows on /edits too. The page
+  and its links appear by themselves when the first list on it goes live.
+  Give a tick list edit `wholeTotal: true` so its card shows the full total.
+- The home page has one list maker section (`components/ListMakerBand.tsx`). Each live list
+  maker adds its own button there by itself; never add a second section.
+- List makers (/list-maker/<slug>, `data/listMakers.ts`) ask a few questions and fill in
+  a parent's own list from an edit's pieces. If that edit's pieces or choices change,
+  change `things` and `tones` there to match. Answers are never sent or counted.
+  Give each list maker a `howItWorks` line and a searchTitle aimed at budget searches
+  ("... to fit your budget"), so it doesn't compete with its edit's "checklist" title.
+- "Find me something else" on a tick list brings out extra pieces, three at a time. They
+  are `more` on a choice in `data/edits.ts`: ordinary products, picked and priced by hand
+  in advance, so they need the same price and stock checks as the rest.
 - Never make near duplicate pages that swap one word ("christmas outfit for
   toddler girl" / "...baby boy"). One strong page instead.
 - Every edit page links to four others in a rotating ring. Keep it that way;

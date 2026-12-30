@@ -10,6 +10,7 @@ export type Retailer =
   | "adidas"
   | "Argos"
   | "Debenhams"
+  | "Dunelm"
   | "F&F"
   | "George"
   | "H&M"
@@ -101,6 +102,10 @@ export interface EditLook {
   perPiece?: boolean;
 
   productIds: string[];
+
+  /** Extras a parent may or may not want (feeding things, a baby chair). Left out
+   *  of the edit's headline total, and start off the list on "Make it your list". */
+  optional?: boolean;
 
   /** A second total under the main one, for the same look with some pieces
    *  left out: "The room dressed, without the furniture" for a parent who
@@ -202,6 +207,29 @@ export interface Edit {
    *  first board alone would mislead. Opaque, 1200 x 630, every board side by
    *  side. Falls back to boardImage. */
   shareImage?: string;
+  /** Adds "Make it your list" (components/OurList.tsx): untick what you've got,
+   *  the total follows, send the rest to family. For edits people buy as a set
+   *  over time (hospital bag, newborn, nursery), not for a single outfit. */
+  ourList?: boolean;
+  /** With `ourList`: things that come with a choice. `name` is what is being
+   *  chosen ("The wash bag"). The first id is the piece in the look, which the
+   *  list starts on and the look's total counts; the rest are what could take
+   *  its place, and belong in no look. Only the one picked counts in the list. */
+  choices?: {
+    name: string;
+    ids: string[];
+    /** Extra pieces behind "Find me something else", shown three at a time and only
+     *  when asked for. Not on the boards or in any total until somebody picks one. */
+    more?: string[];
+  }[];
+  /** The headline price is every look added up ("£511.86 all in"), not the least
+   *  any one look costs. For an edit that is one basket split into sections.
+   *  Looks marked `optional` stay out of it. */
+  wholeTotal?: boolean;
+  /** With `ourList`: lets people print their list with a name on, for joining the
+   *  email list. These are the bits to tick off that the edit doesn't sell. */
+  printExtras?: string[];
+
   /** A discount or offer worth saying right under the title, such as a code from
    *  the shop. Shown in a highlighted strip. Say the rules plainly, never "up to"
    *  or "everything", and keep it true: it is an affiliate code, so the page's
@@ -211,6 +239,8 @@ export interface Edit {
    *  a few plain sentences that say what it is for, in the words a parent would search,
    *  without claims about the products. */
   intro?: string;
+  /** One link under the introduction, to another edit that shares a piece with this one. */
+  introLink?: { text: string; href: string };
   /** The board has a gingham border: the Instagram 3:4 picture fills its side bars with
    *  the same gingham instead of cream, so the board runs into the edge. */
   ginghamSides?: "red" | "ecru";

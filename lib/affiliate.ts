@@ -72,7 +72,10 @@ const PROGRAMMES: Partial<Record<Retailer, { network: "awin"; merchantId: string
  * programme sends readers to the right page and simply earns nothing, rather
  * than producing a broken link that earns nothing AND loses the sale.
  */
-export function affiliateHref(product: Product, source?: string): string | undefined {
+export function affiliateHref(
+  product: Pick<Product, "id" | "retailer" | "affiliateUrl">,
+  source?: string
+): string | undefined {
   const plain = product.affiliateUrl;
   if (!plain) return undefined;
 

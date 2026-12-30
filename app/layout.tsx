@@ -31,6 +31,9 @@ const karla = Karla({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
+  // Proves to Pinterest that thearchedits.co.uk is Gemma's (claimed 30 Dec
+  // 2026). Pinterest's auto-publish from /feed.xml needs it. Leave it in.
+  other: { "p:domain_verify": "5fe4e6ef29d23358cbf1da51dfd3dcfb" },
   // A relative canonical resolves per route, so every page declares itself the
   // original. Without it, /shop and /shop?category=Baby look like two pages
   // with the same content and Google has to guess which one to rank.

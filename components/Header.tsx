@@ -3,6 +3,7 @@ import Link from "next/link";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
 import { saleIsOpen } from "@/lib/sale";
+import { hubs } from "@/lib/hubs";
 
 // The Journal link appears once there is a live post, so there is never a menu
 // item that leads to an empty page.
@@ -11,6 +12,7 @@ const NAV = [
   ...(saleIsOpen() ? [{ href: "/sale", label: "Sale" }] : []),
   { href: "/shop", label: "Shop" },
   { href: "/edits", label: "Edits" },
+  ...hubs.filter((h) => h.mainMenu).map((h) => ({ href: `/${h.slug}`, label: h.name })),
   ...(site.showGiftsLink ? [{ href: "/gifts", label: "Gifts" }] : []),
   ...(publishedPosts.length ? [{ href: "/journal", label: "Journal" }] : []),
   { href: "/how-we-choose", label: "How it works" },
@@ -18,7 +20,7 @@ const NAV = [
 ];
 
 /**
- * On a wide screen the links sit in a row. Below `md` they collapse into a
+ * On a wide screen the links sit in a row. Below `lg` they collapse into a
  * menu.
  *
  * The menu is a plain <details> element rather than React state, so it opens
@@ -61,7 +63,7 @@ export default function Header() {
         {/* Wide screens */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-9 text-[15px] font-semibold text-ink"
+          className="hidden lg:flex items-center gap-9 text-[15px] font-semibold text-ink"
         >
           {NAV.map((item) => (
             <Link
@@ -77,7 +79,7 @@ export default function Header() {
 
         {/* Phones: search sits beside the menu rather than inside it, because
             it is the first thing a parent who has landed from Pinterest wants. */}
-        <div className="flex items-center gap-1 md:hidden -mr-1">
+        <div className="flex items-center gap-1 lg:hidden -mr-1">
         {/* While the sale is on it sits out here too, not hidden in the menu. */}
         {saleIsOpen() && (
           <Link href="/sale" className="mr-1 font-display text-sm font-semibold px-3.5 py-1.5 rounded-pill bg-[#e5532d] text-white">
@@ -119,6 +121,18 @@ export default function Header() {
                 className="px-5 py-3 text-[16px] font-semibold text-ink hover:bg-card transition-colors"
               >
                 {item.label}
+              </Link>
+            ))}
+            {/* The category pages, below a rule, so a parent on a phone can go
+                straight to Nursery or Baby. */}
+            <div className="mx-5 my-1.5 border-t border-line" />
+            {hubs.filter((h) => !h.mainMenu).map((h) => (
+              <Link
+                key={h.slug}
+                href={`/${h.slug}`}
+                className="px-5 py-2.5 text-[15px] font-semibold text-ink-soft hover:bg-card transition-colors"
+              >
+                {h.name}
               </Link>
             ))}
           </nav>

@@ -2,8 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
+import { editTotals } from "@/lib/social";
 import { getEdit } from "@/data/edits";
-import { costOf, getProduct, priceOf } from "@/data/products";
+import { getProduct, priceOf } from "@/data/products";
 import { codeLineFor } from "@/lib/discounts";
 import type { Edit } from "@/lib/types";
 
@@ -192,9 +193,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const board = boardPath ? asDataUri(boardPath) : "";
 
   // The hook comes from the real data, so it can never drift from the site.
-  const totals = edit.looks
-    .map((l) => costOf(l).from)
-    .filter((t) => t > 0);
+  const totals = editTotals(edit);
   const low = totals.length ? Math.min(...totals) : 0;
   const outfits = edit.looks.length;
 

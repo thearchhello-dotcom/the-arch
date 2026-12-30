@@ -7,7 +7,9 @@ import Newsletter from "@/components/Newsletter";
 import PaletteArt from "@/components/PaletteArt";
 import RainbowRule from "@/components/RainbowRule";
 import Marquee from "@/components/Marquee";
-import { publishedEdits } from "@/data/edits";
+import ListMakerBand from "@/components/ListMakerBand";
+import { shownListMakers } from "@/data/listMakers";
+import { pinnedEdit, publishedEdits } from "@/data/edits";
 import { costOf } from "@/data/products";
 import { site } from "@/lib/site";
 import { Doodle, DoodleUnderline } from "@/components/Doodles";
@@ -27,8 +29,9 @@ function cheapestOutfitTotal(): number | null {
 const PADS = ["bg-pop-sun", "bg-pop-leaf", "bg-pop-coral", "bg-pop-sky"];
 
 export default function HomePage() {
-  const featured = publishedEdits[0];
-  const rest = publishedEdits.slice(1, 5);
+  // A pinned top pick leads the page; otherwise the newest edit does.
+  const featured = pinnedEdit ?? publishedEdits[0];
+  const rest = publishedEdits.filter((e) => e.slug !== featured?.slug).slice(0, 4);
   const fromTotal = cheapestOutfitTotal();
   const editNo = String(publishedEdits.length).padStart(2, "0");
 
@@ -95,6 +98,7 @@ export default function HomePage() {
                     height={1800}
                     loading="eager"
                     fetchPriority="high"
+                    quality={60}
                     sizes="(max-width: 768px) 80vw, 440px"
                     className="w-full h-auto"
                   />
@@ -126,6 +130,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ListMakerBand makers={shownListMakers} />
 
       {/* THE DARK BAND.
           The single biggest thing wrong with this site was that it was cream

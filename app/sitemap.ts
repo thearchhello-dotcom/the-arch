@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { publishedEdits } from "@/data/edits";
+import { shownListMakers } from "@/data/listMakers";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
 import { saleIsOpen } from "@/lib/sale";
+import { hubs as categoryPages } from "@/lib/hubs";
 
 /**
  * Only real dates, and only pages worth ranking.
@@ -26,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const newest = dates.length ? new Date(dates[dates.length - 1]) : undefined;
 
   // /sale only while it is open; it is a 404 the rest of the time.
-  const hubs: MetadataRoute.Sitemap = ["", ...(saleIsOpen() ? ["/sale"] : []), "/edits", "/shop", "/gifts"].map((path) => ({
+  const hubs: MetadataRoute.Sitemap = ["", ...(saleIsOpen() ? ["/sale"] : []), "/edits", ...categoryPages.map((h) => `/${h.slug}`), "/shop", "/codes", "/newborn-cost", "/gifts"].map((path) => ({
     url: `${site.domain}${path}`,
     ...(newest ? { lastModified: newest } : {}),
   }));
@@ -34,6 +36,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = ["/about", "/how-we-choose", "/contact"].map((path) => ({
     url: `${site.domain}${path}`,
   }));
+
+  const makers: MetadataRoute.Sitemap = shownListMakers
+    .filter((m) => !m.draft)
+    .map((m) => ({ url: `${site.domain}/list-maker/${m.slug}` }));
 
   const edits: MetadataRoute.Sitemap = publishedEdits.map((edit) => {
     const d = edit.updated ?? edit.published;
@@ -60,5 +66,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
-  return [...hubs, ...edits, ...journal, ...pages];
+  return [...hubs, ...edits, ...journal, ...pages, ...makers];
 }

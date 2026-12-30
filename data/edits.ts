@@ -31,46 +31,248 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
-    // Replaces the empty "the-newborn-edit" placeholder. Before publishing: re-check every price and size,
-    // redraw the boards if any changed, set `published`,
-    // delete `draft`.
+    // Before publishing: recheck every price and size (Next shows a price range, and which size is which
+    // needs confirming), redraw the boards if any changed, set `published`, delete `draft`, and add the
+    // slug to "baby" in lib/hubs.ts.
     slug: "first-wardrobe",
     title: "The First Wardrobe",
     searchTitle: "Newborn first wardrobe: what to buy",
     draft: true,
-    instagram: "Ad | contains affiliate links\n\nThree first wardrobes for a new baby, every piece added up.\n\nThe Little Nest: soft neutrals, for when it's a surprise, £155.48.\nBramble & Rose: berry pinks and tiny flowers, £147.58.\nLittle Adventurer: stripes, lions and a big blue check, £143.78.\n\nEach one is three sleepsuits or rompers, five bodysuits, a knit, a hat, a pramsuit, a swaddle and a blanket. Not a winter baby? Leave out the pramsuit and they start from £112.28.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items). It works on the white and lilac blankets.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornclothes #newbornessentials #babyclothes #ukmum #thearchedits",
-    tiktok: "Ad | contains affiliate links\nA newborn's whole first wardrobe, added up. Neutral £155.48, berry pink £147.58, blue £143.78. Without the pramsuit, from £112.28.\n\nStyled by me in Cumbria\n\n#newbornclothes #newbornessentials #babyclothes #ukmum",
-    tiktokHook: "A newborn's whole first wardrobe: from £143.78",
+    instagram: "Ad | contains affiliate links\n\nA baby's whole first wardrobe, all added up. I've done three.\n\nLittle Star: moons, stars and a bit of lilac, £117.00.\nLittle Bear: blue stripes and bears, with my favourite pramsuit, £147.59.\nLittle Highland: Highland cows and cosy browns, £109.49.\n\nSleepsuits, muslins, a blanket and a pramsuit in every one. If your baby isn't due in the cold, leave the pramsuit out and they start from £91.49.\n\nTotals are for the lowest priced size, and some pieces are in the sale.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornclothes #newbornessentials #babyclothes #ukmum #thearchedits",
+    tiktok: "Ad | contains affiliate links\nA newborn's whole first wardrobe, added up. Highland cows £109.49, moons and stars £117.00, bears £147.59, in the lowest priced sizes.\n\nStyled by me in Cumbria\n\n#newbornclothes #newbornessentials #babyclothes #ukmum",
+    tiktokHook: "A newborn's whole first wardrobe, from £109.49",
     pins: [
-      { label: "The Little Nest", title: "Neutral newborn wardrobe: everything for £155.48", description: "Ad: A whole first wardrobe in soft neutrals, for when it's a surprise. Three sleepsuits, five bodysuits, a duck knit set, hat and booties, pramsuit, swaddle and blanket. Without the pramsuit it's £113.48. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "newborn essentials, neutral baby clothes, newborn wardrobe, unisex baby clothes, first baby" },
-      { label: "Bramble & Rose", title: "Pink newborn wardrobe: everything for £147.58", description: "Ad: A whole first wardrobe in berry pinks and tiny flowers. Three rompers, five bodysuits, an embroidered cardigan, hat and booties, pramsuit, swaddle and blanket. Without the pramsuit it's £116.08. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "newborn essentials, baby girl clothes, newborn wardrobe, floral baby clothes, first baby" },
-      { label: "Little Adventurer", title: "Blue newborn wardrobe: everything for £143.78", description: "Ad: A whole first wardrobe of stripes, lions and a big blue check. Three sleepsuits, five bodysuits, a stripe knit set, hat and mitts, pramsuit, swaddle and blanket. Without the pramsuit it's £112.28.", tags: "newborn essentials, baby boy clothes, newborn wardrobe, blue baby clothes, first baby" },
+      { label: "Little Star", title: "Moon and star newborn wardrobe, from £117.00", description: "Ad: A baby girl's first wardrobe of moons, stars and a bit of lilac. Space sleepsuits, star rompers, a lilac cardigan, hat and booties, a heart print pramsuit, muslins and a moon blanket. From £117.00 all in, or £92.00 without the pramsuit.", tags: "newborn essentials, baby girl clothes, newborn wardrobe, star baby clothes, first baby" },
+      { label: "Little Bear", title: "Bear newborn wardrobe, from £147.59", description: "Ad: A baby boy's first wardrobe of blue stripes and bears. Seven sleepsuits, a bear cardigan, a grey knitted set, a pom pom hat, a blue stripe borg pramsuit, muslins and a knitted blanket. From £147.59 all in, or £125.59 without the pramsuit.", tags: "newborn essentials, baby boy clothes, newborn wardrobe, bear baby clothes, first baby" },
+      { label: "Little Highland", title: "Highland cow newborn wardrobe, from £109.49", description: "Ad: A neutral first wardrobe of Highland cows and cosy browns. Sleepsuits, a bodysuit, hat, bibs, socks, a brown fleece pramsuit, muslins and a knitted blanket. From £109.49 all in, or £91.49 without the pramsuit.", tags: "newborn essentials, neutral baby clothes, newborn wardrobe, highland cow baby, first baby" },
     ],
-    intro: "I wanted to see a newborn's whole first wardrobe in one place, with one number at the bottom. So I've put three together, each in colours that all go with each other, so anything you pull out of the drawer matches. Every one has three sleepsuits or rompers, five bodysuits, a knit, a hat, a pramsuit, a swaddle and a blanket. If your baby isn't due in the cold, the second total leaves out the pramsuit.",
-    note: "Prices checked on 21 December. Most of these are sale prices, so they may go back up when the sales end. A few of the smallest sizes had sold out: the jersey pramsuit, the ditsy pramsuit and the duck set in newborn, and the stripe set in up to 1 month. The borg hat and mitts only had newborn and up to 1 month left.",
+    intro: "I wanted to see a newborn's whole first wardrobe in one place, with one number at the bottom. So I've put three together: moons and stars, bears, and Highland cows. I picked one thing I loved for each and built the rest around it. Not due in the cold? The second total leaves out the pramsuit.",
+    introLink: { text: "See how I styled the blue stripe pramsuit for the pram", href: "/edits/top-pick-blue-stripe-pramsuit" },
+    note: "Prices checked on 30 December. A lot of the Next pieces cost a little more in bigger sizes, so I've added up the lowest price and shown the range on each one. The pink hat and booties, both sets of Jollein muslins, the moon blanket and the sky blue blanket are sale prices, so they may go back up. The blue pom pom hat had sold out in newborn when I checked, so it starts at up to 1 month.",
     pieceNotes: {
-      "mp-duck-legging-set": "I built this whole wardrobe around the duck.",
-      "mp-wttw-hat-booties": "I picked the green to go with the stripe on the swaddle.",
-      "mp-floral-embroidered-cardigan": "I'd put this over the plain bodysuits, so the flowers stand out.",
-      "mf-knitted-baby-blanket-dusty-lilac": "I chose lilac to pull the bramble colours together.",
-      "mp-gingham-pramsuit": "I started with this one and matched the blues to it.",
-      "mp-hobby-horse-sleepsuits-3pk": "I like that the three don't match but still go together.",
+      "nx-fw-space-sleepsuits": "I started with these and matched the lilac to them.",
+      "nx-fw-heart-pramsuit": "I picked this for the colours.",
+      "next-blue-stripe-pramsuit": "The one I'd pick for my boys, so I built this wardrobe around it.",
+      "nx-fw-bear-cardigan": "The bear is on the back.",
+      "nx-fw-hamish-sleepsuits": "I started with the cow and kept everything else cream and brown.",
+      "mf-fw-caramel-blanket": "I chose caramel to go with the pramsuit.",
     },
-    offer: "5% off the white and lilac Mabel & Fox blankets with code THEARCH. On orders over £30, one use per customer, not on sale items.",
-    plannedFor: "2 January",
+    offer: "5% off the caramel Mabel & Fox blanket with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
     section: "outfits",
     season: "Winter 2026",
     boardImage: "/edits/first-wardrobe-board-1.png",
     moreBoards: ["/edits/first-wardrobe-board-2.png", "/edits/first-wardrobe-board-3.png"],
     cardImage: "/edits/first-wardrobe-card.png",
     shareImage: "/edits/first-wardrobe-share.png",
-    palette: ["#6E7A56", "#8C485C", "#4A6880", "#F7F1E3"],
+    palette: ["#6B5590", "#3F687C", "#8F5A33", "#F7F1E3"],
     description:
-      "Three first wardrobes for a newborn, in soft neutrals, berry pinks and blues. Sleepsuits, bodysuits, a knit, hat, pramsuit, swaddle and blanket, every piece linked and the whole lot added up.",
+      "Three first wardrobes for a newborn: moons and stars, bears, and Highland cows. Sleepsuits, muslins, a blanket, a pramsuit and the bits in between, every piece linked and the whole lot added up.",
     looks: [
-      { label: "The Little Nest", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-jersey-pramsuit"] }, productIds: ["mp-jersey-pramsuit", "mp-white-ls-bodysuits-5pk", "mp-wttw-hat-booties", "mp-duck-legging-set", "mp-elephant-sleepsuits-3pk", "mf-mushie-swaddle-sage-stripe", "mf-knitted-baby-blanket-cloud-white"] },
-      { label: "Bramble & Rose", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-ditsy-print-pramsuit"] }, productIds: ["mp-ditsy-print-pramsuit", "mp-bramble-bodysuits-5pk", "mp-pink-hat-booties", "mp-floral-embroidered-cardigan", "mp-creative-floral-rompers-3pk", "mf-mushie-swaddle-pink-flowers", "mf-knitted-baby-blanket-dusty-lilac"] },
-      { label: "Little Adventurer", ages: "0–3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["mp-gingham-pramsuit"] }, productIds: ["mp-gingham-pramsuit", "mp-lion-bodysuits-5pk", "mp-borg-hat-mitts", "mp-stripe-knit-set", "mp-hobby-horse-sleepsuits-3pk", "mf-mushie-swaddle-whales", "mf-knitted-baby-blanket-sky-blue"] },
+      { label: "Little Star", ages: "Newborn to 3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["nx-fw-heart-pramsuit"] }, productIds: ["nx-fw-heart-pramsuit", "nx-fw-lilac-cardigan", "mp-fw-pink-hat-booties", "nx-fw-star-rompers", "nx-fw-space-sleepsuits", "mf-fw-moon-muslins", "mp-fw-moon-blanket"] },
+      { label: "Little Bear", ages: "Newborn to 3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["next-blue-stripe-pramsuit"] }, productIds: ["next-blue-stripe-pramsuit", "nx-fw-bear-cardigan", "mp-fw-blue-pom-pom-hat", "nx-fw-grey-knit-set", "nx-fw-bear-sleepsuits", "mf-fw-bear-muslins", "mf-ne-knitted-blanket-sky-blue"] },
+      { label: "Little Highland", ages: "Newborn to 3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["nx-fw-brown-fleece-pramsuit"] }, productIds: ["nx-fw-brown-fleece-pramsuit", "nx-fw-hamish-set", "nx-fw-hamish-socks", "nx-fw-hamish-bibs", "nx-fw-hamish-sleepsuits", "nx-fw-hamish-muslins", "mf-fw-caramel-blanket"] },
+    ],
+  },
+  {
+    slug: "newborn-essentials",
+    title: "Newborn Essentials",
+    searchTitle: "Newborn essentials checklist UK, with prices",
+    intro: "This is the list I'd want handed to me: a shopping tick list for your little one's arrival, all added up. Pick the one you like of each, take off anything you've got or don't want, and send the rest to whoever keeps asking what to buy. On 29 December the 20 pieces came to £488.89 in blush pink, £511.86 in soft neutrals or £668.67 in sage green. Want to spend less? The list maker builds one to fit a budget of £200, £350 or £500.",
+    note: "Prices checked on 29 December. Some are sale prices, so they may go back up.",
+    offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    ourList: true,
+    wholeTotal: true,
+    pieceNotes: {
+      "mp-ne-bear-print-sleepsuit": "I like the ones with feet in at first.",
+      "mp-ne-angelcare-bath-support-grey": "This is the one I used with my boys.",
+      "mp-ne-aquascale-digital-baby-bath-white": "The thermometer and the scales are built in.",
+    },
+    printExtras: ["nappies", "cotton wool or wipes", "barrier cream", "car seat and pram", "nursing bras and breast pads"],
+    choices: [
+      { name: "The basket", ids: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-sage-quilted-moses-basket", "mf-ne-seedling-print-moses-basket"], more: ["mf-ne-moses-basket-duckling"] },
+      { name: "The stand", ids: ["mp-ne-rocking-moses-basket-stand-white", "mp-ne-rocking-moses-basket-stand-mocha", "mp-ne-rocking-moses-basket-stand-cashmere"] },
+      { name: "The spare sheets", ids: ["mp-ne-moses-basket-fitted-sheets-cream", "mp-ne-moses-basket-sheets-leaf-print", "mp-ne-moses-basket-sheets-truffle"] },
+      { name: "The sleepsuits", ids: ["mp-ne-bear-print-sleepsuit", "mp-ne-clover-print-all-in-one", "mp-ne-embroidered-flower-sleepsuit", "mp-ne-acorn-print-zip-sleepsuit", "mp-ne-elephant-print-sleepsuits", "mp-ne-watercolour-daisy-sleepsuit"], more: ["mp-ne-celebration-print-zip-sleepsuit", "mp-ne-hello-world-duck-sleepsuit", "mp-ne-rodeo-zip-sleepsuit"] },
+      { name: "The vests", ids: ["mp-ne-white-long-sleeved-bodysuits", "mp-ne-white-sleeveless-bodysuits", "mp-ne-white-short-sleeved-bodysuits"] },
+      { name: "The socks", ids: ["ff-ne-bear-roll-top-socks", "ff-ne-white-ribbed-roll-top-socks", "nx-ne-white-lace-baby-socks"] },
+      { name: "The swaddle bag", ids: ["tt-ne-grobag-swaddle-bag-oatmeal-star", "tt-ne-grobag-swaddle-bag-woodland", "tt-ne-grobag-swaddle-bag-blush"] },
+      { name: "The sound machine", ids: ["mp-ne-v-hush-lite-sound-machine", "mc-ne-smart-baby-sound-machine", "mp-ne-white-noise-machine-pink"] },
+      { name: "The blanket", ids: ["mf-ne-knitted-blanket-rainbow-bobble", "mf-ne-knitted-blanket-sage-green", "mf-ne-knitted-blanket-dusty-lilac"], more: ["mf-ne-knitted-blanket-cloud-white", "mp-ne-knitted-blanket-safari-sage", "mp-ne-knitted-blanket-berry-frill", "mp-ne-knitted-blanket-neutral-stripe", "mf-ne-knitted-blanket-sky-blue", "mp-ne-knitted-blanket-pink-wave"] },
+      { name: "The dummies", ids: ["mf-ne-dummies-moonlight-cream", "mf-ne-dummies-moonlight-sage", "mf-ne-dummies-floral-heart-blush"] },
+      { name: "The changing mat", ids: ["mf-ne-baby-changing-mat-mr-goose", "mf-ne-baby-changing-mat-sage-gingham", "mf-ne-cushion-changing-mat-sweet-pea"], more: ["mp-ne-changing-mattress-bunny", "mf-ne-cushion-changing-mat-willow", "mf-ne-baby-changing-mat-blue-gingham"] },
+      { name: "The nappy caddy", ids: ["mf-ne-gingham-nappy-caddy-beige", "sb-ne-nappy-caddy-little-farm", "tb-ne-nappy-caddy-little-flowers"] },
+      { name: "The muslins", ids: ["mp-ne-large-muslin-squares-duckling", "sb-ne-muslin-squares-forest-treasures-and-sage", "sb-ne-muslin-squares-pure-blossom"], more: ["mp-ne-large-muslin-squares-brown-bear", "mp-ne-muslin-squares-sage-green", "mp-ne-large-muslin-squares-wildflower"] },
+      { name: "The baby bath or support", ids: ["mp-ne-angelcare-bath-support-grey", "mp-ne-aquascale-digital-baby-bath-white", "mp-ne-shnuggle-newborn-baby-bath-taupe", "tb-ne-nati-baby-bath-sage", "tb-ne-nati-baby-bath-shell-pink", "mp-ne-shnuggle-baby-bath-cookies-and-cream"] },
+      { name: "The hooded towel", ids: ["mp-ne-hooded-towel-bear", "mp-ne-hooded-towel-dinosaur", "mp-ne-hooded-towel-seedling", "mp-ne-hooded-towel-duck", "mp-ne-hooded-towel-pink-bunny"] },
+      { name: "The washing bits", ids: ["mf-ne-washcloths-almond", "mf-ne-bath-mitt-riverbank", "tb-ne-mouse-wash-mitt"] },
+      { name: "The changing bag", ids: ["mp-ne-luxe-minimalist-backpack-russett", "mp-ne-changing-backpack-forest-green", "mf-ne-changing-bag-cherry-flowers"], more: ["mf-ne-changing-bag-gingham-moka", "mf-ne-changing-rucksack-mimosa-green", "mf-ne-changing-bag-mimosa-pink"] },
+      { name: "The travel mat", ids: ["mf-ne-travel-changing-mat-goose", "mf-ne-travel-changing-mat-sage-gingham", "mf-ne-changing-mat-mimosa-pink"] },
+      { name: "The first cuddly", ids: ["mf-ne-goose-cuddle-cloth", "mf-ne-fox-cuddle-cloth", "sb-ne-deer-cuddle-cloth-fairy-garden"], more: ["mp-ne-bear-comforter", "mp-ne-duckling-comforter", "mp-ne-pink-bunny-comforter"] },
+      { name: "The bottles", ids: ["mp-ne-natural-start-bottles-150ml", "mp-ne-glass-bottle-newborn-starter-set", "mp-ne-natural-start-feeding-journey-bottle-set"] },
+      { name: "The breast pump", ids: ["mp-ne-manual-breast-pump", "mp-ne-momcozy-m5-wearable-breast-pump", "mp-ne-double-wearable-breast-pump"] },
+      { name: "The steriliser", ids: ["mp-ne-2-in-1-microwave-steriliser", "mp-ne-baby-brezza-steriliser-and-dryer", "mp-ne-uv-steriliser-and-dryer"] },
+      { name: "The healthcare kit", ids: ["tt-ne-baby-healthcare-kit", "mp-ne-littlelife-first-aid-kit", "mp-ne-momcozy-core-baby-kit"] },
+      { name: "For taking a temperature", ids: ["tt-ne-flexipen-digital-thermometer", "tt-ne-in-ear-thermometer-from-3-months", "tt-ne-no-touch-forehead-thermometer"] },
+      { name: "Bath and room thermometers", ids: ["mp-ne-turtle-bath-thermometer", "mp-ne-star-bath-and-room-thermometer", "mp-ne-gro-egg-2-room-thermometer"] },
+      { name: "A bouncer", ids: ["mp-ne-apollo-bouncer-duckling", "mp-ne-tempo-rocker-and-bouncer-blush", "mp-ne-babybjorn-bouncer-bliss-light-beige"] },
+      { name: "Or a swing", ids: ["mp-ne-joie-serina-swing-dune", "mp-ne-maxi-cosi-cassia-swing-beige", "mp-ne-alto-smart-swing-thyme"] },
+      { name: "The next to me", ids: ["mp-ne-lua-2-bedside-crib-sand", "tb-ne-cozee-air-2-bedside-crib-eucalyptus", "mp-ne-snuzpod-studio-bedside-crib-natural"] },
+      { name: "The sheets for it", ids: ["mp-ne-lua-crib-sheets-cosmic-sky", "tb-ne-cozee-crib-sheets-our-planet", "mp-ne-snuzpod-crib-sheets-sand-cloud"] },
+    ],
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/newborn-essentials-card.png",
+    shareImage: "/edits/newborn-essentials-share.png",
+    moreBoards: ["/edits/newborn-essentials-board-2.png", "/edits/newborn-essentials-board-3.png", "/edits/newborn-essentials-board-4.png", "/edits/newborn-essentials-board-5.png", "/edits/newborn-essentials-board-6.png", "/edits/newborn-essentials-board-7.png", "/edits/newborn-essentials-board-8.png", "/edits/newborn-essentials-board-9.png", "/edits/newborn-essentials-board-10.png", "/edits/newborn-essentials-board-11.png", "/edits/newborn-essentials-board-1.png"],
+    palette: ["#546A68", "#E2E8E5", "#DE8468", "#F7F1E3"],
+    description:
+      "A shopping tick list of everything you need for your little one's arrival, with every price: sleep, first clothes, changing, bath, going out and feeding. Pick your own and the total follows.",
+    cardImage: "/edits/newborn-essentials-card.png",
+    instagram: "Ad | contains affiliate links\n\nA shopping tick list of everything you need for your little one's arrival. It's in the order I'd panic about it, and it's all added up.\n\nThe 20 pieces, all in:\n\nSoft neutrals, £511.86\nSage green, £668.67\nBlush pink, £488.89\n\nPick the ones you like, take off what you've already got, and send the rest to whoever keeps asking what to buy.\n\nFeeding, the handy bits, a baby chair and the next to me are on there too, if you want them.\n\nCode THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornessentials #newbornchecklist #mumtobe #babyshower #ukmum",
+    tiktok: "Ad | contains affiliate links\nA shopping tick list for your little one's arrival, all added up. 20 pieces from £488.89. Pick the ones you like, then get your own list as a free printable when you join my email list.\nCode THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.\n\nStyled by me in Cumbria\n\n#newbornessentials #newbornchecklist #mumtobe #babyshower #ukmum",
+    tiktokHook: "Newborn essentials: everything, added up",
+    pins: [
+      { label: "The tick list", title: "Newborn essentials checklist UK: 20 pieces, £511.86", description: "Ad: The newborn tick list, room by room: clothes, sleep, changing, bath, feeding and going out. The 20 pieces I picked come to £511.86 in soft neutrals, £668.67 in sage green or £488.89 in blush pink. Choose your own and the total follows. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "newborn essentials, newborn checklist, mum to be, baby list, baby shower" },
+      { label: "Moses baskets", title: "Moses basket, stand and sheets: £164.20 all in", description: "Ad: Moses baskets with a stand, mattress and spare sheets. White cable knit £164.20, sage quilted £188.00, white with little flowers £177.99. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "newborn essentials, newborn checklist, moses basket, neutral nursery, sage nursery" },
+      { label: "Bedside cribs", title: "Bedside crib and sheets, added up: from £171", description: "Ad: Next to me cribs with a pack of sheets: sand £245.00, eucalyptus £201.40 and natural wood £171.00. Every piece priced and linked.", tags: "newborn essentials, newborn checklist, next to me crib, bedside crib, nursery ideas" },
+      { label: "First clothes", title: "First newborn clothes: sleepsuit, vests and socks, £33.10", description: "Ad: Sleepsuits with feet, white vests in packs of 5 and pale socks. Little bears £33.10, clover £34.50, embroidered flowers £31.00. Pack sizes differ, so the totals do too. Every piece priced and linked.", tags: "newborn essentials, newborn checklist, newborn clothes, baby sleepsuits, neutral baby clothes" },
+      { label: "Cosy bits", title: "Newborn blanket, swaddle bag and more: £101.56 all in", description: "Ad: A swaddle bag, a sound machine, a knitted blanket and dummies if you want them. Soft neutrals £101.56, sage green £104.56, blush pink £86.57. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "newborn essentials, newborn checklist, knitted baby blanket, swaddle bag, baby shower gifts" },
+      { label: "Changing bits", title: "Changing mat, nappy caddy and muslins: £60.78 all in", description: "Ad: The nappy changing bits: goose and beige gingham £60.78, sage gingham and little farm £72.14, bows and little flowers £55.95. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "newborn essentials, newborn checklist, nappy caddy, changing mat, changing station" },
+      { label: "Bath bits", title: "Newborn bath time list: £55.98 for the set", description: "Ad: A bath support or a baby bath, a hooded towel and something for washing. The bear towel set £55.98, the dinosaur set £92.58, the bunny ears set £49.09. The bath support is the one I used. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "newborn essentials, newborn checklist, baby bath, hooded towel, baby bath time" },
+      { label: "Feeding bits", title: "Bottles, breast pump and steriliser: from £62.98", description: "Ad: The feeding bits, by budget: keep it small £62.98, in the middle £216.47, the full works £300.00. You won't need all of it, just your bits. Every piece priced and linked.", tags: "newborn essentials, newborn checklist, baby bottles, breast pump, steriliser" },
+      { label: "Handy bits", title: "The newborn bits you forget: from £50.98", description: "Ad: A healthcare kit, a thermometer, and one for the bath or the room. Keep it small £50.98, in the middle £90.97, the full works £133.97. Every piece priced and linked.", tags: "newborn essentials, newborn checklist, baby healthcare kit, baby thermometer, mum to be" },
+      { label: "Baby chairs", title: "Baby bouncer or swing? From £71.20", description: "Ad: Bouncers from £71.20 and swings from £100.00. You only need the one, not both. Every one priced and linked.", tags: "newborn essentials, newborn checklist, baby bouncer, baby swing, baby chair" },
+      { label: "Going out bits", title: "Changing bag, travel mat and a cuddly: £96.24 all in", description: "Ad: For when you finally leave the house. Brown backpack and goose mat £96.24, forest green backpack and sage gingham £176.89, cherry flowers and mimosa £88.29. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.", tags: "newborn essentials, newborn checklist, changing bag, changing backpack, travel changing mat" },
+    ],
+    looks: [
+      { label: "Sleep", noun: "set", productIds: ["mp-ne-white-cable-knit-moses-basket", "mp-ne-rocking-moses-basket-stand-white", "mp-ne-moses-basket-mattress", "mp-ne-moses-basket-fitted-sheets-cream"] },
+      { label: "First clothes", noun: "set", productIds: ["mp-ne-bear-print-sleepsuit", "mp-ne-white-long-sleeved-bodysuits", "ff-ne-bear-roll-top-socks"] },
+      { label: "Cosy bits", noun: "set", productIds: ["tt-ne-grobag-swaddle-bag-oatmeal-star", "mp-ne-v-hush-lite-sound-machine", "mf-ne-knitted-blanket-rainbow-bobble", "mf-ne-dummies-moonlight-cream"] },
+      { label: "Changing", noun: "set", productIds: ["mf-ne-baby-changing-mat-mr-goose", "mf-ne-gingham-nappy-caddy-beige", "mp-ne-large-muslin-squares-duckling"] },
+      { label: "Bath", noun: "set", productIds: ["mp-ne-angelcare-bath-support-grey", "mp-ne-hooded-towel-bear", "mf-ne-washcloths-almond"] },
+      { label: "Going out", noun: "set", productIds: ["mp-ne-luxe-minimalist-backpack-russett", "mf-ne-travel-changing-mat-goose", "mf-ne-goose-cuddle-cloth"] },
+      { label: "Feeding", noun: "set", optional: true, productIds: ["mp-ne-natural-start-bottles-150ml", "mp-ne-manual-breast-pump", "mp-ne-2-in-1-microwave-steriliser"] },
+      { label: "Handy bits", noun: "set", optional: true, productIds: ["tt-ne-baby-healthcare-kit", "tt-ne-flexipen-digital-thermometer", "mp-ne-turtle-bath-thermometer"] },
+      { label: "Baby chair", kind: "shortlist", optional: true, productIds: ["mp-ne-apollo-bouncer-duckling", "mp-ne-joie-serina-swing-dune"] },
+      { label: "Next to me", noun: "set", optional: true, productIds: ["mp-ne-lua-2-bedside-crib-sand", "mp-ne-lua-crib-sheets-cosmic-sky"] },
+    ],
+  },
+  {
+    slug: "big-toy-storage",
+    title: "The Big Toy Clean Up",
+    searchTitle: "Big toy storage: toy boxes and giant baskets",
+    published: "2026-12-28",
+    // Prices read on 28 Dec 2026. Four of the twelve are sale prices.
+    instagram: "Ad | contains affiliate links\n\nCute little baskets were never going to cover it. We need big storage.\n\nSo this time I only looked at the big stuff, wrote down the sizes and added it all up:\n\nThe TOYS box corner, four finds, £200.89\nThe wicker house corner, four finds, £227.49\nThe little house corner, four finds, £271.19\n\nThe white toy box says TOYS on the front, in case anyone was in doubt. If the lid shuts, it counts as tidy.\n\nMy code THEARCH takes 5% off the circus bag at Mabel & Fox (orders over £30, one use per customer, not on sale items).\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#toystorage #toybox #playroomideas #ukmum #thearchedits",
+    tiktok: "Ad | contains affiliate links\nCute little baskets were never going to cover it. Three corners of big toy storage, all added up: £200.89, £227.49 and £271.19. Every piece and its size is on my site, link in my Instagram bio.\n\nStyled by me in Cumbria\n\n#toystorage #toybox #playroomideas #ukmum",
+    tiktokHook: "If the lid shuts, it counts as tidy",
+    pins: [
+      { label: "The TOYS box corner", title: "Big toy storage: toy box and baskets, £200.89", description: "Ad: A white TOYS toy box, a big quilted basket, a circus toy bag that opens to 140cm and an extra large crab basket. Four big finds, £200.89 for the lot, with the sizes. Every piece priced and linked. Code THEARCH: 5% off the circus bag at Mabel & Fox, orders over £30, one use, not sale items.", tags: "toy box, big toy storage, playroom storage, toy storage ideas, kids room" },
+      { label: "The wicker house corner", title: "Wicker house baskets for toys: £227.49 all in", description: "Ad: Three wicker house baskets, an extra large lion basket, a rabbit basket and a big cream basket. Four big finds, £227.49 for the lot, with the sizes. Every piece priced and linked.", tags: "wicker toy basket, house basket, lion basket, neutral playroom, large toy basket, toy storage" },
+      { label: "The little house corner", title: "House shaped toy storage: four finds, £271.19", description: "Ad: A house bookcase 83cm high with two cupboards, an extra large giraffe basket, a big quilted basket and a set of three stripy baskets. Four big finds, £271.19 for the lot, with the sizes. Every piece priced and linked.", tags: "house bookcase, large toy basket, playroom storage, kids room, toy storage" },
+    ],
+    intro: "The little baskets are cute, but I think we need big storage. So this time I only looked at the big stuff: a proper toy box, giant baskets and a bookcase shaped like a little house. It's three corners, four finds in each, with the size of every piece and each corner added up.",
+    note: "Prices checked on 28 December. Four of the twelve are sale prices, so they may go back up. The two Little Dutch baskets are priced for the large size, so pick Large on Scandiborn's page.",
+    pieceNotes: {
+      "sb-storage-ltv-toy-box": "67.5cm wide, 42.5cm deep, 53cm high. If the lid shuts, it counts as tidy.",
+      "sb-ld-basket-sage-large": "The large one, 35 x 40cm. I'd put the teddies in it.",
+      "mf-pg-circus-storage-bag": "Opens flat to 140cm across. I picked it for the building bricks.",
+      "sb-bb-crab-basket-xl": "45cm high, 36cm wide. I picked it for his face.",
+      "sb-storage-cc-dutch-house": "Three baskets, and the price is for all three. The biggest is 60cm high, then 50cm and 40cm. Three more houses for me to tidy.",
+      "sb-bb-lion-basket-xl": "45cm wide, 36cm high. I picked it for the mane.",
+      "mf-lw-rabbit-basket-mist": "32cm wide, 38cm high.",
+      "sb-ld-basket-beige-stripe-large": "The large one, 35 x 40cm.",
+      "sb-cc-playhouse-bookcase": "83cm high, 67cm wide, 30cm deep, with two cupboards at the bottom. A house for the toys. They'd taken over mine.",
+      "sb-bb-giraffe-basket-xl": "45cm wide, 36cm high. I picked it for the eyelashes.",
+      "sb-ar-quilted-basket-coastline": "42 x 35cm. The blue check is on one side and the little print is on the other.",
+      "sb-storage-avery-maize-set": "Three baskets, and the price is for all three. They're 34 x 33cm, 27 x 28cm and 22 x 23cm.",
+    },
+    offer: "5% off the circus storage bag at Mabel & Fox with code THEARCH. On orders over £30, one use per customer, not on sale items.",
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/big-toy-storage-board-1c.png",
+    moreBoards: ["/edits/big-toy-storage-board-2c.png", "/edits/big-toy-storage-board-3c.png"],
+    cardImage: "/edits/big-toy-storage-cardb.png",
+    shareImage: "/edits/big-toy-storage-shareb.png",
+    palette: ["#A8536A", "#A9604A", "#4F7390", "#FBF6E9"],
+    description:
+      "Big toy storage in three corners, four finds in each: the TOYS box corner £200.89, the wicker house corner £227.49 and the little house corner £271.19. Every piece linked, with its size.",
+    looks: [
+      { label: "The TOYS box corner", noun: "corner", productIds: ["sb-storage-ltv-toy-box", "sb-ld-basket-sage-large", "mf-pg-circus-storage-bag", "sb-bb-crab-basket-xl"] },
+      { label: "The wicker house corner", noun: "corner", productIds: ["sb-storage-cc-dutch-house", "sb-bb-lion-basket-xl", "mf-lw-rabbit-basket-mist", "sb-ld-basket-beige-stripe-large"] },
+      { label: "The little house corner", noun: "corner", productIds: ["sb-cc-playhouse-bookcase", "sb-bb-giraffe-basket-xl", "sb-ar-quilted-basket-coastline", "sb-storage-avery-maize-set"] },
+    ],
+  },
+  {
+    slug: "toy-storage",
+    title: "The Big After-Christmas Clean Up",
+    searchTitle: "Toy storage ideas for after Christmas",
+    published: "2026-12-26",
+    // Prices read on 26 Dec 2026. Eight of the fifteen are sale prices: recheck on launch day.
+    instagram: "Ad | contains affiliate links\n\nI'm sat looking at all the new toys thinking, where on earth are these going?\n\nSo I went looking for storage I'd be happy to leave out, and added it all up:\n\nThe house box corner, five finds, £81.88\nUp off the floor, five finds, £106.77\nThe blue corner, five finds, £87.80\n\nThe rope house box is £15, was £30. It got me first.\n\nMy code THEARCH takes 5% off at Mabel & Fox on orders over £30 (one use per customer, not on sale items).\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#toystorage #playroomideas #kidsroomdecor #ukmum #thearchedits",
+    tiktok: "Ad | contains affiliate links\nWhere on earth are all these toys going? Three corners of storage, all added up: £81.88, £106.77 and £87.80. Every piece is on my site, link in my Instagram bio.\n\nStyled by me in Cumbria\n\n#toystorage #playroomideas #ukmum #kidsroom",
+    tiktokHook: "Where on earth are all these toys going?",
+    pins: [
+      { label: "The house box corner", title: "Toy storage ideas: five finds, £81.88 all in", description: "Ad: A rope house storage box, gingham and teddy baskets, lemon print boxes and little suitcases for the toys. Five finds, £81.88 for the lot. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "toy storage, toy storage ideas, playroom storage, kids room, storage baskets" },
+      { label: "Up off the floor", title: "Wall storage for a kids' room: £106.77 all in", description: "Ad: A rattan wall shelf, dino wall storage, hanging pockets, a woven caddy and green crates to get the toys off the floor. Five finds, £106.77 for the lot. Every piece priced and linked.", tags: "kids wall storage, rattan shelf, playroom ideas, kids room, toy storage" },
+      { label: "The blue corner", title: "Blue gingham toy storage: five finds, £87.80", description: "Ad: A personalised gingham toy basket, gingham caddy, quilted basket, fox suitcases and yellow crates. Five finds, £87.80 for the lot. Every piece priced and linked. Code THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items.", tags: "blue kids room, gingham storage, toy basket, playroom storage, toy storage" },
+    ],
+    intro: "Christmas night, I was sat looking at all the new toys thinking, where on earth are these going? So I went looking for storage I'd be happy to leave out in the room. It's three little corners, five finds in each, and every corner is added up.",
+    note: "Prices checked on 26 December. Eight of the fifteen are sale prices, so they may go back up. I started with the rope house box, then found everything else to go with it.",
+    pieceNotes: {
+      "dunelm-rope-house-box": "The one that started all this. I'd put the teddies in it.",
+      "sb-ld-suitcases-safari": "I'd use these for all the tiny bits.",
+      "mf-rattan-wall-shelf": "I picked this for the books.",
+      "sb-ld-basket-denim-small": "This is the price for the small one.",
+      "mf-personalised-ruffle-basket-blue": "I'd have Toys on it, like the picture. We live in hope.",
+    },
+    offer: "5% off the full price Mabel & Fox pieces (the gingham baskets, lemon boxes and blue caddy) with code THEARCH. On orders over £30, one use per customer, not on sale items.",
+    section: "nursery",
+    season: "Winter 2026",
+    boardImage: "/edits/toy-storage-board-1.png",
+    moreBoards: ["/edits/toy-storage-board-2.png", "/edits/toy-storage-board-3.png"],
+    cardImage: "/edits/toy-storage-card.png",
+    shareImage: "/edits/toy-storage-share.png",
+    palette: ["#6F8A62", "#A9604A", "#4F7390", "#FBF6E9"],
+    description:
+      "Toy storage in three corners, five finds in each: the house box corner £81.88, up off the floor £106.77 and the blue corner £87.80. Every piece linked and added up.",
+    looks: [
+      { label: "The house box corner", noun: "corner", productIds: ["dunelm-rope-house-box", "mf-ruffle-basket-olive", "mf-teddy-storage-basket-milk", "mf-ks-storage-boxes-lemon", "sb-ld-suitcases-safari"] },
+      { label: "Up off the floor", noun: "set", productIds: ["mf-rattan-wall-shelf", "mf-pg-wall-storage-dino", "sb-ld-organiser-soft-beige", "mf-woven-caddy", "sb-lw-small-crates-ivy"] },
+      { label: "The blue corner", noun: "corner", productIds: ["mf-personalised-ruffle-basket-blue", "sb-ld-basket-denim-small", "sb-ld-suitcases-forest", "sb-lw-small-crates-lemon", "mf-nappy-caddy-blue-gingham"] },
+    ],
+  },
+  {
+    slug: "grow-into-it",
+    title: "Grow Into It",
+    searchTitle: "Next sale kids' clothes to buy a size up",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    instagram: "Ad | contains affiliate links\n\nThe Next sale is open, and this is what I do every year: buy ahead, a size up, so next winter and next Christmas are sorted before they come round.\n\nTwo boards, every piece priced:\nBoys and baby: 12 pieces from £101 (was £215)\nGirls: 13 pieces from £143 (was £306)\n\nPrices are for the smallest size, so bigger sizes cost a little more, and some are multipacks. Sale stock goes fast.\n\nSend this to a mum who's shopping the sale.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#nextsale #sizeup #kidsfashionuk #babyclothesuk #ukmum",
+    tiktok: "Ad | contains affiliate links\nMy Next sale picks, bought a size up. Boys and baby, 12 pieces from £101. Girls, 13 pieces from £143. Every piece priced on my site, link in my Instagram bio.\n\nStyled by me in Cumbria\n\n#nextsale #sizeup #kidsfashionuk #ukmum",
+    tiktokHook: "My Next sale picks, bought a size up",
+    pins: [
+      { label: "Boys and baby", title: "Next sale picks, a size up: 12 pieces from £101", description: "Ad: My Next sale picks for boys and baby, bought a size up for next winter and next Christmas. 12 pieces from £101 (was £215) in the smallest sizes. Every piece priced and linked.", tags: "next sale, baby clothes, boys clothes, size up, kids sale" },
+      { label: "Girls", title: "Next sale picks for girls, a size up: 13 pieces from £143", description: "Ad: My Next sale picks for girls, bought a size up for next winter and next Christmas. 13 pieces from £143 (was £306) in the smallest sizes. Every piece priced and linked.", tags: "next sale, girls clothes, baby girl clothes, size up, kids sale" },
+    ],
+    intro: "Every year in the Next sale I buy ahead: coats, knits, shoes and next Christmas, all a size up so they fit when the time comes. Two boards, one for boys and baby and one for girls, each with a Top Pick.",
+    note: "Prices checked in the Next app on Christmas Eve, for the smallest size. Most Next pieces cost a little more in bigger sizes, several are multipacks, and sale stock sells out fast. Shopping the sales for the nursery too? My Dream Nursery and the Silver Cross sale picks are on the sale page.",
+    pieceNotes: {
+      "next-k82052": "My Top Pick for boys and baby.",
+      "next-w60662": "My Top Pick for the girls.",
+    },
+        section: "outfits",
+    season: "Winter 2026",
+    boardImage: "/edits/grow-into-it-board-1.png",
+    moreBoards: ["/edits/grow-into-it-board-2.png"],
+    palette: ["#284A80", "#B03C64", "#C8785C", "#F7F1E5"],
+    description:
+      "My Next sale picks, bought a size up: boys and baby, 12 pieces from £101 (was £215), and girls, 13 pieces from £143 (was £306), at smallest-size sale prices.",
+    looks: [
+      { label: "Boys and baby", noun: "board", productIds: ["next-k82052", "next-y98859", "next-w15720", "next-h59391", "next-g20618", "next-w17297", "next-y39633", "next-h60293", "next-v83801", "next-v83805", "next-g37297", "next-g34062"] },
+      { label: "Girls", noun: "board", productIds: ["next-w60662", "next-v45106", "next-w76291", "next-g74139", "next-w11245", "next-d36253", "next-b73561", "next-v42986", "next-v72367", "next-y54318", "next-g25750", "next-h98761", "next-w12761"] },
     ],
   },
   {
@@ -115,7 +317,7 @@ export const edits: Edit[] = [
     slug: "top-pick-blue-stripe-pramsuit",
     title: "Top Pick: The Blue Stripe Pramsuit",
     searchTitle: "Blue stripe borg pramsuit for babies",
-    instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nAll four pieces come to £66.39, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
+    instagram: "Ad | contains affiliate links\n\nMy top pick this week 💙\n\nThis blue stripe borg pramsuit from Next is the one I'd pick for my boys. I've styled it for the pram with a sage knitted blanket, a little teddy rattle and borg moccasin booties.\n\nAll four pieces come to £66.39 in the smallest size, and the rattle and booties are both on sale at the moment 🏷️ Every piece is linked on the site.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop 🛍️\n\n#pramsuit #babyoutfit #winterbaby #babystyle #ukmum",
     tiktok: "Ad | contains affiliate links\nThe one I'd pick for my boys 💙 Blue stripe borg pramsuit, styled for the pram. All four pieces £66.39, two on sale.\n\nStyled by me in Cumbria\n\n#pramsuit #babyoutfit #winterbaby #ukmum",
     tiktokHook: "My top pick this week: four pieces, £66.39",
     intro: "My top pick this week, and the one I'd choose for my boys. I've styled this blue stripe borg pramsuit from Next: a sage knitted blanket over the top, a little teddy rattle and borg moccasin booties.",
@@ -133,7 +335,7 @@ export const edits: Edit[] = [
     boardImage: "/edits/top-pick-blue-stripe-pramsuit-board.png",
     palette: ["#7E93A3", "#8FA383", "#F7F1E3", "#4A372A"],
     description:
-      "My top pick this week: a blue stripe borg pramsuit from Next, styled for the pram with a sage knitted blanket, a teddy rattle and borg booties. Four pieces, £66.39 in total, every one linked.",
+      "My top pick this week: a blue stripe borg pramsuit from Next, styled for the pram with a sage knitted blanket, a teddy rattle and borg booties. Four pieces from £66.39 (the pramsuit is £22 to £24 by size), every one linked.",
     looks: [
       { label: "Baby", noun: "set", productIds: ["next-blue-stripe-pramsuit", "mf-knitted-baby-blanket-sage", "mf-jollein-rattle-teddy-natural", "mp-borg-moccasin-booties"] },
     ],
@@ -146,7 +348,10 @@ export const edits: Edit[] = [
     // Prices as Gemma sent them on 9 Dec 2026. Five CuddleCo pieces are reduced (was prices on the
     // pieces); recheck them. The Zuri House crochet bag and the Little Dutch quilted basket say "from"
     // on the board but show one price here, which Gemma accepted.
+    // 26 Dec 2026: all 29 rechecked on Scandiborn. Five more reduced; pink curry basket sold out, so it is off board 1.
     published: "2026-12-09",
+    updated: "2026-12-26",
+    note: "Prices checked on 26 December. Some pieces are in Scandiborn's sale, which could end without notice, so check the price on their page. The Nobodinoz pink curry stripes basket was sold out when I checked.",
     section: "nursery",
     season: "Winter 2026",
     boardImage: "/edits/storage-edit-26-board-1.png",
@@ -190,7 +395,7 @@ export const edits: Edit[] = [
     slug: "babys-first-christmas",
     title: "Baby's First Christmas: Part Two",
     searchTitle: "Baby's first Christmas gifts by budget",
-    instagram: "Baby's First Christmas: Part Two 🎄\n\nMore gift ideas, this time sorted by budget: 23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £125.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nMost are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
+    instagram: "Baby's First Christmas: Part Two 🎄\n\nMore gift ideas, this time sorted by budget: 23 gift ideas for a baby's first Christmas, all from Scandiborn, on three boards: under £30 from £17.56, under £50, and the big gifts from £50.96 to £139.99. Wooden toys, activity tables, soft play, a ball pit and ride-ons.\n\nMost are in the Scandiborn Black Friday sale at the moment, so I've shown the sale price and what it was. Every piece and its price is on the site, and a couple were out of stock when I checked.\n\nStyled by me in Cumbria 🌈\nLink in bio to shop\n\n#babysfirstchristmas #christmasgifts #babygifts #toddlergifts #ukmum",
     note: "Most pieces are in Scandiborn's Black Friday sale at the moment. The sale prices could end without notice, so check the price on Scandiborn's page. The Little Dutch Farm Musical TV is out of stock at Scandiborn at the moment, but it says it is expected soon. The Little Dutch Multi-activity Baby Walker, Fairy Garden is out of stock too. If you click through, Scandiborn's page may let you sign up to be told when each one is back.",
     // Sixteen pieces carry sale flags from Gemma's price list of 1 Dec 2026 (see data/products.ts).
     // Black Friday offers can end without notice: when one does, go back to the full price.
@@ -365,7 +570,7 @@ export const edits: Edit[] = [
     pieceNotes: {
       "sb-activity-cube-safari": "Every side of this one has something to turn, slide or spot, and I love the soft safari colours.",
       "sb-rocking-horse-mila": "That pink stripe is so pretty. A cotton canvas rocking horse with a soft saddle and a little cotton tail.",
-      "sb-cuddleco-ball-pit-tuscany": "A soft ball pit in a blush shade, balls included, and it's on offer at the moment. It ships directly from the brand, so it may arrive separately.",
+      "sb-cuddleco-ball-pit-tuscany": "A soft ball pit in a blush shade, balls included. It ships directly from the brand, so it may arrive separately.",
       "my1y-blue-pull-along-train": "A wooden train with a name on it, which makes it feel extra special. The maker lists it from 12 months.",
       "mp-guess-how-much-winter": "The winter edition of Guess How Much I Love You, and a sweet one to pop in a stocking.",
       "mp-taf-newborn-gift-box": "A gift box with 12 newborn toys inside, wrapped and ready to give.",
@@ -373,7 +578,7 @@ export const edits: Edit[] = [
       "sb-spiral-tower-pink": "Pink, sage and mustard together is so pretty. Three balls roll down the tiers. Recommended age from 10 months.",
       "sb-multi-activity-walker-farm": "A wooden walker with a little farm scene on the front, in soft sage and wood tones. Recommended age from 12 months, and an adult needs to assemble it."
     },
-    note: "Age guidance varies from piece to piece, so check each maker's recommended age on the shop's page before you buy. The pull-along dog is listed by Mabel & Fox for ages 3 and over. The ball pit and the train are on offer at the moment, so the prices may change, and the ball pit ships directly from the brand, so it may arrive separately. The train comes personalised with a name.",
+    note: "Age guidance varies from piece to piece, so check each maker's recommended age on the shop's page before you buy. The pull-along dog is listed by Mabel & Fox for ages 3 and over. The train is on offer at the moment, so the price may change, and the ball pit ships directly from the brand, so it may arrive separately. The train comes personalised with a name.",
     section: "gifts",
     season: "Christmas 2026",
     published: "2026-11-03",
@@ -1082,7 +1287,7 @@ export const edits: Edit[] = [
     searchTitle: "Winter pramsuits for baby girls and boys",
     season: "Autumn 2026",
     published: "2026-09-17",
-    updated: "2026-09-23",
+    updated: "2026-12-24",
     plannedFor: "October onwards — pramsuits sell from the first cold week",
     boardImage: "/edits/pramsuits-26-board.png",
     palette: ["#D9CDBB", "#7E93A3", "#F1E9D8", "#3A342F"], // oat, winter blue, cream, charcoal
@@ -1118,6 +1323,23 @@ export const edits: Edit[] = [
       { label: "Baby", ages: "0–2 years", kind: "shortlist", productIds: ["matalan-cream-bear-coat", "next-blue-stripe-fleece", "next-brown-spot-borg-jacket"] },
       { label: "Girls", ages: "0–8 years", kind: "shortlist", productIds: ["ms-borg-colourblock-jacket", "next-red-gingham-coat", "ms-gingham-puffer-coat"] },
       { label: "Boys", ages: "1–8 years", kind: "shortlist", productIds: ["matalan-cutsew-padded-coat", "next-colourblock-fleece", "zara-checkerboard-jacket"] },
+    ],
+  },
+
+  {
+    slug: "the-newborn-edit",
+    title: "The Newborn Edit",
+    season: "Autumn 2026",
+    plannedFor: "Any time — no date attached",
+    draft: true,
+    palette: ["#E8DDD3", "#CFD8D3", "#F7F1E3", "#A88C7D"],
+    description:
+      "The first few months, when nothing needs to be smart and everything needs to be soft. Gentle colours and simple shapes, in the sizes that actually get worn.",
+    // The one board that isn't four outfits, on purpose: "Girls" and "Boys"
+    // mean four-to-eight-year-olds, and a newborn edit with a seven-year-old's
+    // outfit in it doesn't hold together. Everywhere else keeps all four.
+    looks: [
+      { label: "Baby", ages: "Newborn–6 months", productIds: [] },
     ],
   },
 
@@ -1262,6 +1484,14 @@ const showDrafts = process.env.NODE_ENV === "development";
 
 /** What the live site renders. Use this, not `edits`, in pages. */
 export const publishedEdits: Edit[] = edits.filter((e) => showDrafts || !e.draft);
+
+/** The edit pinned as "My top pick this week": shown first on the home page and
+ *  at the top of /links, ahead of newer edits. Set to "" to let the newest edit
+ *  lead again. Ignored if the slug is not a published edit. */
+export const pinnedEditSlug = "top-pick-blue-stripe-pramsuit";
+
+/** The pinned edit, if it is live. */
+export const pinnedEdit: Edit | undefined = publishedEdits.find((e) => e.slug === pinnedEditSlug);
 
 export function getEdit(slug: string) {
   return publishedEdits.find((e) => e.slug === slug);

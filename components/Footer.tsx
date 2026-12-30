@@ -3,6 +3,7 @@ import Link from "next/link";
 import { publishedEdits } from "@/data/edits";
 import { publishedPosts } from "@/data/journal";
 import { site } from "@/lib/site";
+import { hubs } from "@/lib/hubs";
 
 const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] = [
   {
@@ -10,6 +11,9 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
     links: [
       { href: "/shop", label: "Shop" },
       { href: "/edits", label: "All edits" },
+      { href: "/codes", label: "Discount codes" },
+      { href: "/newborn-cost", label: "What a newborn costs" },
+      ...hubs.map((h) => ({ href: `/${h.slug}`, label: h.name })),
       ...(publishedPosts.length ? [{ href: "/journal", label: "The Journal" }] : []),
       { href: `/edits/${publishedEdits[0]?.slug ?? ""}`, label: "Latest edit" },
     ],
