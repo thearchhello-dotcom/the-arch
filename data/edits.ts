@@ -33,7 +33,6 @@ export const edits: Edit[] = [
   {
     slug: "starting-nursery",
     title: "Starting Nursery",
-    draft: true,
     boardsFirst: true,
     searchTitle: "Nursery bag checklist: what to pack",
     intro: "This is the list I'd want before the first drop-off: a backpack they can carry, two full changes of clothes, a wet bag for the mucky ones, a water bottle, wellies, a hat and gloves, and their favourite cuddly. Then I picked three bags, each with one theme all the way through, and two plain uniforms for the nurseries that have one. The full tick list is on the last board, with a few things to ask your nursery.",
@@ -52,6 +51,9 @@ export const edits: Edit[] = [
       "mf-sn-wet-bag-blush-2-pack": "Two sizes. One for today's clothes, one for whatever happened to the socks.",
       "mf-sn-lunch-box-set-blossom-birds-3-pack": "Three pots, three sizes. For the snack on the way home.",
     },
+    instagram: "Ad | contains affiliate links\n\nStarting nursery next week? I've packed the bag, three ways, and added each one up.\n\nThe Little Fox, £84.30\nThe Little Circus, £88.54\nThe Little Birds, £83.94\n\nIf yours has a uniform, there are two of those as well: trousers from £68, or a skirt and grey tights from £66. Those are the smallest sizes, and bigger ones cost a bit more.\n\nThe full tick list is on the last picture, with a few things to ask your nursery. Put a name on everything. Everything.\n\nCode THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#startingnursery #nurserybag #preschool #toddlermum #ukmum",
+    tiktok: "Ad | contains affiliate links\nThe nursery bag, packed three ways and added up, from £83.94. Two uniforms as well, from £66. The full tick list is at the end.\nCode THEARCH: 5% off Mabel & Fox, orders over £30, one use, not sale items or furniture.\n\nStyled by me in Cumbria\n\n#startingnursery #nurserybag #preschool #toddlermum #ukmum",
+    tiktokHook: "Starting nursery: the bag, packed and added up",
     season: "Winter 2026",
     boardImage: "/edits/starting-nursery-card.png",
     cardImage: "/edits/starting-nursery-card.png",
