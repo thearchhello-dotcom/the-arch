@@ -31,6 +31,38 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "starting-nursery",
+    title: "Starting Nursery",
+    draft: true,
+    boardsFirst: true,
+    searchTitle: "Nursery bag checklist: what to pack",
+    intro: "This is the list I'd want before the first drop-off: a backpack they can carry, two full changes of clothes, a wet bag for the mucky ones, a water bottle, wellies, a hat and gloves, and their favourite cuddly. The full tick list is on the last board, with a few things to ask your nursery. Then I picked three bags, each with one theme all the way through, and added them up.",
+    note: "Prices checked on 30 December. The lion and the fox hat are sale prices, so they may go back up. There's no fox bottle in this lot, so I'd use one you've already got. Put a name on everything. Everything.",
+    offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture. In a hurry? Mabel & Fox say Priority orders (£7.95) placed before 12pm, Monday to Friday, go out within one working day. New Year's Day isn't one.",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    pieceNotes: {
+      "mf-sn-gym-bag-forest-friends": "I'd put the spare clothes in this one, so they're easy to find.",
+      "nx-sn-fox-hat-and-gloves": "It comes in 3 months to 6 years. The gloves have faces too.",
+      "mf-sn-plush-lion-toy-gala": "Every circus needs one.",
+      "mf-sn-wet-bag-blush-2-pack": "Two sizes. One for today's clothes, one for whatever happened to the socks.",
+      "mf-sn-lunch-box-set-blossom-birds-3-pack": "Three pots, three sizes. For the snack on the way home.",
+    },
+    season: "Winter 2026",
+    boardImage: "/edits/starting-nursery-card.png",
+    cardImage: "/edits/starting-nursery-card.png",
+    shareImage: "/edits/starting-nursery-share.png",
+    moreBoards: ["/edits/starting-nursery-board-2.png", "/edits/starting-nursery-board-3.png", "/edits/starting-nursery-board-4.png", "/edits/starting-nursery-board-5.png"],
+    palette: ["#B0582C", "#34608C", "#B05468", "#FBF6E9"],
+    description:
+      "What to pack for a child starting nursery: a tick list, and three packed bags with the exact total for each. Foxes, a circus or little birds.",
+    looks: [
+      { label: "The Little Fox", noun: "bag", productIds: ["mf-sn-backpack-forest-friends", "mf-sn-gym-bag-forest-friends", "mf-sn-bento-lunchbox-forest-friends", "mf-ne-fox-cuddle-cloth", "nx-sn-fox-hat-and-gloves", "nx-sn-fox-wellies"] },
+      { label: "The Little Circus", noun: "bag", productIds: ["mf-sn-childrens-backpack-circus-show", "mf-sn-fabric-drawstring-backpack-circus-show", "mf-sn-bento-lunch-box-circus-show", "mf-sn-plastic-bottle-circus-show", "mf-sn-thermal-snack-bag-circus-show", "mf-sn-plush-lion-toy-gala"] },
+      { label: "The Little Birds", noun: "bag", productIds: ["mf-sn-childrens-backpack-blossom-birds", "mf-sn-fabric-drawstring-backpack-blossom-birds", "mf-sn-bento-lunch-box-blossom-birds", "mf-sn-plastic-bottle-blossom-birds", "mf-sn-lunch-box-set-blossom-birds-3-pack", "mf-sn-wet-bag-blush-2-pack"] },
+    ],
+  },
+  {
     slug: "newborn-essentials",
     title: "Newborn Essentials",
     searchTitle: "Newborn essentials checklist UK, with prices",

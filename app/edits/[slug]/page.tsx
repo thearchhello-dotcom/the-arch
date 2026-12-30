@@ -399,7 +399,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           phone they come after the pieces, so the shop buttons are near the
           top; the pieces are what a parent came to buy. */}
       {/* Tick list edits show the boards before the list on phones too. */}
-      {boardSection(edit.ourList ? "pt-6 lg:pt-0" : "hidden lg:block")}
+      {boardSection(edit.ourList || edit.boardsFirst ? "pt-6 lg:pt-0" : "hidden lg:block")}
       </div>
 
       {edit.looks.map((look) => {
@@ -652,7 +652,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         />
       )}
 
-      {!edit.ourList && boardSection("lg:hidden pt-6")}
+      {!edit.ourList && !edit.boardsFirst && boardSection("lg:hidden pt-6")}
 
       <p className="px-5 sm:px-8 md:px-14 pt-4 text-xs text-ink-faint max-w-2xl leading-relaxed">
         Groups such as baby, toddler, girl and boy are a guide to who a look is styled for. Many
