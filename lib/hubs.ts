@@ -101,6 +101,7 @@ const allHubs: Hub[] = [
     intro:
       "Outfits for toddlers and older kids, put together the way I dress my two boys: one fun piece, worn with things they'll wear again. Every piece is linked and every look has its total.",
     editSlugs: [
+      "cool-kids-outfits",
       "starting-nursery",
       "grow-into-it",
       "christmas-gifts",

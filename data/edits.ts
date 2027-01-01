@@ -31,6 +31,39 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
+    slug: "cool-kids-outfits",
+    title: "The Cool Ones",
+    searchTitle: "Cool everyday outfits for toddlers and kids",
+    draft: true,
+    boardsFirst: true,
+    intro: "I do a lot of cute on here, so these three are for the ones who'd rather look cool. Each outfit starts with one piece that does the showing off, then I've kept the rest easy around it. Everything is from Next, so it can all go in one basket. The fleece is already in mine: I've ordered it for my boys.",
+    note: "Prices checked on 1 January, for the smallest sizes. Bigger ones cost a bit more. The fleece, the light blue jeans and the khaki trainers are sale prices, so they may go back up or sell out.",
+    pieceNotes: {
+      "next-cko-cool-kids-club-set": "You get the joggers as well, so there are two outfits here really.",
+      "next-cko-fish-and-chips-tshirt": "The seagull is wearing a cap. Obviously.",
+      "next-w15720": "I've just ordered this one for my boys.",
+      "next-khaki-suede-trainers": "We've already got these.",
+      "next-converse-white-infant": "More than half the total, I know. Swap them for white trainers you've already got.",
+    },
+    instagram: "Ad | contains affiliate links\n\nIt says it on the back, so it must be true.\n\nFrom £46 for the lot:\nCool Kids Club sweatshirt and joggers £12\nCheckerboard trousers £11\nBlack beanie £5\nBlack trainers £18\n\nThe joggers come with the sweatshirt, so that's two outfits really. All from Next. Prices are for the smallest sizes, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#kidsstyle #toddlerstyle #nextkids #boymum #ukmum",
+    pieceCaptions: [
+      { label: "Varsity", caption: "Ad | contains affiliate links\n\nBig match energy. No match.\n\nFrom £61.50 for the lot:\nGreen varsity jacket £17\nStripe top £5\nLight blue wide jeans £7.50 in the sale\nWhite Converse £32\n\nGot white trainers already? Then it's £29.50. All from Next. Prices are for the smallest sizes, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#kidsstyle #toddlerstyle #nextkids #varsityjacket #ukmum" },
+      { label: "Bright Fleece", caption: "Ad | contains affiliate links\n\nI've just ordered this fleece for my boys. We've already got the trainers, so it was only a matter of time.\n\nFrom £42.50 for the lot:\nBright zip up fleece £10 in the sale\nFish and chips T-shirt £5.50\nBlack cargo jeans £12\nCheck beanie £6\nKhaki suede trainers £9 in the sale\n\nAll from Next. Prices are for the smallest sizes, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#kidsstyle #toddlerstyle #nextkids #boymum #ukmum" },
+    ],
+    season: "Winter 2027",
+    boardImage: "/edits/cool-kids-outfits-board-1.png",
+    moreBoards: ["/edits/cool-kids-outfits-board-2.png", "/edits/cool-kids-outfits-board-3.png"],
+    shareImage: "/edits/cool-kids-outfits-share.png",
+    palette: ["#F4B42E", "#E25C38", "#7EB2D6", "#1E1C1A"],
+    description:
+      "Three cool outfits for toddlers and kids, all from Next: a checkerboard one, a varsity one and a bright fleece. Every piece linked and every outfit added up.",
+    looks: [
+      { label: "Cool Kids Club", productIds: ["next-cko-cool-kids-club-set", "next-checkerboard-trousers", "next-cko-black-beanie", "next-black-trainers"] },
+      { label: "Varsity", productIds: ["next-cko-green-varsity-jacket", "next-stripe-rib-tshirt", "next-cko-light-blue-wide-jeans", "next-converse-white-infant"] },
+      { label: "Bright Fleece", productIds: ["next-w15720", "next-cko-fish-and-chips-tshirt", "next-black-cargos", "next-cko-check-beanie", "next-khaki-suede-trainers"] },
+    ],
+  },
+  {
     slug: "starting-nursery",
     title: "Starting Nursery",
     ourList: true,
