@@ -47,7 +47,11 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
   const hub = getHub(slug);
   if (!hub) notFound();
 
-  const edits = publishedEdits.filter((e) => !e.draft && hub.editSlugs.includes(e.slug));
+  const top = hub.topSlugs ?? [];
+  const rank = (s: string) => (top.includes(s) ? top.indexOf(s) : top.length);
+  const edits = publishedEdits
+    .filter((e) => !e.draft && hub.editSlugs.includes(e.slug))
+    .sort((a, b) => rank(a.slug) - rank(b.slug));
 
   // The Mabel & Fox code, said once with its terms, when any piece on the page
   // qualifies for it.

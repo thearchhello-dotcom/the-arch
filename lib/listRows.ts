@@ -21,7 +21,7 @@ export function listRows(edit: Edit, source: string): ListRow[] {
   });
   // A piece in two looks is still one thing to buy: it sits under the first.
   const seen = new Set<string>();
-  return edit.looks.flatMap((look) => {
+  return (edit.listSections ?? edit.looks).flatMap((look) => {
     const forList = toPiece(look.label);
     return look.productIds.flatMap((id) => {
       const p = getProduct(id);

@@ -7,7 +7,7 @@ import { saveList, type SavedList } from "@/lib/myList";
 import { site } from "@/lib/site";
 
 /** Under the list: their list to print, with a name on, for joining the email list. */
-export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; wroteIn: boolean }) {
+export default function PrintMyList({ list, wroteIn, note, forChild }: { list: () => SavedList; wroteIn: boolean; note?: string; forChild?: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -16,18 +16,20 @@ export default function PrintMyList({ list, wroteIn }: { list: () => SavedList; 
     setStatus("sending");
     const mine = list();
     saveList(mine);
-    const result = await joinList(email, mine.got.map((g) => `${g.thing}: ${g.what}`).join("; "));
+    const result = await joinList(email, {
+      list: mine.title,
+      alreadyGot: mine.got.map((g) => `${g.thing}: ${g.what}`).join("; "),
+    });
     if (result === "elsewhere") return;
     setStatus(result);
     if (result === "done") window.gtag?.("event", "sign_up", { method: "print_my_list" });
   }
 
   return (
-    <div className="mt-6 rounded-[22px] bg-card p-5 sm:p-6">
+    <div id="free-printable" className="mt-6 scroll-mt-24 rounded-[22px] bg-card p-5 sm:p-6">
       <h3 className="font-display text-xl font-semibold text-ink">Free printable: your own list</h3>
       <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">
-        Download the list you&apos;ve just made, with your prices, your total and a space
-        for who&apos;s buying what. Pop your email in and it&apos;s yours. I&apos;ll also let you know when there&apos;s a new edit, and you can
+        Download the list you&apos;ve just made, with your prices{forChild ? " and your total" : ", your total and a space for who's buying what"}. {note && `${note} `}Pop your email in and it&apos;s yours. I&apos;ll also let you know when there&apos;s a new edit, and you can
         leave whenever you like.
       </p>
       {SEND_ALREADY_GOT && wroteIn && status !== "done" && (

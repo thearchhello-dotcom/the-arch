@@ -19,6 +19,10 @@ export interface SavedList {
   got: { thing: string; what: string }[];
   /** Things to tick off that the edit doesn't sell. */
   extras: string[];
+  /** Questions to ask, on a list that has them. */
+  ask?: string[];
+  /** For a child starting somewhere, so it asks for their first day, not a due date. */
+  forChild?: boolean;
 }
 
 const KEY = "ta-my-list";

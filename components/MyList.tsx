@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { readList, type SavedList } from "@/lib/myList";
 
 const PLAIN = "/printables/newborn-essentials-tick-list.pdf";
+const NURSERY = "/edits/starting-nursery-board-7.png";
 const field =
   "mt-1 w-full rounded-pill border border-line bg-card px-5 py-3 text-base text-ink placeholder:text-ink-faint focus:border-terracotta focus:outline-none";
 const box = "inline-block h-[3.8mm] w-[3.8mm] shrink-0 rounded-[1mm] border-[0.4mm] border-[#526966]";
@@ -35,6 +36,12 @@ export default function MyList() {
         >
           Open the tick list
         </a>
+        <p className="mt-4 leading-relaxed text-ink-soft">
+          Came from the nursery one?{" "}
+          <a href={NURSERY} className="font-semibold text-ink underline underline-offset-4">
+            Open the starting nursery tick list
+          </a>
+        </p>
         <p className="mt-6 text-sm leading-relaxed text-ink-soft">
           Made your own list with your picks on? It&apos;s kept on the phone or computer you made it on,
           so open your email there and it will be waiting.
@@ -60,11 +67,11 @@ export default function MyList() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-bold text-ink">
             Whose list is it?
-            <input className={field} value={name} maxLength={22} onChange={(e) => setName(e.target.value)} placeholder="Baby Taylor" />
+            <input className={field} value={name} maxLength={22} onChange={(e) => setName(e.target.value)} placeholder={list.forChild ? "Taylor" : "Baby Taylor"} />
           </label>
           <label className="text-sm font-bold text-ink">
-            When is baby due?
-            <input className={field} value={due} maxLength={24} onChange={(e) => setDue(e.target.value)} placeholder="March" />
+            {list.forChild ? "When's their first day?" : "When is baby due?"}
+            <input className={field} value={due} maxLength={24} onChange={(e) => setDue(e.target.value)} placeholder={list.forChild ? "Monday 4 January" : "March"} />
           </label>
         </div>
         <button
@@ -83,7 +90,7 @@ export default function MyList() {
         </h2>
         <p className="font-display text-[15px] font-medium">
           {list.title}
-          {due.trim() && `, due ${due.trim()}`}
+          {due.trim() && `, ${list.forChild ? "first day" : "due"} ${due.trim()}`}
         </p>
 
         <table className="mt-3 w-full border-collapse text-left text-[13px] leading-tight print:text-[9pt]">
@@ -92,13 +99,13 @@ export default function MyList() {
               <th className="p-1.5 font-semibold">Still to get</th>
               <th className="p-1.5 font-semibold">Shop</th>
               <th className="p-1.5 font-semibold">Price</th>
-              <th className="w-[22%] p-1.5 font-semibold">Who&apos;s buying it</th>
+              {!list.forChild && <th className="w-[22%] p-1.5 font-semibold">Who&apos;s buying it</th>}
             </tr>
           </thead>
           {groups.map((g) => (
             <tbody key={g}>
               <tr className="bg-[#f7f1e3]">
-                <th colSpan={4} className="border border-[#d8cbb9] px-1.5 py-0.5 font-display text-xs font-semibold text-[#526966]">{g}</th>
+                <th colSpan={list.forChild ? 3 : 4} className="border border-[#d8cbb9] px-1.5 py-0.5 font-display text-xs font-semibold text-[#526966]">{g}</th>
               </tr>
               {list.rows.filter((r) => r.group === g).map((r) => (
                 <tr key={r.name} className="break-inside-avoid">
@@ -107,7 +114,7 @@ export default function MyList() {
                   </td>
                   <td className="border border-[#d8cbb9] px-1.5 py-1">{r.retailer}</td>
                   <td className="border border-[#d8cbb9] px-1.5 py-1 whitespace-nowrap">{r.sized && "from "}£{r.price.toFixed(2)}</td>
-                  <td className="border border-[#d8cbb9]" />
+                  {!list.forChild && <td className="border border-[#d8cbb9]" />}
                 </tr>
               ))}
             </tbody>
@@ -144,6 +151,16 @@ export default function MyList() {
             <section className={`rounded-2xl border border-[#526966] px-4 py-2.5 ${list.got.length && list.extras.length ? "col-span-2" : ""}`}>
               <h3 className="font-display text-sm font-semibold text-[#526966]">{list.offTitle ?? "Not needed"}</h3>
               <p className="mt-1 leading-snug">{list.off.join(", ")}</p>
+            </section>
+          )}
+          {list.ask && list.ask.length > 0 && (
+            <section className="col-span-2 rounded-2xl border border-[#526966] px-4 py-2.5">
+              <h3 className="font-display text-sm font-semibold text-[#526966]">Ask the nursery</h3>
+              <ul className="mt-1 grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-2 print:grid-cols-2">
+                {list.ask.map((x) => (
+                  <li key={x} className="flex items-center gap-2"><i className={box} />{x}</li>
+                ))}
+              </ul>
             </section>
           )}
         </div>

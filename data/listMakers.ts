@@ -115,7 +115,6 @@ export const listMakers: ListMaker[] = [
     // Goes live with its edit, never before it: the pieces come from there.
     slug: "hospital-bag",
     edit: "hospital-bag",
-    draft: true,
     title: "The Hospital Bag List",
     heading: "Your hospital bag shopping list",
     searchTitle: "Hospital bag shopping list to fit your budget",

@@ -70,7 +70,7 @@ export const site = {
   showProductImages: true,
 
   /** When the legal pages were last reviewed. Bump it when you change them. */
-  policiesUpdated: "2 October 2026",
+  policiesUpdated: "30 December 2026",
 
   /**
    * Newsletter form POST target: the Kit form "The Arch sign-up" (form 9994567).
