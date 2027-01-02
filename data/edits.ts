@@ -36,7 +36,7 @@ export const edits: Edit[] = [
     searchTitle: "Cool everyday outfits for babies, toddlers and kids",
     draft: true,
     boardsFirst: true,
-    intro: "I do a lot of cute on here, so these eight are for the ones who'd rather look cool: three for boys, three for girls and two for babies. Each outfit starts with one piece that does the showing off, then I've kept the rest easy around it. It's all from Next, apart from one pair of leopard jeggings from H&M that I couldn't leave out. The fleece is mine already: I've ordered it for my boys.",
+    intro: "I do a lot of cute on here, so these ten are for the ones who'd rather look cool: three for boys, three for girls and four for babies. Each outfit starts with one piece that does the showing off, then I've kept the rest easy around it. It's all from Next, apart from one pair of leopard jeggings from H&M that I couldn't leave out. The fleece is mine already: I've ordered it for my boys.",
     note: "Prices checked on 1 January, for the smallest sizes. Bigger ones cost a bit more. The fleece, the light blue jeans, the khaki trainers, the Oasis T-shirt, both pairs of high tops and the tan baby trainers are sale prices, so they may go back up or sell out. The biker jacket, the heart jacket and the Minnie T-shirt start at age 3. The baby pieces go up to age 2, apart from the clogs, which stop at 18 months, and the beanie, which goes up to 3.",
     pieceNotes: {
       "next-cko-cool-kids-club-set": "You get the joggers as well, so there are two outfits here really.",
@@ -57,14 +57,16 @@ export const edits: Edit[] = [
       { label: "Hearts and Leopard", caption: "Ad | contains affiliate links\n\nHearts, leopard print and Minnie. She couldn't pick one either.\n\nFrom £79.99 for the lot:\nHeart denim jacket £26\nMinnie T-shirt £15\nLeopard wide leg jeggings £9.99\nBlack lace up boots £29\n\nThe jeggings are H&M and the rest is Next. Prices are for the smallest sizes, from age 3 for the jacket and T-shirt, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#kidsstyle #girlsstyle #nextkids #hmkids #ukmum" },
       { label: "Baby Arches", caption: "Ad | contains affiliate links\n\nA baby outfit covered in little arches. I was always going to pick that one.\n\nThe set is a pack of three outfits, so you get a cream moon and stars one and a blue one as well. I've added a checkerboard jacket, a knitted beanie and fur-lined clogs.\n\nFrom £67 for everything, all from Next. Prices are for the smallest sizes, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#babyoutfit #babystyle #nextbaby #babyclothes #ukmum" },
       { label: "Baby Stripes", caption: "Ad | contains affiliate links\n\nDungarees, stripes and a big borg jacket.\n\nFrom £48 for the lot:\nCharcoal dungarees and stripy bodysuit £18\nChocolate borg jacket £17\nTwo knitted beanies £10\nTan trainers £3 in the sale\n\nAll from Next. Prices are for the smallest sizes, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#babyoutfit #babystyle #nextbaby #babyclothes #ukmum" },
+      { label: "Baby Leopard", caption: "Ad | contains affiliate links\n\nOne leopard print, and everything else plain.\n\nFrom £44 for the lot:\nLeopard dungarees and white bodysuit £17\nCream fleece jacket £14\nPom beanie £6\nWhite trainers £7\n\nAll from Next. Prices are for the smallest sizes, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#babyoutfit #babygirlstyle #nextbaby #babyclothes #ukmum" },
+      { label: "Milk Club", caption: "Ad | contains affiliate links\n\nMilk Club. Babies only.\n\nFrom £49 for the lot:\nPink sweat top and stripy joggers £13\nCaramel borg jacket £17\nDouble pom beanie £8\nFur-lined clogs £11\n\nAll from Next. Prices are for the smallest sizes, and bigger ones cost a bit more.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#babyoutfit #babygirlstyle #nextbaby #babyclothes #ukmum" },
     ],
     season: "Winter 2027",
     boardImage: "/edits/cool-kids-outfits-board-1.png",
-    moreBoards: ["/edits/cool-kids-outfits-board-2.png", "/edits/cool-kids-outfits-board-3.png", "/edits/cool-kids-outfits-board-4.png", "/edits/cool-kids-outfits-board-5.png", "/edits/cool-kids-outfits-board-6.png", "/edits/cool-kids-outfits-board-7.png", "/edits/cool-kids-outfits-board-8.png"],
+    moreBoards: ["/edits/cool-kids-outfits-board-2.png", "/edits/cool-kids-outfits-board-3.png", "/edits/cool-kids-outfits-board-4.png", "/edits/cool-kids-outfits-board-5.png", "/edits/cool-kids-outfits-board-6.png", "/edits/cool-kids-outfits-board-7.png", "/edits/cool-kids-outfits-board-8.png", "/edits/cool-kids-outfits-board-9.png", "/edits/cool-kids-outfits-board-10.png"],
     shareImage: "/edits/cool-kids-outfits-share.png",
     palette: ["#F4B42E", "#E25C38", "#7EB2D6", "#F080AA"],
     description:
-      "Three cool outfits for boys, three for girls and two for babies: varsity, checkerboard, a bright fleece, a biker jacket and two lots of leopard print. Every piece linked and every outfit added up.",
+      "Three cool outfits for boys, three for girls and four for babies: varsity, checkerboard, a bright fleece, a biker jacket and plenty of leopard print. Every piece linked and every outfit added up.",
     looks: [
       { label: "Cool Kids Club", ages: "Boys", productIds: ["next-cko-cool-kids-club-set", "next-checkerboard-trousers", "next-cko-black-beanie", "next-black-trainers"] },
       { label: "Varsity", ages: "Boys", productIds: ["next-cko-green-varsity-jacket", "next-stripe-rib-tshirt", "next-cko-light-blue-wide-jeans", "next-converse-white-infant"] },
@@ -74,6 +76,8 @@ export const edits: Edit[] = [
       { label: "Hearts and Leopard", ages: "Girls", productIds: ["next-cko-denim-heart-jacket", "next-cko-minnie-tshirt", "hm-cko-leopard-wide-jeggings", "next-cko-black-lace-up-boots"] },
       { label: "Baby Arches", ages: "Baby", productIds: ["next-cko-baby-arches-set", "next-cko-baby-checkerboard-jacket", "next-cko-baby-nep-beanie", "next-cko-baby-clogs"] },
       { label: "Baby Stripes", ages: "Baby", productIds: ["next-cko-baby-charcoal-dungarees", "next-cko-baby-chocolate-borg-jacket", "next-cko-baby-beanies-2-pack", "next-cko-baby-tan-trainers"] },
+      { label: "Baby Leopard", ages: "Baby", productIds: ["next-cko-baby-leopard-dungarees", "next-cko-baby-ecru-fleece-jacket", "next-cko-baby-cream-pom-beanie", "next-cko-baby-white-trainers"] },
+      { label: "Milk Club", ages: "Baby", productIds: ["next-cko-baby-milk-club-set", "next-cko-baby-caramel-borg-jacket", "next-cko-baby-double-pom-beanie", "next-cko-baby-clogs"] },
     ],
   },
   {
