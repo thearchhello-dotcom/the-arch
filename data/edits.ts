@@ -1547,7 +1547,7 @@ export const publishedEdits: Edit[] = edits.filter((e) => showDrafts || !e.draft
 /** The edit pinned as "My top pick this week": shown first on the home page and
  *  at the top of /links, ahead of newer edits. Set to "" to let the newest edit
  *  lead again. Ignored if the slug is not a published edit. */
-export const pinnedEditSlug = "top-pick-blue-stripe-pramsuit";
+export const pinnedEditSlug: string = "";
 
 /** The pinned edit, if it is live. */
 export const pinnedEdit: Edit | undefined = publishedEdits.find((e) => e.slug === pinnedEditSlug);
