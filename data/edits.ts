@@ -48,7 +48,7 @@ export const edits: Edit[] = [
     ],
     intro: "I wanted to see a newborn's whole first wardrobe in one place, with one number at the bottom. So I've put three together: moons and stars, bears, and Highland cows. I picked one thing I loved for each and built the rest around it. Not due in the cold? The second total leaves out the pramsuit.",
     introLink: { text: "See how I styled the blue stripe pramsuit for the pram", href: "/edits/top-pick-blue-stripe-pramsuit" },
-    note: "Prices checked on 2 January. A lot of the Next pieces cost a little more in bigger sizes, so I've added up the lowest price and shown the range on each one. The pink hat and booties, both sets of Jollein muslins, the moon blanket and the sky blue blanket are sale prices, so they may go back up. Both hats had sold out in newborn when I checked, so they start at up to 1 month. The pink star sleepsuits were down to sizes up to 3 months.",
+    note: "Prices checked on 2 January. A lot of the Next pieces cost a little more in bigger sizes, so I've added up the lowest price and shown the range on each one. The pink hat and booties, both sets of Jollein muslins, the moon blanket and the sky blue blanket are sale prices, so they may go back up. Both hats and the bear cardigan had sold out in the newborn size when I checked, so they start at up to 1 month. The pink star sleepsuits were down to sizes up to 3 months.",
     pieceNotes: {
       "nx-fw-space-sleepsuits": "I started with these and matched the lilac to them.",
       "nx-fw-heart-pramsuit": "I picked this for the colours.",
