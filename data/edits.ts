@@ -2,7 +2,9 @@ import type { Edit } from "@/lib/types";
 
 /**
  * THE EDITS
- * =========
+ * ==    ],
+  },
+  {
  * Newest first — the order here is the order they appear on /edits, so the top
  * of this list is what people see first.
  *
@@ -63,6 +65,7 @@ export const edits: Edit[] = [
     season: "Winter 2027",
     boardImage: "/edits/cool-kids-outfits-board-1.png",
     moreBoards: ["/edits/cool-kids-outfits-board-2.png", "/edits/cool-kids-outfits-board-3.png", "/edits/cool-kids-outfits-board-4.png", "/edits/cool-kids-outfits-board-5.png", "/edits/cool-kids-outfits-board-6.png", "/edits/cool-kids-outfits-board-7.png", "/edits/cool-kids-outfits-board-8.png", "/edits/cool-kids-outfits-board-9.png", "/edits/cool-kids-outfits-board-10.png"],
+    cardImage: "/edits/cool-kids-outfits-card.png",
     shareImage: "/edits/cool-kids-outfits-share.png",
     palette: ["#F4B42E", "#E25C38", "#7EB2D6", "#F080AA"],
     description:
@@ -78,6 +81,47 @@ export const edits: Edit[] = [
       { label: "Baby Stripes", ages: "Baby", productIds: ["next-cko-baby-charcoal-dungarees", "next-cko-baby-chocolate-borg-jacket", "next-cko-baby-beanies-2-pack", "next-cko-baby-tan-trainers"] },
       { label: "Baby Leopard", ages: "Baby", productIds: ["next-cko-baby-leopard-dungarees", "next-cko-baby-ecru-fleece-jacket", "next-cko-baby-cream-pom-beanie", "next-cko-baby-white-trainers"] },
       { label: "Milk Club", ages: "Baby", productIds: ["next-cko-baby-milk-club-set", "next-cko-baby-caramel-borg-jacket", "next-cko-baby-double-pom-beanie", "next-cko-baby-clogs"] },
+    ],
+  },
+  {
+    slug: "first-wardrobe",
+    title: "The First Wardrobe",
+    searchTitle: "Newborn first wardrobe: what to buy",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    instagram: "Ad | contains affiliate links\n\nA baby's whole first wardrobe, all added up. I've done three.\n\nLittle Star: moons, stars and a bit of lilac, £117.00.\nLittle Bear: blue stripes and bears, with my favourite pramsuit, £147.59.\nLittle Highland: Highland cows and cosy browns, £109.49.\n\nSleepsuits, muslins, a blanket and a pramsuit in every one. If your baby isn't due in the cold, leave the pramsuit out and they start from £91.49.\n\nTotals are for the lowest priced size, and some pieces are in the sale.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornclothes #newbornessentials #babyclothes #ukmum #thearchedits",
+    tiktok: "Ad | contains affiliate links\nA newborn's whole first wardrobe, added up. Highland cows £109.49, moons and stars £117.00, bears £147.59, in the lowest priced sizes.\n\nStyled by me in Cumbria\n\n#newbornclothes #newbornessentials #babyclothes #ukmum",
+    tiktokHook: "A newborn's whole first wardrobe, from £109.49",
+    pins: [
+      { label: "Little Star", title: "Moon and star newborn wardrobe, from £117.00", description: "Ad: A baby girl's first wardrobe of moons, stars and a bit of lilac. Space sleepsuits, star rompers, a lilac cardigan, hat and booties, a heart print pramsuit, muslins and a moon blanket. From £117.00 all in, or £92.00 without the pramsuit.", tags: "newborn essentials, baby girl clothes, newborn wardrobe, star baby clothes, first baby" },
+      { label: "Little Bear", title: "Bear newborn wardrobe, from £147.59", description: "Ad: A baby boy's first wardrobe of blue stripes and bears. Seven sleepsuits, a bear cardigan, a grey knitted set, a pom pom hat, a blue stripe borg pramsuit, muslins and a knitted blanket. From £147.59 all in, or £125.59 without the pramsuit.", tags: "newborn essentials, baby boy clothes, newborn wardrobe, bear baby clothes, first baby" },
+      { label: "Little Highland", title: "Highland cow newborn wardrobe, from £109.49", description: "Ad: A neutral first wardrobe of Highland cows and cosy browns. Sleepsuits, a bodysuit, hat, bibs, socks, a brown fleece pramsuit, muslins and a knitted blanket. From £109.49 all in, or £91.49 without the pramsuit.", tags: "newborn essentials, neutral baby clothes, newborn wardrobe, highland cow baby, first baby" },
+    ],
+    intro: "I wanted to see a newborn's whole first wardrobe in one place, with one number at the bottom. So I've put three together: moons and stars, bears, and Highland cows. I picked one thing I loved for each and built the rest around it. Not due in the cold? The second total leaves out the pramsuit.",
+    introLink: { text: "See how I styled the blue stripe pramsuit for the pram", href: "/edits/top-pick-blue-stripe-pramsuit" },
+    note: "Prices checked on 2 January. A lot of the Next pieces cost a little more in bigger sizes, so I've added up the lowest price and shown the range on each one. The pink hat and booties, both sets of Jollein muslins, the moon blanket and the sky blue blanket are sale prices, so they may go back up. Both hats and the bear cardigan had sold out in the newborn size when I checked, so they start at up to 1 month. The pink star sleepsuits were down to sizes up to 3 months.",
+    pieceNotes: {
+      "nx-fw-space-sleepsuits": "I started with these and matched the lilac to them.",
+      "nx-fw-heart-pramsuit": "I picked this for the colours.",
+      "next-blue-stripe-pramsuit": "The one I'd pick for my boys, so I built this wardrobe around it.",
+      "nx-fw-bear-cardigan": "The bear is on the back.",
+      "nx-fw-hamish-sleepsuits": "I started with the cow and kept everything else cream and brown.",
+      "mf-fw-caramel-blanket": "I chose caramel to go with the pramsuit.",
+    },
+    offer: "5% off the caramel Mabel & Fox blanket with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture.",
+    section: "outfits",
+    season: "Winter 2026",
+    boardImage: "/edits/first-wardrobe-board-1.png",
+    moreBoards: ["/edits/first-wardrobe-board-2.png", "/edits/first-wardrobe-board-3.png"],
+    cardImage: "/edits/first-wardrobe-card.png",
+    shareImage: "/edits/first-wardrobe-share.png",
+    palette: ["#6B5590", "#3F687C", "#8F5A33", "#F7F1E3"],
+    description:
+      "Three first wardrobes for a newborn: moons and stars, bears, and Highland cows. Sleepsuits, muslins, a blanket, a pramsuit and the bits in between, every piece linked and the whole lot added up.",
+    looks: [
+      { label: "Little Star", ages: "Newborn to 3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["nx-fw-heart-pramsuit"] }, productIds: ["nx-fw-heart-pramsuit", "nx-fw-lilac-cardigan", "mp-fw-pink-hat-booties", "nx-fw-star-rompers", "nx-fw-space-sleepsuits", "mf-fw-moon-muslins", "mp-fw-moon-blanket"] },
+      { label: "Little Bear", ages: "Newborn to 3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["next-blue-stripe-pramsuit"] }, productIds: ["next-blue-stripe-pramsuit", "nx-fw-bear-cardigan", "mp-fw-blue-pom-pom-hat", "nx-fw-grey-knit-set", "nx-fw-bear-sleepsuits", "mf-fw-bear-muslins", "mf-ne-knitted-blanket-sky-blue"] },
+      { label: "Little Highland", ages: "Newborn to 3 months", noun: "wardrobe", alsoTotal: { label: "Without the pramsuit", leaveOut: ["nx-fw-brown-fleece-pramsuit"] }, productIds: ["nx-fw-brown-fleece-pramsuit", "nx-fw-hamish-set", "nx-fw-hamish-socks", "nx-fw-hamish-bibs", "nx-fw-hamish-sleepsuits", "nx-fw-hamish-muslins", "mf-fw-caramel-blanket"] },
     ],
   },
   {
@@ -108,7 +152,7 @@ export const edits: Edit[] = [
     searchTitle: "Nursery bag checklist: what to pack",
     intro: "This is the list I'd want before the first drop-off: a backpack they can carry, two full changes of clothes, a wet bag for the mucky ones, a water bottle, wellies, a hat and gloves, and their favourite cuddly. Then I picked three bags, each with one theme all the way through, and two plain uniforms for the nurseries that have one. Tick off what you've got further down, and there's a free printable of your own list, with a few things to ask your nursery.",
     note: "Prices checked on 30 December. The lion and the fox hat are sale prices, so they may go back up. The uniform totals are for the smallest sizes, from age 3, and bigger ones cost a bit more. Ask your nursery what they wear before you buy it, and if they have their own jumper. There's no fox bottle in this lot, so I'd use one you've already got. Put a name on everything. Everything.",
-    offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture. In a hurry? Mabel & Fox say Priority orders (£7.95) placed before 12pm, Monday to Friday, go out within one working day. New Year's Day isn't one.",
+    offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture. In a hurry? Mabel & Fox say Priority orders (£7.95) placed before 12pm, Monday to Friday, go out within one working day.",
     published: "2026-12-30",
     updated: "2026-12-30",
     pieceNotes: {
@@ -1556,7 +1600,7 @@ export const publishedEdits: Edit[] = edits.filter((e) => showDrafts || !e.draft
 /** The edit pinned as "My top pick this week": shown first on the home page and
  *  at the top of /links, ahead of newer edits. Set to "" to let the newest edit
  *  lead again. Ignored if the slug is not a published edit. */
-export const pinnedEditSlug = "top-pick-blue-stripe-pramsuit";
+export const pinnedEditSlug: string = "";
 
 /** The pinned edit, if it is live. */
 export const pinnedEdit: Edit | undefined = publishedEdits.find((e) => e.slug === pinnedEditSlug);

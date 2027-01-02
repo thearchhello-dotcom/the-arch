@@ -78,6 +78,7 @@ const allHubs: Hub[] = [
     intro:
       "Everything I've styled for babies, from pramsuits to first Christmas outfits and gifts. Each look is put together from high street shops, with every piece linked and the whole thing priced up.",
     editSlugs: [
+      "first-wardrobe",
       "newborn-essentials",
       "grow-into-it",
       "top-pick-blue-stripe-pramsuit",

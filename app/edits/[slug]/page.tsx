@@ -349,6 +349,11 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
         ))}
         <p className="text-ink-soft leading-relaxed">{edit.description}</p>
         {edit.intro && <p className="text-ink-soft leading-relaxed">{edit.intro}</p>}
+        {edit.introLink && (
+          <Link href={edit.introLink.href} className="self-start font-semibold text-ink underline underline-offset-4">
+            {edit.introLink.text}
+          </Link>
+        )}
         {edit.offer && (
           <p className="rounded-2xl bg-pop-sun/80 px-5 py-3.5 text-[15px] leading-snug font-semibold text-ink">
             {edit.offer}
@@ -556,7 +561,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                       reader to wonder whether it is a hedge. */}
                   {!shortlist && cost.to !== cost.from && (
                     <span className="text-sm opacity-80">
-                      {look.perPiece ? "Children's and baby sizes are priced by size" : look.noun === "uniform" ? "Bigger sizes cost more" : "Shoes and knitwear priced by size"} &middot; up to £{cost.to.toFixed(2)}
+                      {look.perPiece ? "Children's and baby sizes are priced by size" : look.noun === "uniform" ? "Bigger sizes cost more" : "Some pieces priced by size"} &middot; up to £{cost.to.toFixed(2)}
                     </span>
                   )}
                   {oneShop && (
@@ -578,14 +583,14 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
             {/* A second, smaller total for the same look minus some pieces. */}
             {items.length > 0 && !look.hideTotal && !shortlist && look.alsoTotal && (() => {
               const kept = items.filter((p) => !look.alsoTotal!.leaveOut.includes(p.id));
-              const sum = kept.reduce((s, p) => s + priceOf(p), 0);
+              const { total: sum, to } = costOf({ productIds: kept.map((p) => p.id) });
               return (
                 <div className="mt-3 rounded-[22px] border border-line bg-card px-7 py-4 flex items-center justify-between flex-wrap gap-3">
                   <span className="flex flex-col">
                     <span className="font-body font-bold text-[11px] tracking-widest uppercase text-terracotta">{look.alsoTotal!.label}</span>
                     <span className="text-sm text-ink-soft">{kept.length} piece{kept.length === 1 ? "" : "s"}</span>
                   </span>
-                  <span className="font-display text-2xl font-semibold text-ink">£{sum.toFixed(2)}</span>
+                  <span className="font-display text-2xl font-semibold text-ink">{to > sum ? "from " : ""}£{sum.toFixed(2)}</span>
                 </div>
               );
             })()}

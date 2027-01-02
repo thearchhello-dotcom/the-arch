@@ -252,6 +252,8 @@ export interface Edit {
    *  a few plain sentences that say what it is for, in the words a parent would search,
    *  without claims about the products. */
   intro?: string;
+  /** One link under the introduction, to another edit that shares a piece with this one. */
+  introLink?: { text: string; href: string };
   /** The board has a gingham border: the Instagram 3:4 picture fills its side bars with
    *  the same gingham instead of cream, so the board runs into the edge. */
   ginghamSides?: "red" | "ecru";
