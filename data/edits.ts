@@ -101,7 +101,7 @@ export const edits: Edit[] = [
     searchTitle: "Nursery bag checklist: what to pack",
     intro: "This is the list I'd want before the first drop-off: a backpack they can carry, two full changes of clothes, a wet bag for the mucky ones, a water bottle, wellies, a hat and gloves, and their favourite cuddly. Then I picked three bags, each with one theme all the way through, and two plain uniforms for the nurseries that have one. Tick off what you've got further down, and there's a free printable of your own list, with a few things to ask your nursery.",
     note: "Prices checked on 30 December. The lion and the fox hat are sale prices, so they may go back up. The uniform totals are for the smallest sizes, from age 3, and bigger ones cost a bit more. Ask your nursery what they wear before you buy it, and if they have their own jumper. There's no fox bottle in this lot, so I'd use one you've already got. Put a name on everything. Everything.",
-    offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture. In a hurry? Mabel & Fox say Priority orders (£7.95) placed before 12pm, Monday to Friday, go out within one working day. New Year's Day isn't one.",
+    offer: "5% off the full price Mabel & Fox pieces with code THEARCH. On orders over £30, one use per customer, not on sale items or furniture. In a hurry? Mabel & Fox say Priority orders (£7.95) placed before 12pm, Monday to Friday, go out within one working day.",
     published: "2026-12-30",
     updated: "2026-12-30",
     pieceNotes: {
