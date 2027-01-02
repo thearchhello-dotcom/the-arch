@@ -31,13 +31,11 @@ import type { Edit } from "@/lib/types";
 
 export const edits: Edit[] = [
   {
-    // Before publishing: recheck every price and size (Next shows a price range, and which size is which
-    // needs confirming), redraw the boards if any changed, set `published`, delete `draft`, and add the
-    // slug to "baby" in lib/hubs.ts.
     slug: "first-wardrobe",
     title: "The First Wardrobe",
     searchTitle: "Newborn first wardrobe: what to buy",
-    draft: true,
+    published: "2027-01-02",
+    updated: "2027-01-02",
     instagram: "Ad | contains affiliate links\n\nA baby's whole first wardrobe, all added up. I've done three.\n\nLittle Star: moons, stars and a bit of lilac, £117.00.\nLittle Bear: blue stripes and bears, with my favourite pramsuit, £147.59.\nLittle Highland: Highland cows and cosy browns, £109.49.\n\nSleepsuits, muslins, a blanket and a pramsuit in every one. If your baby isn't due in the cold, leave the pramsuit out and they start from £91.49.\n\nTotals are for the lowest priced size, and some pieces are in the sale.\n\nStyled by me in Cumbria\nLink in bio to shop\n\n#newbornclothes #newbornessentials #babyclothes #ukmum #thearchedits",
     tiktok: "Ad | contains affiliate links\nA newborn's whole first wardrobe, added up. Highland cows £109.49, moons and stars £117.00, bears £147.59, in the lowest priced sizes.\n\nStyled by me in Cumbria\n\n#newbornclothes #newbornessentials #babyclothes #ukmum",
     tiktokHook: "A newborn's whole first wardrobe, from £109.49",
