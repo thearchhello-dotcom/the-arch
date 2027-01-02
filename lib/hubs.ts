@@ -30,6 +30,8 @@ export type Hub = {
   description: string;
   intro: string;
   editSlugs: string[];
+  /** Always first, in this order. Everything else follows, newest first. */
+  topSlugs?: string[];
   /** What the page counts, when it isn't "edit". */
   noun?: string;
   /** Sits in the main menu beside Edits, rather than with the categories. */
@@ -48,8 +50,11 @@ const allHubs: Hub[] = [
     description:
       "Tick lists for the big moments with little ones. Pick the pieces you like, take off what you already have and see the exact total. Every piece linked.",
     intro:
-      "These are the lists I'd want handed to me. Everything on them is linked and added up. Pick the one you like of each, take off anything you've already got, and send the rest to whoever keeps asking what to buy.",
-    editSlugs: ["newborn-essentials", "hospital-bag"],
+      "These are the lists I'd want handed to me. Everything on them is linked and added up. Pick the one you like of each, take off anything you've already got, then get the free printable of your own list or send it to whoever keeps asking what to buy.",
+    editSlugs: ["starting-nursery", "newborn-essentials", "hospital-bag"],
+    // Lists for all year round stay at the top; seasonal ones go below. nursery-essentials isn't
+    // live yet: when it is, add it to editSlugs too.
+    topSlugs: ["newborn-essentials", "nursery-essentials"],
     noun: "checklist",
     mainMenu: true,
     boardCards: true,
@@ -96,6 +101,7 @@ const allHubs: Hub[] = [
     intro:
       "Outfits for toddlers and older kids, put together the way I dress my two boys: one fun piece, worn with things they'll wear again. Every piece is linked and every look has its total.",
     editSlugs: [
+      "starting-nursery",
       "grow-into-it",
       "christmas-gifts",
       "christmas-at-hm",

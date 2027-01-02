@@ -47,6 +47,11 @@ export default function PrivacyPage() {
           removes you. Your address is never sold, rented or passed to anyone else.
         </p>
         <p>
+          I also keep a note, with your email address in Kit, of which page you signed up on and
+          which free printable you asked for, if any. It tells me what you&apos;re interested in, so I can send
+          you the edits that suit you. You can email me to have the note deleted.
+        </p>
+        <p>
           If you ask to print your own list, your picks are kept in your browser on that phone or
           computer so the list is there when you open the email. Any name or date you type on it stays
           on the page and isn&apos;t sent to me.{" "}

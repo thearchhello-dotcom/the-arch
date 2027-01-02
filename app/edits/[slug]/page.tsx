@@ -337,6 +337,11 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                 Make it your list
               </a>
             )}
+            {edit.ourList && edit.printExtras && (
+              <a href="#free-printable" className="font-display font-semibold text-[15px] text-ink underline underline-offset-4 hover:text-terracotta">
+                Get the free printable
+              </a>
+            )}
           </div>
         )}
         {shownListMakers.filter((m) => m.edit === edit.slug).map((m) => (
@@ -404,7 +409,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           phone they come after the pieces, so the shop buttons are near the
           top; the pieces are what a parent came to buy. */}
       {/* Tick list edits show the boards before the list on phones too. */}
-      {boardSection(edit.ourList ? "pt-6 lg:pt-0" : "hidden lg:block")}
+      {boardSection(edit.ourList || edit.boardsFirst ? "pt-6 lg:pt-0" : "hidden lg:block")}
       </div>
 
       {edit.looks.map((look) => {
@@ -556,7 +561,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
                       reader to wonder whether it is a hedge. */}
                   {!shortlist && cost.to !== cost.from && (
                     <span className="text-sm opacity-80">
-                      {look.perPiece ? "Children's and baby sizes are priced by size" : "Some pieces priced by size"} &middot; up to £{cost.to.toFixed(2)}
+                      {look.perPiece ? "Children's and baby sizes are priced by size" : look.noun === "uniform" ? "Bigger sizes cost more" : "Some pieces priced by size"} &middot; up to £{cost.to.toFixed(2)}
                     </span>
                   )}
                   {oneShop && (
@@ -653,11 +658,14 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
           slug={edit.slug}
           offer={edit.offer}
           extras={edit.printExtras}
+          ask={edit.printAsk}
+          printNote={edit.printNote}
+          forChild={edit.listForChild}
           pieces={listRows(edit, `list-${edit.slug}`)}
         />
       )}
 
-      {!edit.ourList && boardSection("lg:hidden pt-6")}
+      {!edit.ourList && !edit.boardsFirst && boardSection("lg:hidden pt-6")}
 
       <p className="px-5 sm:px-8 md:px-14 pt-4 text-xs text-ink-faint max-w-2xl leading-relaxed">
         Groups such as baby, toddler, girl and boy are a guide to who a look is styled for. Many
