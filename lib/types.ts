@@ -25,6 +25,7 @@ export type Retailer =
   | "Next"
   | "John Lewis"
   | "JoJo Maman Bébé"
+  | "Rex London"
   | "Scandiborn"
   | "Silver Cross"
   | "Tommee Tippee"
